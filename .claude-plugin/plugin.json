@@ -1,0 +1,10 @@
+{
+  "name": "ai-pitstop",
+  "description": "Audit your AI setup against a knowledge base of dated, sourced facts and get ranked proposals.",
+  "author": {
+    "name": "PlugNPlay"
+  },
+  "homepage": "https://github.com/PlugNPlay/ai-pitstop",
+  "repository": "https://github.com/PlugNPlay/ai-pitstop",
+  "license": "MIT"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ai-pitstop",
+  "description": "AI Pitstop: find out what makes your AI setup expensive, slow or unreliable.",
+  "owner": {
+    "name": "PlugNPlay"
+  },
+  "plugins": [
+    {
+      "name": "ai-pitstop",
+      "source": "./",
+      "description": "Audit your AI setup against a knowledge base of dated, sourced facts and get ranked proposals."
+    }
+  ]
+}
