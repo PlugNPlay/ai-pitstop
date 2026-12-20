@@ -56,7 +56,7 @@ The file is long (about 230,000 characters), and we have not tested whether free
 
 **What it costs:** AI Pitstop is free. The audit runs on your own model: on our small test setups about 3 to 4 minutes and $1 at API list prices (Claude Sonnet 5.5), more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits; how much of them a large setup takes, we have not measured.
 
-**Tested so far** with Claude models on Linux (Claude Code, Claude API), and once with a Gemini model in chat mode. Not yet tested on Windows or macOS, or on setups built on OpenAI or Google models, although there are entries for both. If the skill does not load, say "follow skills/pitstop/SKILL.md to audit my setup" in a clone. Feedback is very welcome.
+**Tested so far** with Claude models on Linux (Claude Code, Claude API), once in the Claude chat app (Opus 5.5, about 3 minutes for a short set of instructions) and once with a Gemini model in chat mode. Not yet tested on Windows or macOS, or on setups built on OpenAI or Google models, although there are entries for both. If the skill does not load, say "follow skills/pitstop/SKILL.md to audit my setup" in a clone. Feedback is very welcome.
 
 ## Privacy
 - A coding agent reads your real setup, no copy needed. Before it opens your files, it lists what it wants to read and waits for your answer. You can exclude files or say "no logs" (logs hold conversation content).
