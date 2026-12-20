@@ -1,0 +1,23 @@
+# The three checks from AGENTS.md, on every push and pull request. Standard library only, nothing to install.
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # !cancelled(): run every check, even if an earlier one failed
+      - name: Entries
+        if: ${{ !cancelled() }}
+        run: python3 -I kb/tools/check_entries.py kb
+      - name: Measurements
+        if: ${{ !cancelled() }}
+        run: python3 -I kb/tools/check_measurements.py kb --quiet
+      - name: Chat file is current
+        if: ${{ !cancelled() }}
+        run: python3 -I kb/tools/build_chat_file.py --check

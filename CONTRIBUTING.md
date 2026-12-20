@@ -5,7 +5,7 @@ Contributions are welcome, mainly to the knowledge base (`kb/`). The rule that m
 ## Knowledge base entries
 - One Markdown file per entry: `kb/entries/<provider>/<id>.md`. The file name is the id (kebab-case, unique).
 - YAML frontmatter: fields and allowed values are in [`kb/README.md`](kb/README.md), *Entry schema*; the `effect` anchors in *Effect scale*, the trust levels in *Trust levels*.
-- Before finishing: `python3 -I kb/tools/check_entries.py kb`, then rebuild the chat file with `python3 -I kb/tools/build_chat_file.py`.
+- Before finishing: `python3 -I kb/tools/check_entries.py kb`, then rebuild the chat file with `python3 -I kb/tools/build_chat_file.py`. GitHub runs these checks and the one for measurements again on every push and pull request.
 - Own measurements: follow [`MEASURE.md`](MEASURE.md). Own numbers never go into an entry.
 - One entry = one claim. Several facts → several entries.
 - `quote`: one contiguous verbatim excerpt. Only if the claim needs several passages together: up to 3 parts from the same `source` page, written `"part 1" ; "part 2"`. `verify_quotes.py` checks each part.
