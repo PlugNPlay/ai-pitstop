@@ -21,4 +21,5 @@ Own inference from the 5-minute expiry and the break-even (not stated as a rule 
 
 ## Caveats
 Quotes are a table row (prompt caching multipliers table) and the break-even sentence below it on the same page. Price and break-even of the 5-minute write: cache-write-multiplier-5m. Cache-read multiplier differs per model (0.1x on most models, see cache-read-multiplier-new-models). The multipliers stack with batch and data-residency modifiers.
+These are API prices. How cache writes count toward subscription limits is not documented, see claude-code-cache-ttl-config.
 Effect assumes the TTL currently does not fit the usage pattern (1h on bursts, or 5m with idle gaps) and cache writes are about a third of cost (estimate, not from the pricing page).

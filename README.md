@@ -30,6 +30,8 @@ Needs version 2.1.275 or later.
 1. Type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop`. Claude Code asks twice: press `y` to add the marketplace, then Enter for "Install for you".
 2. Say "audit my setup with AI Pitstop".
 
+**Keep it up to date.** The knowledge base is installed with the skill and stays as it is until you update it. Claude Code has automatic updates off for marketplaces like this one. To turn them on, open `/plugin`, go to **Marketplaces**, select `ai-pitstop` and turn on auto-update. To update by hand, run `claude plugin update ai-pitstop@ai-pitstop` in your shell, then `/reload-plugins`. The audit also tells you when your copy is outdated.
+
 ### Another coding agent
 For agents that read files, such as Codex or Gemini CLI.
 1. Run `git clone https://github.com/PlugNPlay/ai-pitstop` and start the agent in the new folder.

@@ -22,4 +22,5 @@ API-key users with long idle gaps: consider `promptCacheTtl: 1h` (writes cost mo
 ## Caveats
 Precedence: FORCE_PROMPT_CACHING_5M=1, then env var, then setting, then subagent `cacheTtl` frontmatter (v2.1.248+), then ENABLE_PROMPT_CACHING_1H=1, then default. A 1h TTL costs more on short bursts that never idle past 5 minutes. Gateways must forward the `anthropic-beta` header.
 Subagent frontmatter: `cacheTtl` sits inside the `experimental` field, and a `1h` value there is ignored while a subscription is running on usage credits.
+On a subscription: the official pages we checked (Claude Code costs, prompt caching and errors, and three support articles on plan limits, 2026-12-20) do not say how cache writes and reads count toward the five-hour and weekly limits. Do not promise a saving there; compare your own usage before and after a change.
 Effect assumes API-key billing with frequent idle gaps between 5 and 60 minutes.
