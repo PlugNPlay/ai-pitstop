@@ -4,7 +4,7 @@
 
 Your coding agent reads your setup (instructions, skills, hooks, settings, session logs, scheduled runs, code that calls models) and compares it with a knowledge base of dated, sourced facts about models, prices, limits and techniques. You get one report with ranked proposals. Each one says where the problem is, what the evidence is, which source it rests on and how to check that the change helped. The audit only proposes: it is told to change nothing in your setup, and you or your agent decide what to apply (see [Disclaimer](#disclaimer)).
 
-**Is this for you?** Yes, if you use a coding agent with your own instructions, hooks or skills, if your code calls a model API, or if you run agents on a schedule. Chat apps with custom instructions work too, but expect fewer findings. It is free.
+**Is this for you?** Yes, if you use a coding agent with your own instructions, hooks or skills, if your code calls a model API, or if you run agents on a schedule. Chat apps with custom instructions work too, but expect fewer findings. It is free: [start here](#quickstart).
 
 ## What a report looks like
 From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html). The setup in it is invented: a small shop project with a daily report job that calls a model API, a nightly agent run, hooks and skills.
@@ -17,7 +17,9 @@ From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-
 
 "Observed" means that the logs show it already cost something. "Possible" means that the condition is there, but no effect was seen yet.
 
-[![The list of findings in the example report: number, finding, status, what it holds for, confidence](examples/report.png)](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html)
+One finding in full (click for the whole report):
+
+[![Finding 1 of the example report with location, evidence, source entry, effect, confidence, proposal and how to verify](examples/report.png)](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html)
 
 ## Quickstart
 Pick the line that fits you:
@@ -29,7 +31,7 @@ Pick the line that fits you:
 What happens then:
 1. It looks at file names and sizes only and sends you one message: what it plans to read, and up to 5 questions with defaults. "ok" is enough.
 2. It audits without further questions and saves the report as one HTML page (in a chat app, the report may come as text).
-3. You pick proposals and apply them yourself, or give the report to your own agent, for example: "Apply findings 1 and 3 from pitstop-report-<date>.html, one at a time, and run the check named in each." Change one thing at a time.
+3. You pick proposals and apply them yourself, or give the report to your own agent, for example: "Apply findings 1 and 3 from `pitstop-report-2026-12-20.html`, one at a time, and run the check named in each." Change one thing at a time.
 
 **What it costs:** AI Pitstop is free. The audit runs on your own model: about 3 to 4 minutes and $1 at API list prices on our small test setups, more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits.
 
