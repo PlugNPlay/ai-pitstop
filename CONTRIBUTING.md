@@ -5,10 +5,10 @@ Contributions are welcome, mainly to the knowledge base (`kb/`). The rule that m
 ## Knowledge base entries
 - One Markdown file per entry: `kb/entries/<provider>/<id>.md`. The file name is the id (kebab-case, unique).
 - YAML frontmatter: fields and allowed values are in [`kb/README.md`](kb/README.md), *Entry schema*; the `effect` anchors in *Effect scale*, the trust levels in *Trust levels*.
-- Before finishing: `python3 -I kb/tools/check_entries.py kb`, then rebuild the chat file with `python3 -I kb/tools/build_chat_file.py`. GitHub runs these checks and the one for measurements again on every push and pull request.
+- Before finishing: `python3 -I kb/tools/check_entries.py kb`, then rebuild the chat file with `python3 -I kb/tools/build_chat_file.py`. GitHub runs these checks, the one for measurements and the tests of `kb/tools/` again on every push and pull request.
 - Own measurements: follow [`MEASURE.md`](MEASURE.md). Own numbers never go into an entry.
 - One entry = one claim. Several facts → several entries.
-- `quote`: one contiguous verbatim excerpt. Only if the claim needs several passages together: up to 3 parts from the same `source` page, written `"part 1" ; "part 2"`. `verify_quotes.py` checks each part.
+- `quote`: one contiguous verbatim excerpt. Only if the claim needs several passages together: up to 3 parts from the same `source` page, written `"part 1" ; "part 2"`. `python3 -I kb/tools/verify_quotes.py kb --ids <id>` checks each part; GitHub runs it for the entries a pull request changes, and weekly for all.
 - Body: **Claim** (1-3 sentences), **How to use** (first what to look at in a setup to see whether the claim applies, and where it usually is; then what to change. Audits take their checks from here, so an entry that leaves this out cannot be checked), **Caveats** (limits and exceptions; last line `Effect assumes ...`: the kind of setup the `effect` values hold for).
 - Every price or limit number in the claim must appear in the quote.
 - Conflicting sources go into Caveats, not into silent overrides.

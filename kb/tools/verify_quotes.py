@@ -4,8 +4,9 @@ kb_dir: default is the kb this script is in; no entry files there = exit 1.
 --ids: only entries whose path or frontmatter id contains one of the ids (fetches only their hosts); an id that
 matches no entry is named on stderr and the exit status is 2.
 Multi-part quotes ("a" ; "b") are checked per part; worst part wins; >3 parts = PARTS>3.
-Status: exact (normalized substring) | fuzzy:<ratio> (best window >=0.9) | MISS:<ratio> | FETCH:<err>."""
-import sys, os, re, glob, html, urllib.request, difflib, unicodedata
+Status: exact (normalized substring) | fuzzy:<ratio> (best window >=0.9) | MISS:<ratio> | FETCH:<err>.
+Exit status 1 if any quote is not confirmed (MISS, PARTS>3, FETCH); those lines are repeated on stderr."""
+import sys, os, re, glob, html, time, urllib.request, difflib, unicodedata
 a = sys.argv[1:]
 ids = a.pop(a.index('--ids')+1).split(',') if '--ids' in a else None
 if ids: a.remove('--ids')
@@ -17,11 +18,16 @@ def norm(t):
     t = t.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('–', '-').replace('—', '-')
     return re.sub(r'\s+', ' ', re.sub(r'[*_`#>|]', ' ', t)).strip().lower()
 def text(url):
-    r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 kb-verify'}), timeout=30)
-    t = r.read().decode('utf-8', 'replace')
+    for wait in (5, 20, None):  # a page that is briefly unreachable is not a wrong quote: try 3 times
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 kb-verify'}), timeout=30)
+            t = r.read().decode('utf-8', 'replace'); break
+        except OSError:
+            if wait is None: raise
+            time.sleep(wait)
     t = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', t)
     return norm(re.sub(r'<[^>]+>', ' ', t))
-cache = {}
+cache = {}; bad = []
 unmatched = set(ids or ())
 for f in files:
     fm = dict(re.findall(r'^(\w+):\s*(.*)$', open(f).read().split('---')[1], re.M))
@@ -34,8 +40,11 @@ for f in files:
     url = fm['source'].strip()
     parts = [norm(x.strip().strip('"\'')) for x in re.split(r'"\s*;\s*"', fm['quote'].strip())]
     try:
-        if url not in cache: cache[url] = text(url)
-        t = cache[url]; res = []
+        if url not in cache:
+            try: cache[url] = text(url)
+            except Exception as e: cache[url] = e  # kept: the next entry with this source must not wait again
+        if isinstance(t := cache[url], Exception): raise t
+        res = []
         for q in parts:
             if q in t: res.append((2, 'exact')); continue
             n = len(q); best = 0
@@ -49,7 +58,9 @@ for f in files:
         if len(parts) > 3: res.append((0, f'PARTS>3:{len(parts)}'))
         st = min(res)[1] + (f' ({len(parts)} parts)' if len(parts) > 1 else '')
     except Exception as e: st = f'FETCH:{type(e).__name__}:{e}'[:80]
-    print(f'{f.split("entries/")[1]}\t{st}\t{url}', flush=True)
+    row = f'{f.split("entries/")[1]}\t{st}\t{url}'; print(row, flush=True)
+    if not st.startswith(('exact', 'fuzzy')): bad.append(row)
 if unmatched:
     print('verify_quotes: no entry matches --ids: ' + ', '.join(sorted(unmatched)), file=sys.stderr)
     sys.exit(2)
+if bad: sys.exit('\n'.join([f'FAIL {len(bad)} quotes not confirmed:', *bad]))

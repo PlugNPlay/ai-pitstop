@@ -1,10 +1,10 @@
-# The three checks from AGENTS.md, on every push and pull request. Standard library only, nothing to install.
+# The checks from AGENTS.md, on every push and pull request.
 name: checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  checks:
+  checks:  # standard library only, nothing to install
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,3 +21,19 @@ jobs:
       - name: Chat file is current
         if: ${{ !cancelled() }}
         run: python3 -I kb/tools/build_chat_file.py --check
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Without bwrap and pasta the sandbox tests skip themselves; Ubuntu blocks bwrap until the sysctl is off
+      - name: Install pytest and the sandbox programs
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy bubblewrap passt
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q pytest==9.2.0 pytest-xdist==3.8.0
+      - name: Tests of kb/tools
+        run: '"$RUNNER_TEMP/venv/bin/python" -m pytest -q kb/tools -n auto -rs'

@@ -1,0 +1,28 @@
+# Is every quote still on its source page? Weekly for all entries, in a pull request only for the entries it changes.
+# Not on every push: a source page that changed or is down says nothing about the push.
+name: quotes
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths: ['kb/entries/**', 'kb/tools/verify_quotes.py', '.github/workflows/quotes.yml']
+permissions:
+  contents: read
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2  # a pull request is checked out as a merge commit; HEAD^1 is the state before it
+      - name: Quotes of the changed entries
+        if: github.event_name == 'pull_request'
+        run: |
+          ids=$(git diff --name-only --diff-filter=d HEAD^1 HEAD -- 'kb/entries/*.md' | sed 's|^kb/entries/||' | paste -sd,)
+          if [ -n "$ids" ]; then python3 -I kb/tools/verify_quotes.py kb --ids "$ids"; else echo "no entry added or changed"; fi
+      - name: Quotes of all entries
+        if: github.event_name != 'pull_request'
+        run: python3 -I kb/tools/verify_quotes.py kb
