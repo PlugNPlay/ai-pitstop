@@ -4,12 +4,10 @@
 
 The AI you already use, a coding agent or a chat app, reads how you have set it up (instructions, settings, logs, code that calls models) and compares that with a knowledge base of dated, sourced facts about models, prices, limits and techniques. You get one report with ranked proposals. Each one says where the problem is, what the evidence is, which source it rests on and how to check that the change helped. The audit only proposes: it is told to change nothing in your setup, and you or your agent decide what to apply (see [Disclaimer](#disclaimer)).
 
-**Is this for you?** It is free, and it fits best if one of these is you:
-- You use a coding agent such as Claude Code with your own instructions, hooks or skills, or run one on a schedule.
-- Your own code calls a model API.
-- You use a chat app (ChatGPT, Claude, Gemini) with custom or project instructions. Expect fewer findings here.
-
-How to start is in the [Quickstart](#quickstart).
+**Is this for you?** It is free. Pick what you use and go straight to the steps:
+- **[Claude Code](#claude-code)** or **[another coding agent](#another-coding-agent)** with your own instructions, hooks or skills. In one of our tests, the instructions loaded in every session shrank from 7,408 to about 200 tokens.
+- **[Your own code that calls a model API](#your-own-code-that-calls-a-model-api)**.
+- **[ChatGPT, Claude or Gemini in the browser](#chat-app-in-the-browser)** with custom or project instructions. No installation and no technical knowledge needed, but expect fewer findings.
 
 ## What a report looks like
 From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html). The setup in it is invented: a small shop project with a daily report job that calls a model API, a nightly agent run, hooks and skills.
@@ -27,36 +25,41 @@ One finding in full (click it for the whole report). The scores run from -2 to +
 [![Finding 5 of the example report with location, evidence, source entry, effect, confidence, proposal and how to verify](examples/report.png)](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html)
 
 ## Quickstart
-**Claude Code** (version 2.1.275 or later)
+### Claude Code
+Needs version 2.1.275 or later.
 1. Type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop`.
 2. Say "audit my setup with AI Pitstop".
 
-**Another coding agent that reads files** (Codex, Gemini CLI and others)
+### Another coding agent
+For agents that read files, such as Codex or Gemini CLI.
 1. Run `git clone https://github.com/PlugNPlay/ai-pitstop` and start the agent in the new folder.
 2. Say "follow skills/pitstop/SKILL.md to audit my setup".
 
-**Your own code that calls a model API:** you need one of the coding agents above to read it. Name the folder: "audit the code in ~/my-app with AI Pitstop". Without a coding agent, use the chat way and paste the code that calls the model, with its prompts.
+### Your own code that calls a model API
+- **With a coding agent:** set it up as above, then name the folder: "audit the code in ~/my-app with AI Pitstop".
+- **Without one:** follow the steps for the chat app below. In step 3, attach the files that call the model, the prompts they send and, if you have it, a sample of the logged token usage. Remove keys first.
 
-**Chat app in the browser** (ChatGPT, Claude, Gemini)
+### Chat app in the browser
 1. Open [this one file](chat/ai-pitstop-chat.md) and click the download button (arrow down, top right).
-2. Attach it to a new chat.
-3. Paste your custom instructions, and the project instructions and saved prompts you use most. Write "audit my setup".
+2. Attach it to a new chat in ChatGPT, Claude or Gemini.
+3. Paste your custom instructions (in the settings of the app), and the instructions of the projects you use most. Remove names and anything confidential.
+4. Write "audit my setup".
 
-Example from our test with invented instructions: "Answer briefly" and "Always write at least 800 words" contradict each other; the proposal was to delete the second rule and compare three emails before and after.
+You get a list of changes to your instructions. Example from our test with invented instructions: "Answer briefly" and "Always write at least 800 words" contradict each other, so delete the second one and compare three emails before and after. A plain chat cannot open or change your files or settings.
 
-The file is long (about 230,000 characters). If the app could not read all of it, the AI is told to say so in its first message.
+The file is long (about 230,000 characters), and we have not tested whether free plans can take it. If the app could not read all of it, the AI is told to say so in its first message.
 
-What happens then:
-1. It looks at file names and sizes only and sends you one message: what it plans to read, where it will save the report, and up to 5 questions with defaults. "ok" is enough.
+### What happens then
+1. You get one message: what it plans to read, where it will save the report, and up to 5 questions with defaults. "ok" is enough. Until then a coding agent looks at file names and sizes, not at the contents.
 2. It audits without further questions and saves the report as one HTML page (in a chat app, the report may come as text).
 3. You pick proposals and apply them yourself, or give the report to your own agent, for example: "Apply findings 1 and 3 from `pitstop-report-2026-12-20.html`, one at a time, and run the check named in each." Change one thing at a time.
 
-**What it costs:** AI Pitstop is free. The audit runs on your own model: about 3 to 4 minutes and $1 at API list prices on our small test setups, more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits; how much of them a large setup takes, we have not measured.
+**What it costs:** AI Pitstop is free. The audit runs on your own model: on our small test setups about 3 to 4 minutes and $1 at API list prices (Claude Sonnet 5.5), more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits; how much of them a large setup takes, we have not measured.
 
 **Tested so far** with Claude models on Linux (Claude Code, Claude API), and once with a Gemini model in chat mode. Not yet tested on Windows or macOS, or on setups built on OpenAI or Google models, although there are entries for both. If the skill does not load, say "follow skills/pitstop/SKILL.md to audit my setup" in a clone. Feedback is very welcome.
 
 ## Privacy
-- The audit reads your real setup, no copy needed. Before it opens your files, it lists what it wants to read and waits for your answer. You can exclude files or say "no logs" (logs hold conversation content).
+- A coding agent reads your real setup, no copy needed. Before it opens your files, it lists what it wants to read and waits for your answer. You can exclude files or say "no logs" (logs hold conversation content).
 - Everything it then reads goes to the provider of the model you use, as in any other session. Nothing is sent to this project.
 - The skill is told not to write secrets or personal data into the report, but a file you allow may contain them: exclude it or clean it first. In a chat app, remove them before you paste.
 
