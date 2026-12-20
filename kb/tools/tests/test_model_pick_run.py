@@ -1,11 +1,11 @@
 """Tests for kb/tools/model_pick_run.py (protocol model-pick-counterfactual; contract: tests/MODEL_PICK_API.md).
-Written before the implementation (TDD): the code agent makes them pass without editing this file.
 Synthetic transcripts only (built in tmp_path), stdlib + pytest, no network. Costs are hand-computed:
 unit k = 100_000 tokens of each kind; per k: opus 4.675, sonnet 2.805, haiku 0.935 USD (see mp_helpers.py)."""
 import json, subprocess, sys
 
 import pytest
-from mp_helpers import (Lazy, FIX, HAIKU, KINDS, OPUS, SONNET, TOOLS, UNIT, line, mod, session, subagent, ts, user,
+from kb.tools import model_pick_run
+from mp_helpers import (FIX, HAIKU, KINDS, OPUS, SONNET, TOOLS, UNIT, line, session, subagent, ts, user,
                         write_jsonl)
 
 SINCE, UNTIL = '2026-11-01', '2026-12-01'
@@ -13,15 +13,12 @@ SINCE, UNTIL = '2026-11-01', '2026-12-01'
 
 @pytest.fixture
 def run():
-    return Lazy('model_pick_run')
+    return model_pick_run
 
 
 @pytest.fixture
 def cfg(run):
-    class Cfg:                                  # (prices, rules), loaded lazily inside the test body
-        def __iter__(self):
-            return iter((run.load_prices(FIX / 'prices.json'), run.load_rules(FIX / 'rules.json')))
-    return Cfg()
+    return run.load_prices(FIX / 'prices.json'), run.load_rules(FIX / 'rules.json')
 
 
 def agg(run, cfg, root, since=SINCE, until=UNTIL, reference=OPUS):
@@ -329,7 +326,6 @@ def test_aggregate_rejects_unknown_reference(run, cfg, tmp_path):
 
 # ---- CLI ----
 def cli(*args):
-    assert (TOOLS / 'model_pick_run.py').exists(), 'model_pick_run.py does not exist yet (red)'
     return subprocess.run([sys.executable, '-I', str(TOOLS / 'model_pick_run.py'), *args], capture_output=True, text=True,
                           timeout=60)
 

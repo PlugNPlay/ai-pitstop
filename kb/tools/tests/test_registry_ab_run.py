@@ -1,16 +1,12 @@
-"""Tests for registry_ab_run.py (protocol kb/protocols/script-registry-ab.md). Written before the implementation (TDD):
-the code agent makes them pass without editing this file.
+"""Tests for registry_ab_run.py (protocol kb/protocols/script-registry-ab.md).
 `claude` is a fake executable passed via CLAUDE_BIN; a second fake named `claude` on PATH fails (must stay unused unless
 CLAUDE_BIN is unset). The fake runs in the real jail: it can reach nothing outside its copy, so its mode is written into its
 text and its call record is the first line of its output. The runner runs from a temp KB (copies of tools, protocol, fixture)."""
 import hashlib, http.server, json, os, re, shutil, signal, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 import pytest
+from regab_helpers import FIX, PROTO, REPO, TOOLS
 
-REPO = Path(__file__).resolve().parents[3]
-TOOLS = REPO / 'kb' / 'tools'
-PROTO = 'script-registry-ab'
-FIX = REPO / 'kb' / 'protocols' / 'fixtures' / PROTO
 TASKS = json.loads((FIX / 'tasks.json').read_text())
 pytestmark = pytest.mark.skipif(not (shutil.which('bwrap') and shutil.which('pasta')), reason='needs bwrap and pasta')
 
@@ -128,8 +124,7 @@ class W:
         self.tools.mkdir(parents=True)
         names = ['registry_ab_run.py', 'kb_rev.py', 'check_measurements.py'] + (['registry_ab_report.py'] if real_report else [])
         for f in names:
-            if (TOOLS / f).exists():  # missing before implementation: the test then fails, it does not error
-                shutil.copy(TOOLS / f, self.tools / f)
+            shutil.copy(TOOLS / f, self.tools / f)
         if not real_report:
             (self.tools / 'registry_ab_report.py').write_text(STUB_REPORT)
         (self.kb / 'protocols').mkdir()

@@ -1,5 +1,4 @@
-"""Spec of one new runner pre-check of registry_ab_run.py: "fixture changed" (written first, RED until the code agent
-implements it; the code agent must not edit this file).
+"""Spec of one runner pre-check of registry_ab_run.py: "fixture changed".
 Rule: before the first model call the runner hashes the whole fixture folder (kb/protocols/fixtures/<protocol>/, the same
 tree hash the report uses: first 12 hex chars) and compares it with `fixture_sha256: <12 hex>` in kb/protocols/<protocol>.md.
 Mismatch, or no pinned value at all: exit 2 (pre-check status), stderr line `FAIL fixture changed: ...` that names both the

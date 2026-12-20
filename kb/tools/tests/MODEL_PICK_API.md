@@ -1,6 +1,5 @@
 # API contract: protocol `model-pick-counterfactual`
-Written by the test agent; the code agent implements `kb/tools/model_pick_run.py` and `kb/tools/model_pick_report.py` so that
-`kb/tools/tests/test_model_pick_run.py` and `test_model_pick_report.py` pass **without editing them**. Stdlib only, no network.
+What `kb/tools/model_pick_run.py` and `kb/tools/model_pick_report.py` promise; checked by `kb/tools/tests/test_model_pick_*.py`. Stdlib only, no network.
 Shared test builders: `mp_helpers.py`; synthetic inputs: `fixtures/model_pick/{prices,rules}.json`.
 Question: how much cheaper (API-price equivalent) is the actual per-message model mix than pricing the same tokens at one reference model.
 Kinds of tokens (keys everywhere): `in`, `cw5`, `cw1h`, `cr`, `out`. Prices in $/MTok. Costs in USD (float) inside functions/raw JSON, integer micro-USD in the YAML.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate kb/entries/*/*.md frontmatter (flat 'key: value' lines). Stdlib only. exit 0 = valid.
-Checks: required keys and enums, dates, effect (all 4 goals, -2..+2 in 0.5 steps), effect_kind (one kind for all goals or one per goal),
+Checks: required keys and enums, file name = id, id unique, dates, effect (all 4 goals, -2..+2 in 0.5 steps), effect_kind (one kind for all goals or one per goal),
 'measured' only where kb/measurements/<id>/ has a file, observed_on model id format.
 usage: python3 -I check_entries.py [kb_dir]"""
 import sys, os, re, glob
@@ -21,9 +21,10 @@ def pairs(v):
         if ':' not in part: return None
         k, x = part.split(':', 1); out[k.strip()] = x.strip()
     return out
+files = sorted(glob.glob(f'{d}/entries/*/*.md')); seen = {}
 bad = 0
-if not glob.glob(f'{d}/entries/*/*.md'): bad = 1; print(f'FAIL no entry files in {d}/entries')
-for f in sorted(glob.glob(f'{d}/entries/*/*.md')):
+if not files: bad = 1; print(f'FAIL no entry files in {d}/entries')
+for f in files:
     head = open(f).read().split('---')
     fm = dict(re.findall(r'^(\w+):\s*(.*)$', head[1], re.M)) if len(head) > 2 else {}
     err = [f'missing {k}' for k in REQ if not fm.get(k)]
@@ -32,6 +33,10 @@ for f in sorted(glob.glob(f'{d}/entries/*/*.md')):
     for k in ('retrieved', 'review_after'):
         if fm.get(k) and not DATE.fullmatch(fm[k]): err.append(f'{k} not YYYY-MM-DD')
     if fm.get('provider') and os.path.basename(os.path.dirname(f)) != fm['provider']: err.append('folder != provider')
+    if fm.get('id'):
+        if os.path.basename(f) != fm['id'] + '.md': err.append('file name != id')
+        if fm['id'] in seen: err.append(f'duplicate id, also in {seen[fm["id"]]}')
+        seen.setdefault(fm['id'], f)
     ef = pairs(fm.get('effect', ''))
     if fm.get('effect'):
         if ef is None or sorted(ef) != sorted(GOALS): err.append('effect must be {cost, quality, speed, reliability}')
@@ -56,5 +61,5 @@ for f in sorted(glob.glob(f'{d}/entries/*/*.md')):
         items = [x.strip() for x in m.group(1).split(',')] if m else []
         if not items or not all(MODEL.fullmatch(x) for x in items): err.append('observed_on must be [model-id, ...] (lowercase ids)')
     if err: bad = 1; print(f'FAIL {f}: {"; ".join(err)}')
-print('ok' if not bad else 'invalid', f'({len(glob.glob(f"{d}/entries/*/*.md"))} entries)')
+print('ok' if not bad else 'invalid', f'({len(files)} entries)')
 sys.exit(bad)

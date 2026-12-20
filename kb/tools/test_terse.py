@@ -1,10 +1,10 @@
 """Tests for terse_run.py / terse_report.py with a FAKE claude binary (no model is called). Run: python3 -I kb/tools/test_terse.py
 Covers the negative tests of MEASURE.md: n < 3, unequal control, wrong entry id (before any call), timeout/blocked run, no result file on failure."""
-import os, sys, json, shutil, subprocess, tempfile, unittest, re
+import os, sys, json, shutil, subprocess, tempfile, unittest
 HERE = os.path.dirname(os.path.abspath(__file__)); KB = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import terse_run, terse_report
-RUN = [sys.executable, '-I', f'{HERE}/terse_run.py']; REP = [sys.executable, '-I', f'{HERE}/terse_report.py']
+REP = [sys.executable, '-I', f'{HERE}/terse_report.py']
 FAKE = r'''#!/usr/bin/env python3
 import sys, json, os, time, re
 a = sys.argv[1:]
@@ -32,6 +32,7 @@ QS = [[{"q": "Which port?", "a": ["8080"]}, {"q": "Which database host?", "a": [
       [{"q": "Who is notified?", "a": ["pager_main"]}, {"q": "After how many fails?", "a": ["3"]}, {"q": "Window?", "a": ["15"]}, {"q": "Created?", "a": ["2026-04-01"]}, {"q": "Limit?", "a": ["40"]}]]
 
 class T(unittest.TestCase):
+    raw_text = None  # raw.json of one good run, shared by the report tests
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.fake = f'{self.d}/claude'
         open(self.fake, 'w').write(FAKE); os.chmod(self.fake, 0o755)
@@ -40,12 +41,11 @@ class T(unittest.TestCase):
         self.q = f'{self.d}/q.json'; json.dump(QS, open(self.q, 'w')); self.log = f'{self.d}/calls.log'
     def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
     def run_(self, mode='', **kw):
-        a = dict(entry='terse-internal-files', n='3', work='w', files=self.files, env={}); a.update(kw)
-        cmd = RUN + ['--files'] + a['files'] + ['--questions', self.q, '--supports', a['entry'], '--protocol', 'terse-english', '--date', '2026-11-27',
-                     '--work', f'{self.d}/{a["work"]}', '--out-dir', f'{self.d}/out', '--n', a['n']]
-        env = dict(os.environ, CLAUDE_BIN=self.fake, FAKE_MODE=mode, FAKE_LOG=self.log, **a['env'])
-        p = subprocess.run(cmd, capture_output=True, text=True, env=env); self.last = p
-        return p
+        a = dict(script=f'{HERE}/terse_run.py', entry='terse-internal-files', n='3', work='w', files=self.files, env={}); a.update(kw)  # work: relative to the temp folder, or absolute
+        cmd = [sys.executable, '-I', a['script'], '--files'] + a['files'] + ['--questions', self.q, '--supports', a['entry'], '--protocol', 'terse-english', '--date', '2026-11-27',
+                     '--work', os.path.join(self.d, a['work']), '--out-dir', f'{self.d}/out', '--n', a['n']]
+        env = {**os.environ, 'CLAUDE_BIN': self.fake, 'FAKE_MODE': mode, 'FAKE_LOG': self.log, **a['env']}
+        return subprocess.run(cmd, capture_output=True, text=True, env=env)
     def ncalls(self): return len(open(self.log).read().split('\n')) - 1 if os.path.exists(self.log) else 0
     def noout(self): self.assertFalse(os.path.exists(f'{self.d}/out/style.yaml') or os.path.exists(f'{self.d}/out/lang.yaml'))
 
@@ -80,25 +80,20 @@ class T(unittest.TestCase):
     def test_is_error(self):
         p = self.run_('iserror'); self.assertEqual(p.returncode, 2); self.assertIn('returned an error', p.stderr); self.noout()
     def test_bad_bin(self):
-        env = dict(os.environ, CLAUDE_BIN=f'{self.d}/nope'); cmd = RUN + ['--files'] + self.files + ['--questions', self.q, '--supports', 'terse-internal-files',
-            '--protocol', 'terse-english', '--date', '2026-11-27', '--work', f'{self.d}/w', '--out-dir', f'{self.d}/out']
-        p = subprocess.run(cmd, capture_output=True, text=True, env=env); self.assertEqual(p.returncode, 2); self.assertIn('CLAUDE_BIN', p.stderr)
+        p = self.run_(env={'CLAUDE_BIN': f'{self.d}/nope'}); self.assertEqual(p.returncode, 2); self.assertIn('CLAUDE_BIN', p.stderr)
     def test_work_inside_repo(self):
-        p = self.run_(work='w'); os.makedirs(f'{self.d}/x'); cmd = [a for a in self.last.args]
-        cmd[cmd.index('--work') + 1] = f'{KB}/../scratch-test'; env = dict(os.environ, CLAUDE_BIN=self.fake, FAKE_LOG=self.log)
-        p = subprocess.run(cmd, capture_output=True, text=True, env=env); self.assertEqual(p.returncode, 2); self.assertIn('outside the repo', p.stderr)
+        p = self.run_(work=f'{KB}/../scratch-test'); self.assertEqual(p.returncode, 2); self.assertIn('outside the repo', p.stderr)
         self.assertFalse(os.path.exists(f'{KB}/../scratch-test'))
     def test_work_inside_repo_via_symlink(self):  # a path through a symlink (e.g. /home -> /var/home) must not switch the guard off
         repo = f'{self.d}/repo'
         for d in ('tools', 'entries', 'protocols'): shutil.copytree(f'{KB}/{d}', f'{repo}/kb/{d}', ignore=shutil.ignore_patterns('__pycache__', 'tests', 'fixtures', '.pytest_cache'))
         link = f'{self.d}/link'; os.symlink(repo, link)
         for start, work in ((link, repo), (repo, link), (link, link)):
-            cmd = [sys.executable, '-I', f'{start}/kb/tools/terse_run.py', '--files'] + self.files + ['--questions', self.q, '--supports', 'terse-internal-files',
-                   '--protocol', 'terse-english', '--date', '2026-11-27', '--work', f'{work}/w', '--out-dir', f'{self.d}/out']
-            p = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, CLAUDE_BIN=self.fake, FAKE_LOG=self.log))
+            p = self.run_(script=f'{start}/kb/tools/terse_run.py', work=f'{work}/w')
             self.assertEqual(p.returncode, 2); self.assertIn('outside the repo', p.stderr); self.assertFalse(os.path.exists(f'{repo}/w'))
     def raw(self):
-        self.assertEqual(self.run_().returncode, 0); return json.load(open(f'{self.d}/w/raw.json'))
+        if T.raw_text is None: self.assertEqual(self.run_().returncode, 0); T.raw_text = open(f'{self.d}/w/raw.json').read()
+        return json.loads(T.raw_text)
     def report(self, raw):
         rf = f'{self.d}/raw2.json'; json.dump(raw, open(rf, 'w')); shutil.rmtree(f'{self.d}/out', ignore_errors=True)
         return subprocess.run(REP + ['--raw', rf, '--out-dir', f'{self.d}/out'], capture_output=True, text=True)

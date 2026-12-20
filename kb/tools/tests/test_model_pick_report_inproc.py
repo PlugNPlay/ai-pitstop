@@ -370,14 +370,13 @@ def test_main_fail_malformed_content_in_check(w, capsys):
 
 def test_main_malformed_content_message_names_exception(w, capsys):
     doc = raw_doc(three()); del doc['reference']
-    lines = failed(w.run(capsys, doc), w, f"raw {w.raw}: malformed content (KeyError: 'reference')")
+    failed(w.run(capsys, doc), w, f"raw {w.raw}: malformed content (KeyError: 'reference')")
 
 
 def test_main_fail_build_yaml_malformed(w, capsys):
     for key in ('prices_date', 'versions', 'malformed_lines', 'synthetic_messages', 'unpriced_messages'):
         doc = raw_doc(three()); del doc[key]
-        lines = failed(w.run(capsys, doc), w, f"raw {w.raw}: malformed content (KeyError: '{key}')")
-        assert len(lines) == 2
+        assert len(failed(w.run(capsys, doc), w, f"raw {w.raw}: malformed content (KeyError: '{key}')")) == 2
 
 
 def test_main_fail_entry(w, capsys):

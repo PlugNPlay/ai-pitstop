@@ -1,6 +1,6 @@
 """Spec: heredoc bodies are data, not commands (protocol script-registry-ab, reuse rule, decided 12-01: lines between
-`<<WORD` / `<<'WORD'` / `<<"WORD"` / `<<-WORD` and the closing `WORD` line are skipped before splitting). RED until the code
-agent implements it in registry_ab_report.py; the code agent must not edit this file."""
+`<<WORD` / `<<'WORD'` / `<<"WORD"` / `<<-WORD` and the closing `WORD` line are skipped before splitting).
+Implemented in registry_ab_report.py."""
 import pytest
 from regab_helpers import load_tool
 from test_registry_ab_report import B_TOK, KNIT, W, events, ok, split

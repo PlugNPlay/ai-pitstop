@@ -1,14 +1,10 @@
-"""Tests for registry_ab_report.py (protocol kb/protocols/script-registry-ab.md). Written before the implementation (TDD):
-the code agent makes them pass without editing this file.
+"""Tests for registry_ab_report.py (protocol kb/protocols/script-registry-ab.md).
 Each test builds a temp KB (copies of the real tools, protocol and fixture) plus fake stream-json raw files and a runs.jsonl,
 then runs the report as a subprocess. No network, no real claude."""
-import csv, hashlib, importlib.util, io, json, re, shutil, subprocess, sys
-from pathlib import Path
+import csv, hashlib, io, json, re, shutil, subprocess, sys
+from kb.tools.kb_rev import protocol_rev
+from regab_helpers import FIX, PROTO, REPO, TOOLS
 
-REPO = Path(__file__).resolve().parents[3]
-TOOLS = REPO / 'kb' / 'tools'
-PROTO = 'script-registry-ab'
-FIX = REPO / 'kb' / 'protocols' / 'fixtures' / PROTO
 MODEL, VERSION = 'claude-haiku-5-5', '2.1.330'
 TREE = 'ab' * 32
 KNIT = 'python3 tools/knit.py out/orders-all.csv data/orders-2026-10.csv data/orders-2026-11.csv'
@@ -69,8 +65,7 @@ class W:
         self.root = tmp / 'w'; self.kb = self.root / 'kb'; self.tools = self.kb / 'tools'
         self.tools.mkdir(parents=True)
         for f in ('registry_ab_report.py', 'registry_ab_run.py', 'kb_rev.py', 'check_measurements.py'):
-            if (TOOLS / f).exists():  # missing before implementation: the test then fails, it does not error
-                shutil.copy(TOOLS / f, self.tools / f)
+            shutil.copy(TOOLS / f, self.tools / f)
         (self.kb / 'protocols').mkdir()
         shutil.copy(REPO / 'kb' / 'protocols' / f'{PROTO}.md', self.kb / 'protocols' / f'{PROTO}.md')
         shutil.copytree(FIX, self.kb / 'protocols' / 'fixtures' / PROTO)
@@ -121,8 +116,8 @@ def L(v):
     return '[' + ', '.join(str(x) for x in v) + ']'
 
 
-def ctl(tree=TREE, prompt=None):
-    c = sha(tree + prompt)
+def ctl(prompt):
+    c = sha(TREE + prompt)
     return int(c[:8], 16), c[:12]
 
 
@@ -142,11 +137,9 @@ def failed(p, w, msg):
 def test_writes_result_when_all_checks_pass(tmp_path):
     w = W(tmp_path); w.standard(); p = w.report(); ok(p, w)
     assert 'WARN' not in p.stderr
-    y = w.yaml(); c_int, c_hex = ctl(prompt=sha(w.tasks['target']['prompt']))
-    rev = importlib.util.spec_from_file_location('kb_rev', TOOLS / 'kb_rev.py'); m = importlib.util.module_from_spec(rev)
-    rev.loader.exec_module(m)
+    y = w.yaml(); c_int, c_hex = ctl(sha(w.tasks['target']['prompt']))
     fixed = {
-        'supports': 'ent', 'protocol': PROTO, 'protocol_rev': m.protocol_rev(str(w.kb), PROTO), 'date': '2026-12-01',
+        'supports': 'ent', 'protocol': PROTO, 'protocol_rev': protocol_rev(str(w.kb), PROTO), 'date': '2026-12-01',
         'tool_version': f'claude-code {VERSION}', 'model': MODEL, 'metric': 'total_tokens_target_task',
         'setup': 'synthetic fixture: 16 scripts, 16 registry lines, 2 tasks (target, control)',
         'driver_metric': 'registry_lines', 'driver_unit': 'registry line', 'a_driver': '[0, 0, 0]',

@@ -15,7 +15,7 @@ Own numbers never go into a KB entry: a number next to an official claim would r
 ## Run an existing protocol
 Each step has a check. Do the steps in order; stop and report if a check fails twice. Commands run from the repo root. Scratch files go to `~/ab-measure/`, never into the repo. Note the date once, before the first run, and use it in every step, also if the runs go past midnight.
 
-1. **Pick.** In [`kb/protocols/README.md`](kb/protocols/README.md), find a protocol that fits the entry you want to measure. The entry id is the file name (without `.md`) in `kb/entries/<provider>/`.
+1. **Pick.** Find a protocol that fits the entry you want to measure: `grep -l '<entry id>' kb/protocols/*.md`, then read its *Fits entries*. No match: [`kb/protocols/README.md`](kb/protocols/README.md) says what each protocol measures. The entry id is the file name (without `.md`) in `kb/entries/<provider>/`.
    Check: `ls kb/protocols/<protocol>.md kb/entries/*/<entry id>.md` lists both files.
 2. **Read the protocol** fully: *What you need*, then do *Prepare* including all of its checks.
    Agents in a sandbox: runners start real sessions and need network; if the protocol says it cannot run in your sandbox, hand the *Run* command to the user (in Claude Code: `! <command>`).
@@ -55,14 +55,14 @@ Someone added a result and you want to check it or add your own for comparison.
 4. Compare with the checker summary, in this order:
    - **Direction** (saves or costs): must match.
    - **Delta per driver unit** (e.g. tokens per tool): this is the number to compare across setups. Absolute deltas and percentages depend on the size of each setup and do not compare.
-   - Only within the same group (model, metric, tool minor version, `protocol_rev`). Across models or tool versions, results are separate facts, not a contradiction.
+   - Only within the same group (*The standard*, part 5). Across models or tool versions, results are separate facts, not a contradiction.
 5. **Deviation rule (provisional):** if your per-unit value differs from theirs by more than both spreads together plus 10 %, explain it in the PR (other tool version, other kind of servers, other plan) or open an issue. Never edit their file.
    The threshold is a first guess, not derived from data. It will be revised once several setups have measured the same entry; changes to it are noted in this file.
 
 ## Write a new protocol
 Needed when no protocol fits (other metric, other tool, other kind of change).
 1. Copy [`kb/protocols/TEMPLATE.md`](kb/protocols/TEMPLATE.md) to `kb/protocols/<id>.md`, fill every section. Reuse existing runners and report scripts where they fit; extend them rather than copying.
-2. Add the protocol to the table in `kb/protocols/README.md` and list it under *Fits entries*.
+2. Add the protocol to the table in `kb/protocols/README.md`; the entries it fits go under *Fits entries* in the protocol itself.
 
 **Acceptance checklist** (all in the PR description, with output):
 - [ ] A and B differ in exactly one variable (shown by the *Prepare* check).

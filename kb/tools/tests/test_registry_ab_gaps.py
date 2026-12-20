@@ -1,24 +1,13 @@
-"""Gap tests for registry_ab_report.py / registry_ab_run.py (list of the code agent, Brain decision 2026-12-01).
-The current code is correct: all tests here pass now and each kills a named mutant (MUTANT: comments, applied by hand in a
+"""Gap tests for registry_ab_report.py / registry_ab_run.py: each test kills a named mutant (MUTANT: comments, applied by hand in a
 scratch copy). Style: CLI behaviour through the subprocess helpers of test_registry_ab_report.py (`python -I`, temp KB);
-pure functions (`uses`, `tree_sha256`) in-process, so coverage sees them. Written by the test agent; do not edit as code agent."""
-import json, os, re, subprocess, sys
+pure functions (`uses`, `tree_sha256`) in-process, so coverage sees them."""
+import json
 import pytest
-from regab_helpers import FIX, PROTO, REPO, indep_tree_sha256, load_tool, pinned_fixture_hash, sha
-from test_registry_ab_report import (A_CTL, A_TOK, B_CTL, B_TOK, KNIT, OWN, TREE, W, events, failed, ok, split, warned)
+from regab_helpers import FIX, indep_tree_sha256, load_tool, pinned_fixture_hash, sha
+from test_registry_ab_report import W, failed, ok
 
 report_mod = load_tool('registry_ab_report')
 run_mod = load_tool('registry_ab_run')
-
-
-def run_report(w, supports='ent', runs=None):
-    """Like W.report but with a free --supports."""
-    if runs is None:
-        runs = w.work / 'runs.jsonl'
-        runs.write_text(''.join(json.dumps(r) + '\n' for r in w.recs))
-    return subprocess.run([sys.executable, '-I', str(w.tools / 'registry_ab_report.py'), '--runs', str(runs),
-                           '--supports', supports, '--protocol', PROTO, '--date', '2026-12-01', '--out', str(w.out)],
-                          capture_output=True, text=True, timeout=60, cwd=w.root)
 
 
 # ---- report: "no such entry" ----
@@ -27,13 +16,13 @@ def run_report(w, supports='ent', runs=None):
 @pytest.mark.parametrize('supports', ['nosuch', 'ENT', 'e*t', '../prov/ent'])
 def test_report_no_such_entry(tmp_path, supports):
     w = W(tmp_path); w.standard()
-    p = run_report(w, supports)
+    p = w.report('--supports', supports)
     failed(p, w, f'no such entry: {supports}')
 
 
 def test_report_entry_exists_is_accepted(tmp_path):
     w = W(tmp_path); w.standard()
-    ok(run_report(w, 'ent'), w)
+    ok(w.report(), w)
 
 
 # ---- report: run-record validation (runs.jsonl) ----

@@ -1,5 +1,5 @@
 """Shared helpers of the registry A/B gap tests: an independent tree hash (written from the protocol text, not from the tool)
-and in-process loaders for the two tools. Written by the test agent; the code agent must not edit it."""
+and in-process loaders for the two tools."""
 import hashlib, importlib.util, os, re, sys
 from pathlib import Path
 

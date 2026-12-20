@@ -1,11 +1,11 @@
-"""Tests for ab_ctx_run.py: characterization against ab_ctx_run.sh (if still there) + unit tests.
+"""Unit tests for ab_ctx_run.py.
 `claude` and `tmux` are fakes; PATH holds only the fakes plus a few symlinked system tools, so the real claude is unreachable."""
-import importlib.util, os, re, runpy, shutil, signal, subprocess, sys
+import importlib.util, os, re, runpy, shutil, signal, sys
 from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parent.parent
-NEW, OLD = HERE / 'ab_ctx_run.py', HERE / 'ab_ctx_run.sh'
+NEW = HERE / 'ab_ctx_run.py'
 
 
 def load():
@@ -51,7 +51,7 @@ REPORT = '''import sys, os
 print('REPORT', ' '.join(sys.argv[1:])); print('report-err', file=sys.stderr)
 sys.exit(int(os.environ.get('REPORT_RC', '0')))
 '''
-TOOLS = ('bash', 'env', 'python3', 'realpath', 'seq', 'sed', 'grep', 'ls', 'head', 'dirname', 'xargs')
+TOOLS = ('env', 'python3', 'realpath', 'seq')
 
 
 class World:
@@ -66,7 +66,6 @@ class World:
         (self.tools / 'ab_ctx_report.py').write_text(REPORT)
         for t in TOOLS:
             (self.sys / t).symlink_to(shutil.which(t, path='/usr/bin:/bin'))
-        exe(self.sys / 'sleep', '#!/bin/sh\nexit 0\n')
         exe(self.fake / 'tmux', TMUX); exe(self.fake / 'claude', CLAUDE)
         for f in ('A.json', 'B.json'):
             (root / f).write_text('{}')
@@ -94,6 +93,7 @@ def w(tmp_path, monkeypatch):
 
 def run(w, capfd, monkeypatch, argv):
     m = load(); monkeypatch.setattr(m.time, 'sleep', lambda s: None)
+    monkeypatch.setattr(m, 'range', lambda *a: range(3) if a == (240,) else range(*a), raising=False)  # 3 polls per turn, not 240
     rc = m.main(argv, here=str(w.tools)); o = capfd.readouterr(); return rc, o.out, o.err
 
 
@@ -226,45 +226,3 @@ def test_script_entry(w, capfd, monkeypatch):
     with pytest.raises(SystemExit) as e:
         runpy.run_path(str(NEW), run_name='__main__')
     assert e.value.code == 2 and w.read('claude.log') == ''
-
-
-# ---- characterization ----
-def normalise(s):
-    s = re.sub(r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}', 'UUID', s)
-    return re.sub(r'(abctx-[ab]\d+)-(?!1\b)\d+', r'\1-PID', s)
-
-
-NOSLEEP = ('import runpy,sys,time; time.sleep=lambda s:None; sys.argv=sys.argv[1:]; '
-           'runpy.run_path(sys.argv[0], run_name="__main__")')
-OK = ['--supports', 'ent', '--protocol', 'proto', '--out', 'o']
-
-
-@pytest.mark.skipif(not OLD.exists(), reason='old .sh removed')
-@pytest.mark.parametrize('mode,mid,rep,rc_env', [
-    ('', [], None, '0'), ('', ['2', 'opus'], None, '1'), ('', ['0'], None, '0'), ('', ['1', ''], None, '0'),
-    ('', ['abc'], None, '0'), ('otherdir', ['1'], None, '0'), ('trust', ['1'], None, '0'),
-    ('silent', ['1'], None, '0'), ('noturn2', ['1'], None, '0'), ('fail-new-session', ['1'], None, '0'),
-    ('fail-send-keys', ['1'], None, '0'), ('fail-kill-session', ['1'], None, '0'), ('mcpfail', ['1'], None, '0'),
-    ('', [], [], '0'), ('', [], ['--supports', 'ent', '--protocol', 'zz', '--out', 'o'], '0'), ('', [], OK[:4], '0'),
-    ('nosep', ['1'], OK, '0'), ('nowork', ['1'], None, '0'), ('notmux', [], None, '0'), ('short', [], None, '0')])
-def test_same_as_old(tmp_path, mode, mid, rep, rc_env):
-    res = []
-    for kind in ('sh', 'py'):
-        w = World(tmp_path / 'c')
-        shutil.copy(OLD, w.tools / 'ab_ctx_run.sh'); shutil.copy(NEW, w.tools / 'ab_ctx_run.py')
-        a = w.args(*mid, rep=rep)
-        if mode == 'nosep': a.remove('--')
-        if mode == 'nowork': a[2] = str(w.root / 'nodir')
-        if mode == 'notmux': (w.fake / 'tmux').unlink()
-        if mode == 'short': a = a[:2]
-        cmd = (['bash', str(w.tools / 'ab_ctx_run.sh')] if kind == 'sh'
-               else [sys.executable, '-c', NOSLEEP, str(w.tools / 'ab_ctx_run.py')])
-        p = subprocess.run(cmd + a, capture_output=True, text=True, cwd=w.root, timeout=120,
-                           env=dict(w.env, FAKE_MODE=mode, REPORT_RC=rc_env))
-        runs = w.W / 'ab-runs.txt'
-        err = '' if mode in ('short', 'nowork') else p.stderr  # shell's own error wording differs
-        res.append((p.returncode, normalise(p.stdout), normalise(err),
-                    normalise(runs.read_text()) if runs.exists() else None,
-                    normalise(w.read('tmux.log')), w.read('claude.log')))
-        shutil.rmtree(w.root)
-    assert res[0] == res[1]

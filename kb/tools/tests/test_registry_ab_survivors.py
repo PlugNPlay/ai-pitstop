@@ -2,7 +2,6 @@
 use in `uses`, registry_ab_report.py) and `fixture_problem` (registry_ab_run.py, used by runner pre-check and report).
 Expected behaviour = bash heredoc semantics (bash manual, "Here Documents") + protocol script-registry-ab (reuse rule:
 heredoc bodies are data). Not derived from the code. A test that is red here is a code bug, not a weak test."""
-import json, re, subprocess, sys
 import pytest
 from regab_helpers import PROTO, indep_tree_sha256, load_tool, pinned_fixture_hash
 from test_registry_ab_report import W, failed, ok
@@ -250,14 +249,6 @@ def write_pin(w, value):
     proto.write_text(proto.read_text().replace(pinned_fixture_hash(), value))
 
 
-def run_report(w, supports='ent'):
-    runs = w.work / 'runs.jsonl'
-    runs.write_text(''.join(json.dumps(r) + '\n' for r in w.recs))
-    return subprocess.run([sys.executable, '-I', str(w.tools / 'registry_ab_report.py'), '--runs', str(runs),
-                           '--supports', supports, '--protocol', PROTO, '--date', '2026-12-01', '--out', str(w.out)],
-                          capture_output=True, text=True, timeout=60, cwd=w.root)
-
-
 def fails(p):
     return [l for l in p.stderr.splitlines() if l.startswith('FAIL')]
 
@@ -265,7 +256,7 @@ def fails(p):
 def test_report_fixture_changed_message_names_found_and_pinned(tmp_path):
     w = W(tmp_path); w.standard()
     write_pin(w, '0' * 12)
-    p = run_report(w)
+    p = w.report()
     failed(p, w, 'fixture changed')
     line = [l for l in fails(p) if 'fixture changed' in l][0]
     assert indep_tree_sha256(w.kb / 'protocols' / 'fixtures' / PROTO)[:12] in line and f'fixture_sha256 {"0" * 12} in' in line
@@ -275,7 +266,7 @@ def test_report_fixture_changed_keeps_earlier_failures(tmp_path):
     """`no such entry` and `fixture changed` are both reported (the fixture failure is added to the list, not replacing it)."""
     w = W(tmp_path); w.standard()
     write_pin(w, '0' * 12)
-    p = run_report(w, supports='nosuch')
+    p = w.report('--supports', 'nosuch')
     failed(p, w, 'no such entry: nosuch')
     assert any('fixture changed' in l for l in fails(p)), p.stderr
     assert any('no such entry: nosuch' in l for l in fails(p)), p.stderr
@@ -288,9 +279,7 @@ def test_report_fixture_changed_stops_before_reading_runs(tmp_path):
     write_pin(w, '0' * 12)
     runs = w.work / 'runs.jsonl'
     runs.write_text('not json\n')
-    p = subprocess.run([sys.executable, '-I', str(w.tools / 'registry_ab_report.py'), '--runs', str(runs), '--supports', 'ent',
-                        '--protocol', PROTO, '--date', '2026-12-01', '--out', str(w.out)],
-                       capture_output=True, text=True, timeout=60, cwd=w.root)
+    p = w.report(runs=runs)
     failed(p, w, 'fixture changed')
     assert not any('runs file' in l for l in fails(p)), p.stderr
 
@@ -299,14 +288,14 @@ def test_report_pin_with_full_hash_is_accepted(tmp_path):
     w = W(tmp_path); w.standard()
     full = indep_tree_sha256(w.kb / 'protocols' / 'fixtures' / PROTO)
     write_pin(w, full)
-    ok(run_report(w), w)
+    ok(w.report(), w)
 
 
 def test_report_pin_missing_reports_none(tmp_path):
     w = W(tmp_path); w.standard()
     proto = w.kb / 'protocols' / f'{PROTO}.md'
     proto.write_text(proto.read_text().replace(f'fixture_sha256: {pinned_fixture_hash()}', 'fixture_sha256: none'))
-    p = run_report(w)
+    p = w.report()
     failed(p, w, 'fixture changed')
     assert any('fixture_sha256 (none) in the protocol' in l for l in fails(p)), p.stderr
 

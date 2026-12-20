@@ -27,7 +27,7 @@ One finding in full (click it for the whole report). The scores run from -2 to +
 ## Quickstart
 ### Claude Code
 Needs version 2.1.275 or later.
-1. Type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop`.
+1. Type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop`. Claude Code asks twice: press `y` to add the marketplace, then Enter for "Install for you".
 2. Say "audit my setup with AI Pitstop".
 
 ### Another coding agent
@@ -47,7 +47,7 @@ For agents that read files, such as Codex or Gemini CLI.
 
 You get a list of changes to your instructions. Example from our test with invented instructions: "Answer briefly" and "Always write at least 800 words" contradict each other, so delete the second one and compare three emails before and after. A plain chat cannot open or change your files or settings.
 
-The file is long (about 230,000 characters), and we have not tested whether free plans can take it. If the app could not read all of it, the AI is told to say so in its first message.
+The file is long (over 200,000 characters), and we have not tested whether free plans can take it. If the app could not read all of it, the AI is told to say so in its first message.
 
 ### What happens then
 1. You get one message: what it plans to read, where it will save the report, and up to 5 questions with defaults. "ok" is enough. Until then a coding agent looks at file names and sizes, not at the contents.

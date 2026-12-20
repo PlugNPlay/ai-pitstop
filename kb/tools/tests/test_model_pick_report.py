@@ -1,14 +1,14 @@
 """Tests for kb/tools/model_pick_report.py (protocol model-pick-counterfactual; contract: tests/MODEL_PICK_API.md).
-Written before the implementation (TDD): the code agent makes them pass without editing this file.
 Raw JSON inputs are built by hand (mp_helpers.raw_doc), so these tests do not depend on model_pick_run.py, except the
 end-to-end test at the bottom. Temp KB = copies of the real tools + a protocol file written here + one entry stub.
 Hand-computed scenario (STD): main 3x sonnet k=1, bo 3x haiku k=2, rare 2x sonnet k=1, solo 1x haiku k=1 ->
 rare+solo merge into 'other' (3 sessions). USD per k: opus 4.675, sonnet 2.805, haiku 0.935."""
-import importlib.util, json, re, shutil, subprocess, sys
-from pathlib import Path
+import json, re, shutil, subprocess, sys
 
 import pytest
-from mp_helpers import (Lazy, FIX, HAIKU, KINDS, OPUS, SONNET, TOOLS, UNIT, line, mod, raw_doc, raw_session, session, ts)
+from kb.tools import model_pick_report
+from kb.tools.kb_rev import protocol_rev
+from mp_helpers import FIX, HAIKU, KINDS, OPUS, SONNET, TOOLS, UNIT, line, raw_doc, raw_session, session, ts
 
 PROTO = 'model-pick-counterfactual'
 SCRIPTS = ('model_pick_run.py', 'model_pick_report.py', 'kb_rev.py', 'check_measurements.py')
@@ -27,8 +27,7 @@ class W:
         self.root = tmp / 'w'; self.kb = self.root / 'kb'; self.tools = self.kb / 'tools'
         self.tools.mkdir(parents=True)
         for f in SCRIPTS:
-            if (TOOLS / f).exists():           # missing before implementation: the test then fails, it does not error
-                shutil.copy(TOOLS / f, self.tools / f)
+            shutil.copy(TOOLS / f, self.tools / f)
         (self.kb / 'protocols').mkdir()
         (self.kb / 'protocols' / f'{PROTO}.md').write_text(
             '# Protocol: model-pick-counterfactual\n## Scripts\n- kb/tools/model_pick_run.py\n- kb/tools/model_pick_report.py\n')
@@ -38,7 +37,6 @@ class W:
     def report(self, doc=None, *extra, supports='ent', protocol=PROTO):
         if doc is not None:
             self.raw.write_text(doc if isinstance(doc, str) else json.dumps(doc))
-        assert (self.tools / 'model_pick_report.py').exists(), 'model_pick_report.py does not exist yet (red)'
         return subprocess.run([sys.executable, '-I', str(self.tools / 'model_pick_report.py'), '--raw', str(self.raw),
                                '--supports', supports, '--protocol', protocol, '--date', '2026-12-01', '--out', str(self.out),
                                *extra], capture_output=True, text=True, timeout=60, cwd=self.root)
@@ -61,7 +59,7 @@ def failed(p, w, msg):
 
 @pytest.fixture
 def rep():
-    return Lazy('model_pick_report')
+    return model_pick_report
 
 
 def L(v):
@@ -69,9 +67,7 @@ def L(v):
 
 
 def rev(w):
-    spec = importlib.util.spec_from_file_location('kb_rev', TOOLS / 'kb_rev.py'); m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m.protocol_rev(str(w.kb), PROTO)
+    return protocol_rev(str(w.kb), PROTO)
 
 
 # ---- happy path: exact YAML ----
@@ -319,8 +315,6 @@ def test_build_yaml_in_process(rep, tmp_path):
 
 # ---- end to end: run -> report ----
 def test_end_to_end_run_then_report(tmp_path):
-    for f in ('model_pick_run.py', 'model_pick_report.py'):
-        assert (TOOLS / f).exists(), f'{f} does not exist yet (red)'
     w = W(tmp_path)
     root = tmp_path / 'tr'
     for i in range(3):

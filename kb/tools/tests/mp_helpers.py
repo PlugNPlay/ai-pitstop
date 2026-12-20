@@ -1,7 +1,7 @@
 """Shared builders for the model-pick tests (synthetic data only, no real transcripts).
 Price table: tests/fixtures/model_pick/prices.json. One unit k = 100_000 tokens of EVERY kind (in, cw5, cw1h, cr, out), so a
 message of size k costs k * 0.1 * sum(rates): opus 4.675 k, sonnet 2.805 k, haiku 0.935 k (USD)."""
-import importlib.util, json, sys
+import json
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
@@ -12,20 +12,6 @@ OPUS, SONNET, HAIKU = 'claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'
 PER_K = {OPUS: 4.675, SONNET: 2.805, HAIKU: 0.935}
 UNIT = 100_000
 KINDS = ('in', 'cw5', 'cw1h', 'cr', 'out')
-
-
-def mod(name):
-    """Import kb/tools/<name>.py; a missing module fails the test (red), it does not break collection."""
-    f = TOOLS / f'{name}.py'
-    assert f.exists(), f'{f.name} does not exist yet (red)'
-    spec = importlib.util.spec_from_file_location(name, f)
-    m = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(TOOLS))
-    try:
-        spec.loader.exec_module(m)
-    finally:
-        sys.path.remove(str(TOOLS))
-    return m
 
 
 def line(mid, model, ts, k=1, split=True, version='2.1.330', **kinds):
@@ -80,13 +66,3 @@ def raw_doc(sessions, **over):
          'sessions': sessions}
     d.update(over)
     return d
-
-
-class Lazy:
-    """Module proxy: the import happens on first attribute access, i.e. inside the test body (a missing module is then a
-    test FAILURE, not a fixture ERROR)."""
-    def __init__(self, name):
-        self._name = name
-
-    def __getattr__(self, attr):
-        return getattr(mod(self._name), attr)
