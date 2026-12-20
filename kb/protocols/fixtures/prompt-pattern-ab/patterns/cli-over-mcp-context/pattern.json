@@ -1,0 +1,10 @@
+{
+ "supports": "cli-over-mcp-context",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "unused MCP tool in the listing",
+ "a": {"text": "a.md", "effort": "medium", "driver": 0, "search": "true",
+       "label": "A no MCP server, the agent has its shell"},
+ "b": {"text": "a.md", "effort": "medium", "driver": 50, "mcp": "depot", "search": "true",
+       "label": "B the same plus an MCP server with 50 tools the task does not need, tool search on"}
+}

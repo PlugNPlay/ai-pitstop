@@ -1,0 +1,22 @@
+supports: cache-prefix-order
+protocol: cache-break-ab
+protocol_rev: 0653c859115f
+date: 2026-12-18
+tool_version: claude-code 2.1.352
+model: claude-haiku-5-5
+metric: fresh_prompt_tokens_round2
+pattern: early-text
+setup: synthetic two-round session, no user settings, no MCP servers except the one of the scenario, 3 built-in tools in round 1
+kind: ab
+a_label: A round 2 without a change (changed line in the last message)
+b_label: B changed line in the system prompt (early) instead of the last message (late), snapshot off
+a_runs: [67, 67, 67]
+a2_runs: [2, 2, 2]
+b_runs: [36829, 36835, 36826]
+b_fresh_share_pct: [91.7, 91.7, 91.7]
+b_kept_cache_runs: 0 of 3
+control_metric: prompt_tokens_round2
+a_control: [40148, 40154, 40145]
+b_control: [40148, 40154, 40145]
+list_price_usd_all_calls: 0.11
+note: fresh = cache writes plus uncached input of one request; A, A2 and B fork the same round 1; A2 repeats A and shows the noise

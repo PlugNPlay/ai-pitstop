@@ -1,0 +1,14 @@
+# Measurement protocols
+Every own number in this KB comes from a protocol in this folder. Nothing is measured by hand, nothing is typed by hand.
+Run one: [`../../MEASURE.md`](../../MEASURE.md). Write a new one: copy [`TEMPLATE.md`](TEMPLATE.md) and meet the acceptance checklist in `MEASURE.md`.
+
+| protocol | measures | fits entries |
+|---|---|---|
+| [cache-break-ab](cache-break-ab.md) | prompt tokens processed again in round 2 of a Claude Code session after one change (model, effort, tools, MCP server, place of a changed line) | claude-code-cache-invalidators, cache-prefix-order |
+| [claude-code-ctx-flag-ab](claude-code-ctx-flag-ab.md) | context tokens added/saved by one Claude Code setting | claude-code-disable-claudeai-connectors |
+| [gemini-api-ab](gemini-api-ab.md) | cached tokens, distinct sampled answers or thought tokens of Gemini API requests that differ in one request field | google-implicit-caching-default, google-gemini-4-request-order-cache, google-gemini-sampling-params-ignored, google-thinking-tokens-billed |
+| [long-session-ab](long-session-ab.md) | list price of long Claude Code sessions: question in a long vs. a new session, default vs. smaller auto-compact window, Haiku prompt above vs. below 100,000 tokens | claude-code-long-context, claude-code-auto-compact-window, model-haiku-5-5 |
+| [prompt-pattern-ab](prompt-pattern-ab.md) | steps done, cost, output tokens and false success reports of an agent task with vs. without one prompt pattern or hook, at another effort, with the same texts in other files, with full instead of filtered logs or larger pictures, or with an unused MCP server or tool search off | absolute-never-rules-and-accumulated-caution, think-less-prompt-lines-ineffective, verification-ritual-adds-cost, reviewer-per-tool-call-adds-cost, mandatory-subagent-delegation-adds-cost, undersized-token-budget-stops-early, subagents-offload-context, claude-md-size, skill-progressive-disclosure, tool-search-defer-tools, cli-over-mcp-context, tool-output-filter-before-context, media-resolution-downscale |
+| [script-registry-ab](script-registry-ab.md) | reuse of existing scripts, tokens and spread with vs. without an indexed script list (SCRIPTS.md + pointer line) | script-registry-index (planned) |
+| [terse-english](terse-english.md) | input tokens and comprehension of the same files as terse English, normal English prose, normal German prose | terse-internal-files |
+| [transcript-cost-counterfactual](transcript-cost-counterfactual.md) | API list-price cost per session under another cache lifetime, no caching, earlier compaction, earlier fresh start, or the lower Haiku price band; computed from existing transcripts | claude-code-cache-ttl-config, cache-write-multiplier-1h, cache-write-multiplier-5m, claude-code-auto-compact-window, claude-code-long-context, model-haiku-5-5 |

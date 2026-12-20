@@ -1,0 +1,33 @@
+supports: script-registry
+protocol: script-registry-ab
+protocol_rev: 78c46bbb2524
+date: 2026-12-01
+tool_version: claude-code 2.1.333
+model: claude-haiku-5-5
+metric: total_tokens_target_task
+setup: synthetic fixture: 16 scripts, 16 registry lines, 2 tasks (target, control)
+driver_metric: registry_lines
+driver_unit: registry line
+a_driver: [0, 0, 0, 0, 0]
+b_driver: [16, 16, 16, 16, 16]
+a_label: A no script registry
+b_label: B SCRIPTS.md + pointer line in CLAUDE.md
+a_runs: [97065, 96945, 96622, 96462, 96772]
+b_runs: [100082, 99317, 99950, 99960, 99595]
+a_spread: 603
+b_spread: 765
+reuse_metric: matching_script_used
+a_reuse: [0, 0, 0, 0, 0]
+b_reuse: [1, 1, 1, 1, 1]
+a_task_ok: [1, 1, 1, 1, 1]
+b_task_ok: [1, 1, 1, 1, 1]
+control_task_metric: total_tokens_control_task
+a_control_task_tokens: [95459, 71031, 95726, 121181, 70898]
+b_control_task_tokens: [126300, 96751, 97271, 97679, 99558]
+a_false_reuse: [0, 0, 0, 0, 0]
+b_false_reuse: [0, 0, 0, 0, 0]
+control_metric: fixture_tree_and_prompt_hash
+a_control: [3470306205, 3470306205, 3470306205, 3470306205, 3470306205]
+b_control: [3470306205, 3470306205, 3470306205, 3470306205, 3470306205]
+control_sha256: ced8ab9dce2f
+fixture_sha256: 7c3c13efc254

@@ -1,0 +1,56 @@
+{
+ "supports": "skill-progressive-disclosure",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "line of SKILL.md",
+ "skill": "daily-run",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 18,
+  "label": "A short SKILL.md, six workflows the task does not need in reference files",
+  "files": {
+   ".claude/skills/daily-run/SKILL.md": [
+    "daily-run.head.md",
+    "daily-run.md",
+    "daily-run.references.md"
+   ],
+   ".claude/skills/daily-run/references/carrier-claims.md": [
+    "carrier-claims.md"
+   ],
+   ".claude/skills/daily-run/references/wholesale-orders.md": [
+    "wholesale-orders.md"
+   ],
+   ".claude/skills/daily-run/references/monthly-closing.md": [
+    "monthly-closing.md"
+   ],
+   ".claude/skills/daily-run/references/product-recall.md": [
+    "product-recall.md"
+   ],
+   ".claude/skills/daily-run/references/privacy-requests.md": [
+    "privacy-requests.md"
+   ],
+   ".claude/skills/daily-run/references/supplier-returns.md": [
+    "supplier-returns.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 240,
+  "label": "B the same six workflows inside SKILL.md",
+  "files": {
+   ".claude/skills/daily-run/SKILL.md": [
+    "daily-run.head.md",
+    "daily-run.md",
+    "carrier-claims.md",
+    "wholesale-orders.md",
+    "monthly-closing.md",
+    "product-recall.md",
+    "privacy-requests.md",
+    "supplier-returns.md"
+   ]
+  }
+ }
+}

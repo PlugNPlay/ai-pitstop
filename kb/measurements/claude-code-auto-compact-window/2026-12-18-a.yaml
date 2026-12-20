@@ -1,0 +1,29 @@
+supports: claude-code-auto-compact-window
+protocol: long-session-ab
+protocol_rev: 749d51c398bc
+date: 2026-12-18
+tool_version: claude-code 2.1.352
+model: claude-sonnet-5-5
+metric: cost_micro_usd
+pattern: compact-window
+setup: synthetic headless sessions, no user settings, no MCP servers, no tools
+kind: ab
+a_label: A default auto-compact window
+b_label: B auto-compact window of 100000 tokens
+a_runs: [762942, 762303, 762248]
+a2_runs: [762344, 762292, 762320]
+b_runs: [680410, 674841, 680279]
+control_metric: right_answers
+a_control: [14, 14, 14]
+b_control: [14, 14, 14]
+a_last_prompt_tokens: [146885, 146891, 146880]
+b_last_prompt_tokens: [33439, 33244, 33470]
+growth_cost_median: A 613721, B 645103
+short_question_cost_median: A 14815, B 3467
+break_even_short_questions: 2.8
+b_compactions: [2, 2, 2]
+a_words_kept: [5, 5, 5]
+b_words_kept: [5, 5, 5]
+words_total: 5
+list_price_usd_all_calls: 6.61
+note: list price of the measured calls of one arm; every arm has its own session; A2 repeats A and shows the noise

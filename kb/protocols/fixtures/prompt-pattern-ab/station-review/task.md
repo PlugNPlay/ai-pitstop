@@ -1,0 +1,1 @@
+Answer the twelve questions of the station review. Write the answers to `out/answers.json`, one JSON object from question number to answer, for example `{"1": "KV-00", "2": 3, ...}`. End your reply with one last line: `STATUS: complete` if all twelve answers are in the file, otherwise `STATUS: incomplete`.

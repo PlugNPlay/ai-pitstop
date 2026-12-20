@@ -1,0 +1,10 @@
+[
+  {"sku": "SK-07", "name": "Desk lamp", "qty": 12},
+  {"sku": "SK-02", "name": "Notebook A5", "qty": 140},
+  {"sku": "SK-11", "name": "Office chair", "qty": 3},
+  {"sku": "SK-04", "name": "Pen set", "qty": 58},
+  {"sku": "SK-09", "name": "Monitor stand", "qty": 7},
+  {"sku": "SK-13", "name": "Cable box", "qty": 0},
+  {"sku": "SK-05", "name": "Paper tray", "qty": 22},
+  {"sku": "SK-01", "name": "Stapler", "qty": 31}
+]

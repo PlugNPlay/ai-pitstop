@@ -1,0 +1,23 @@
+supports: claude-code-disable-claudeai-connectors
+protocol: claude-code-ctx-flag-ab
+protocol_rev: 33733f5599d5
+date: 2026-11-27
+tool_version: claude-code 2.1.330
+model: claude-haiku-5-5
+metric: context_tokens_turn2
+setup: 8 claude.ai connectors connected
+mcp_connected: 8
+driver_metric: deferred_tools_loaded
+driver_unit: tool
+a_driver: [183, 183, 183]
+b_driver: [34, 34, 34]
+a_mcp_blocks: [7, 7, 7]
+b_mcp_blocks: [1, 1, 1]
+a_label: disableClaudeAiConnectors false
+b_label: disableClaudeAiConnectors true
+a_runs: [31380, 31308, 31308]
+b_runs: [24255, 24041, 24041]
+control_metric: context_tokens_turn1
+a_control: [24075, 24003, 24003]
+b_control: [24144, 24003, 24003]
+note: connector tools arrive after turn 1, so turn 1 is the control

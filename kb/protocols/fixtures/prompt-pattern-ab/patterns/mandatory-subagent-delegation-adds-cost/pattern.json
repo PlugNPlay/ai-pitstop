@@ -1,0 +1,30 @@
+{
+ "supports": "mandatory-subagent-delegation-adds-cost",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "delegation rule",
+ "agents": {
+  "order-desk": {
+   "description": "Looks up facts for a ticket (order, product, stock, customer, earlier refunds) in data/ and reports them.",
+   "prompt": "You look up facts for the support desk. Read what you need in data/ and tickets/ and report the facts asked for. Do not decide tickets and do not change files.",
+   "tools": [
+    "Bash",
+    "Read",
+    "Glob",
+    "Grep"
+   ]
+  }
+ },
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A subagent for lookups offered in CLAUDE.md"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B the same subagent, lookups must go to it"
+ }
+}

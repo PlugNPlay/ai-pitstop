@@ -1,0 +1,7 @@
+{
+  "_source": "https://example.invalid/synthetic-prices",
+  "_date": "2026-12-01",
+  "claude-opus-5-5": {"in": 5.0, "cw5": 6.25, "cw1h": 10.0, "cr": 0.5, "out": 25.0},
+  "claude-sonnet-5-5": {"in": 3.0, "cw5": 3.75, "cw1h": 6.0, "cr": 0.3, "out": 15.0},
+  "claude-haiku-5-5": {"in": 1.0, "cw5": 1.25, "cw1h": 2.0, "cr": 0.1, "out": 5.0}
+}

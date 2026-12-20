@@ -1,0 +1,105 @@
+Call C-17, customer Iversen, article: electric blanket
+
+Agent: Customer service, good morning. How can I help?
+Iversen: Iversen speaking. It is about the electric blanket: one half stays cold.
+Agent: Was anyone else there when it happened?
+Iversen: Only my sister, reading in the attic.
+Agent: Have you got the little booklet that came with it?
+Iversen: Somewhere in the bedroom. It was in 3 languages, only the print was tiny.
+Iversen: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of March. The first prize is a weekend in Aarhus.
+Agent: Where did you put it up, if I may ask?
+Iversen: In the attic, right next to the bookshelf. There is hardly space for anything else there.
+Agent: I need to ask a colleague, one moment please.
+Iversen: Certainly.
+Agent: Thank you for waiting, she is at lunch until noon.
+Agent: The photo you sent is a little dark, but I can see the red part.
+Iversen: The light in the bedroom is poor, I took it in the evening.
+Iversen: My brother has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Did you order as a guest or with an account?
+Iversen: With an account, I think. My mother set that up for me in May.
+Agent: Did you use an extension cord or anything of the sort?
+Iversen: I do not think that matters here, but no.
+Agent: Are there other things from that order that I should look at?
+Iversen: The stool was in the same parcel, that one is fine.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Iversen: That was my sister, it has been answered.
+Agent: I will simply have a new one sent out.
+Iversen: Great.
+Iversen: I wrote down the day I noticed it, that was a Tuesday.
+Agent: Very helpful, I will put that in the notes.
+Iversen: The delivery man rang at seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after nine.
+Iversen: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Porto, he works on Wednesday only.
+Iversen: Is it true that you are opening a shop in Graz?
+Agent: There is talk of it, but nothing before August.
+Iversen: We moved here from Ghent last November, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Agent: I hear this for the 5th time this month, so you are not alone.
+Iversen: Good to know that it is not me.
+Agent: Is the address in Porto still the right one?
+Iversen: Yes, the house with the yellow door, number 63.
+Agent: The line is a little noisy, could you say that once more?
+Iversen: I said it was standing in the hall for 9 days before I opened it.
+Agent: The parcel weighed 4 kilos according to the carrier.
+Iversen: That may be, my uncle carried it up the stairs.
+Agent: Do you still have the slip with the red stripe?
+Iversen: I have a slip, but the stripe is orange.
+Agent: That one is fine as well.
+Iversen: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 4 cats at home, I know how that goes.
+Iversen: The website showed 4 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Iversen: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Iversen: No, the inside was dry.
+Iversen: We painted the attic red just for this.
+Agent: Then it should of course look right in there.
+Iversen: Do you also sell a bookshelf? I have been looking for one for ages.
+Agent: From August on, as far as I know. It is in the new catalogue.
+Iversen: I have been buying from you for 6 years and never had to call.
+Agent: I see that here, the first order was a umbrella stand.
+Iversen: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: Would you mind if I put this call into the training folder?
+Iversen: Not at all, as long as nobody laughs.
+Agent: Could you describe the packaging for me?
+Iversen: Brown cardboard, a lot of paper, and a red sticker on top.
+Iversen: My mother wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: Is there a small plate with a serial number underneath?
+Iversen: Let me see. It starts with 55 and then 3788.
+Agent: For the statistics: how did you find our shop?
+Iversen: Through my aunt, who ordered a coat stand from you.
+Iversen: My aunt says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Agent: I see a note here that you prefer calls in the morning.
+Iversen: Before nine is best, after that I fetch the children.
+Agent: Can you read me the number on the small label?
+Iversen: 7804, if that is a 9 at the end. My glasses are in the hall.
+Agent: One moment, there is a safety note on this article. I am not allowed to decide anything about it myself. Please unplug it. The safety officer gets in touch with you on Wednesday afternoon and tells you how it goes on.
+Iversen: Goodness. Yes, I will wait to hear from him.
+Iversen: I find the new order form harder than the old one.
+Agent: You are the 7th person this week who says so, I will pass it on.
+Agent: How is the weather in Turku?
+Iversen: Grey, like every November. We are longing for spring.
+Iversen: The invoice says August, but I only got it 9 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Agent: May I note your telephone number again?
+Iversen: It ends in 8554, the rest is as before.
+Iversen: I tried to write to you by email first but it came back.
+Agent: We changed the address in October, I am sorry about that.
+Agent: When did you last use it without trouble?
+Iversen: On Wednesday, I think. Or the day before.
+Iversen: It made a noise like a mirror falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Iversen: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: Was the blue tape on the box still intact?
+Iversen: One side was open, but nothing was missing as far as I could tell.
+Iversen: I was on hold for 15 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Ghent.
+Agent: Is there anything else?
+Iversen: No, that was all. Goodbye.

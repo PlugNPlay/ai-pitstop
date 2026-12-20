@@ -1,0 +1,21 @@
+# local run data, never commit
+*.jsonl
+scope.json
+flags.json
+report.html
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+*.tsv
+runs/
+
+# local redaction mappings, never commit
+*map*.json
+redacted/
+.coverage
+.pytest_cache/
+mutants/
+# audit reports describe a private setup
+pitstop-report-*.html

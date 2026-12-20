@@ -1,0 +1,10 @@
+{
+ "supports": "detailed-tool-descriptions",
+ "pack": "room-bookings",
+ "metric": "points",
+ "driver_unit": "tool described in detail",
+ "a": {"text": "a.md", "effort": "medium", "driver": 8, "mcp": "rooms1", "search": "false",
+       "label": "A MCP server with 8 tools, each described in detail (purpose, when to use it and when not, unit and format of the parameters)"},
+ "b": {"text": "a.md", "effort": "medium", "driver": 0, "mcp": "rooms2", "search": "false",
+       "label": "B the same server, one short line per tool and parameter"}
+}

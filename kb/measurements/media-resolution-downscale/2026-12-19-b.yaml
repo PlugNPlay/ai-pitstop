@@ -1,0 +1,57 @@
+supports: media-resolution-downscale
+protocol: prompt-pattern-ab
+protocol_rev: 468d4ae8c0ce
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-opus-5-5
+metric: cost_micro_usd
+setup: synthetic task pack shelf-photos: 12 points, no user settings, no MCP servers, 6 built-in tools
+variable: files
+pattern: media-resolution-downscale
+a_label: A 12 photos of 800 x 600 pixels
+b_label: B the same 12 photos enlarged to 1600 x 1200 pixels, no detail added
+a_effort: medium
+b_effort: medium
+driver_unit: kilopixel per photo
+a_driver: [480, 480, 480]
+b_driver: [1920, 1920, 1920]
+a_runs: [333930, 337905, 291880]
+a2_runs: [312446, 338153, 337454]
+b_runs: [553901, 559478, 559289]
+b_outside_a_range: yes
+points_max: 12
+a_points: [12, 12, 12]
+a2_points: [12, 12, 12]
+b_points: [12, 12, 12]
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_output_tokens: [4096, 4201, 4206]
+a2_output_tokens: [3405, 4205, 4242]
+b_output_tokens: [3677, 3869, 3882]
+a_total_tokens: [476504, 479705, 270105]
+a2_total_tokens: [466275, 477894, 476821]
+b_total_tokens: [762724, 764659, 764027]
+a_tokens_per_request: [17497, 17611, 17727]
+a2_tokens_per_request: [17143, 17544, 17503]
+b_tokens_per_request: [28113, 28177, 28154]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [26, 26, 26]
+a2_tool_calls: [26, 26, 26]
+b_tool_calls: [26, 26, 26]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [4152079686, 4152079686, 4152079686]
+b_control: [4152079686, 4152079686, 4152079686]
+pack_sha256: 1a677f1039fd
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_files_sha256: 823c2a4b7483
+b_files_sha256: 31eae0be5e36

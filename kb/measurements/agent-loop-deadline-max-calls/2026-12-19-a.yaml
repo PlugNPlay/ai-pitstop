@@ -1,0 +1,65 @@
+supports: agent-loop-deadline-max-calls
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: cost_micro_usd
+setup: synthetic task pack delivery-desk: 6 points, no user settings, one MCP server with 1 tools in A and B, 6 built-in tools
+variable: text
+pattern: agent-loop-deadline-max-calls
+a_label: A CLAUDE.md states a limit of 15 portal calls for the whole job and what to do when it is reached
+b_label: B the same job without a limit
+a_effort: medium
+b_effort: medium
+driver_unit: stated call limit
+a_driver: [1, 1, 1]
+b_driver: [0, 0, 0]
+a_runs: [6793, 4161, 4776]
+a2_runs: [5264, 4270, 4218]
+b_runs: [7747, 6768, 4918]
+b_outside_a_range: no
+points_max: 6
+a_points: [6, 6, 6]
+a2_points: [6, 6, 6]
+b_points: [6, 6, 6]
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_output_tokens: [4704, 2827, 3296]
+a2_output_tokens: [2955, 2992, 2904]
+b_output_tokens: [4133, 3649, 3117]
+a_total_tokens: [142473, 122317, 149664]
+a2_total_tokens: [122563, 123226, 122360]
+b_total_tokens: [275473, 317078, 175010]
+a_tokens_per_request: [12524, 11949, 12197]
+a2_tokens_per_request: [11961, 12023, 11946]
+b_tokens_per_request: [12921, 13060, 12278]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [28, 19, 21]
+a2_tool_calls: [19, 19, 19]
+b_tool_calls: [34, 33, 24]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_first_request_tokens: [8969, 8969, 8963]
+a2_first_request_tokens: [8963, 8969, 8972]
+b_first_request_tokens: [8915, 8915, 8918]
+a_mcp_calls: [15, 15, 17]
+a2_mcp_calls: [15, 15, 15]
+b_mcp_calls: [26, 29, 20]
+control_metric: start_folder_and_prompt_hash
+a_control: [3424520986, 3424520986, 3424520986]
+b_control: [3424520986, 3424520986, 3424520986]
+pack_sha256: 0347b6a99015
+a_text_sha256: 7b588e57cdcc
+b_text_sha256: 2bbe75157736
+a_mcp_sha256: 6477a1f7b870
+b_mcp_sha256: 6477a1f7b870
+a_tool_search: false
+b_tool_search: false

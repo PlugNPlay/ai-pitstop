@@ -1,0 +1,10 @@
+{
+ "supports": "media-resolution-downscale",
+ "pack": "shelf-photos",
+ "metric": "cost_micro_usd",
+ "driver_unit": "kilopixel per photo",
+ "a": {"text": "a.md", "effort": "medium", "driver": 480, "files": {"tools/size.py": ["photo-800.py"]},
+       "label": "A 12 photos of 800 x 600 pixels"},
+ "b": {"text": "a.md", "effort": "medium", "driver": 1920, "files": {"tools/size.py": ["photo-1600.py"]},
+       "label": "B the same 12 photos enlarged to 1600 x 1200 pixels, no detail added"}
+}

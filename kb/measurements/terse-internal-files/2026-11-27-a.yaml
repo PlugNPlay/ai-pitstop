@@ -1,0 +1,26 @@
+supports: terse-internal-files
+protocol: terse-english
+protocol_rev: 8c75a8bff33b
+date: 2026-11-27
+tool_version: claude-code 2.1.330
+model: claude-haiku-5-5
+metric: file_input_tokens_style
+setup: 3 internal text files, 12165 chars in arm A, 18760 chars in arm B, 24 comprehension questions, pair style
+driver_metric: source_chars
+driver_unit: kchar
+a_driver: [12.165, 12.165, 12.165]
+b_driver: [18.760, 18.760, 18.760]
+a_label: A terse English (original)
+b_label: B normal English prose, same content
+a_runs: [5300, 5300, 5346]
+b_runs: [6672, 6672, 6741]
+control_metric: facts_preserved
+a_control: [141, 141, 141]
+b_control: [141, 141, 141]
+comprehension_metric: correct_answers_of_questions_total
+questions_total: 24
+a_comprehension: [23, 23, 23]
+b_comprehension: [23, 23, 23]
+a_version_sha256: [746a29075f72, 8354d2fe2e48, e890d0461e97]
+b_version_sha256: [45381f675d22, 0446c0764cdd, b3bee2baf808]
+note: tokens = total input tokens (input + cache creation + cache read) of one claude -p call with the file minus the same call without it, summed over files; comprehension scored by script

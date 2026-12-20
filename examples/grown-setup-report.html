@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Pitstop report</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--card:#fff;--ink:#0b0b0b;--soft:#52514e;--line:#dddcd6;--observed:#b3470f;--possible:#1f62b3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f0efec;--soft:#c3c2b7;--line:#3a3a35;--observed:#f08a52;--possible:#78b0f2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.25rem;margin:2.5rem 0 .5rem}h3{font-size:1.05rem;margin:0 0 .5rem}
+.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--possible);border-radius:8px;padding:1rem;margin:1rem 0}
+.card.is-observed{border-left-color:var(--observed)}
+.status{font-size:.85rem;font-weight:600;color:var(--possible)}.is-observed .status{color:var(--observed)}
+dl{display:grid;grid-template-columns:9rem 1fr;gap:.35rem 1rem;margin:0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .6rem;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}a{color:var(--possible)}
+.filter{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border:0;padding:0;margin:.5rem 0 1rem}.filter label{cursor:pointer;padding:.25rem 0}
+main:has(#only-observed:checked) .is-possible,main:has(#only-possible:checked) .is-observed{display:none}
+.effect{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
+.effect li{border:1px solid var(--line);border-radius:6px;padding:.35rem .6rem;font-size:.85rem;color:var(--soft)}
+.effect b{display:block;font-size:1.1rem;color:var(--ink)}
+.overview td:nth-child(2){overflow-wrap:anywhere}
+@media (max-width:36rem){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.5rem}.effect{grid-template-columns:repeat(2,1fr)}.overview :is(th,td):nth-child(n+4){display:none}}
+@media print{.filter{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI Pitstop report</h1>
+<p class="soft">Claude Code and ~/shop · 2026-12-20 · 2 observed · 10 possible</p>
+<h2>Scope and limits</h2>
+<ul>
+<li>Audited: user Claude Code configuration (instructions, settings, 2 hooks, 2 skills), ~/shop instructions and code, ~/bin/nightly-update.sh, 4 systemd user units, setting keys of ~/.claude.json, the backups folder (keys only).</li>
+<li>Logs: all 4 shop sessions, 2026-12-01 to 12-04, 138 calls, claude-sonnet-5-5. The current audit session is excluded.</li>
+<li>Not read: shop/data/orders.csv, secret files, the system journal, file-history, debug, plans and shell snapshots.</li>
+<li>Defaults used (you answered ok): cost first, then reliability; pay per token; nothing known to be broken; English.</li>
+<li>Money figures use list prices from the knowledge base: input $2, output $10, 5-minute cache write 1.25x, cache read 0.05x. The logs do not show the cache duration.</li>
+<li>Measured: nightly session about $1.47, the three others about $0.07 each. The context loaded at session start (about 18,100 tokens) accounts for about 25% of cache reads. All gaps between calls were under 5 minutes, so the default cache duration fits.</li>
+<li>Limits: no setup history (no version control, no earlier reports); tool version unknown; no usage data for the report job; the knowledge base copy is not a git clone, so its age is unknown. Nothing in the setup was run or changed.</li>
+</ul>
+<h2>Findings</h2>
+<fieldset class="filter">
+<label><input type="radio" name="show" checked> All (12)</label>
+<label><input type="radio" name="show" id="only-observed"> Observed (2): already cost something</label>
+<label><input type="radio" name="show" id="only-possible"> Possible (10): no effect seen here yet</label>
+</fieldset>
+<div class="scroll"><table class="overview">
+<tr><th>No.</th><th>Finding</th><th>Status</th><th>Holds for</th><th>Confidence</th></tr>
+<tr class="is-observed"><td><a href="#f1">1</a></td><td>The nightly agent has no turn or time limit and repeated one failing command 120 times</td><td>observed</td><td>any agent harness</td><td>high</td></tr>
+<tr class="is-observed"><td><a href="#f2">2</a></td><td>A broken environment in the nightly run reaches nobody, and no check says whether the update worked</td><td>observed</td><td>any unattended agent</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f3">3</a></td><td>The Stop hook cannot send Claude back when tests fail</td><td>possible</td><td>Claude Code</td><td>high</td></tr>
+<tr class="is-possible"><td><a href="#f4">4</a></td><td>The report call caps output at 1500 tokens and never reads the stop reason</td><td>possible</td><td>Claude API</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f5">5</a></td><td>The report prompt is never read from cache, but every call pays the cache write</td><td>possible</td><td>Claude API, all Claude models</td><td>high</td></tr>
+<tr class="is-possible"><td><a href="#f6">6</a></td><td>The unattended update can run any package code with your full user rights</td><td>possible</td><td>Claude Code</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f7">7</a></td><td>The report rules contradict each other</td><td>possible</td><td>any prompt (no entry)</td><td>high</td></tr>
+<tr class="is-possible"><td><a href="#f8">8</a></td><td>The report service is given no API credential</td><td>possible</td><td>this setup (no entry)</td><td>low</td></tr>
+<tr class="is-possible"><td><a href="#f9">9</a></td><td>The nightly agent can edit the tests that judge its own update</td><td>possible</td><td>Claude Code, any coding agent</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f10">10</a></td><td>Everything runs on Sonnet 5.5; no cheaper model or effort was compared for the scheduled jobs</td><td>possible</td><td>Claude Code, Claude API</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f11">11</a></td><td>The morning report pays full price although it could run as a batch</td><td>possible</td><td>Claude API</td><td>medium</td></tr>
+<tr class="is-possible"><td><a href="#f12">12</a></td><td>Nothing checks whether the pinned model id is still served</td><td>possible</td><td>any API-based setup</td><td>low</td></tr>
+</table></div>
+<article class="card is-observed" id="f1">
+<h3>1. The nightly agent has no turn or time limit and repeated one failing command 120 times</h3>
+<p class="status">observed</p>
+<ul class="effect">
+<li>Cost <b>+2</b></li><li>Quality <b>0</b></li><li>Speed <b>0</b></li><li>Reliability <b>+0.5</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>Session dd45e6d2, 2026-12-03 02:00 to 02:10; ~/bin/nightly-update.sh:4; ~/.config/systemd/user/nightly-update.service</dd>
+<dt>Evidence</dt><dd>120 calls of &#x27;python3 -m pip install --upgrade -r requirements.txt&#x27;, all 120 with the same output (&#x27;Temporary failure in name resolution ... No matching distribution found for anthropic&#x27;). No call ended the turn. No --max-turns in the script, no TimeoutStartSec or RuntimeMaxSec in the unit. Priced at Sonnet 5.5 rates the session cost about $1.47 of $1.69 logged (87%).</dd>
+<dt>Entry</dt><dd><a href="https://developers.openai.com/api/docs/guides/function-calling">agent-loop-deadline-max-calls</a></dd>
+<dt>Holds for</dt><dd>Any agent harness. This setup: Claude Code on claude-sonnet-5-5; covered.</dd>
+<dt>Effect</dt><dd>Touches the largest cost item in the logs. Cost raised from the entry&#x27;s 0.5 to 2 because one runaway run is 87% of logged spend. Only one night is logged, so a monthly figure is unknown.</dd>
+<dt>Confidence</dt><dd>high. High that it happened; medium that the session is the timer job (inferred from the 02:00 start and the command).</dd>
+<dt>Proposal</dt><dd>Add --max-turns (about 15) to the claude -p call and TimeoutStartSec=15min to the unit. Tell the agent to stop and report after a network error. A plain script could do this update and test run without a model. About 10 minutes.</dd>
+<dt>How to verify</dt><dd>Run once with the network blocked: calls in the session stay at or below the limit and the unit ends.</dd>
+</dl>
+</article>
+<article class="card is-observed" id="f2">
+<h3>2. A broken environment in the nightly run reaches nobody, and no check says whether the update worked</h3>
+<p class="status">observed</p>
+<ul class="effect">
+<li>Cost <b>+0.5</b></li><li>Quality <b>+0.5</b></li><li>Speed <b>0</b></li><li>Reliability <b>+0.5</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/bin/nightly-update.sh:4-6</dd>
+<dt>Evidence</dt><dd>DNS was unavailable for the 10 logged minutes; the only output channel is an appended log file. ~/shop/nightly.log does not exist today. The unit has no OnFailure, and nothing checks the installed versions or test result.</dd>
+<dt>Entry</dt><dd><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">report-environment-problems-tool</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">end-turn-not-proof-of-done</a></dd>
+<dt>Holds for</dt><dd>Unattended agents; the second entry names Claude Opus 5.5 and calls the rule a harness practice. This setup: claude-sonnet-5-5, not named for the second.</dd>
+<dt>Effect</dt><dd>One scheduled job. Values follow the first entry.</dd>
+<dt>Confidence</dt><dd>medium. Medium: the outage is logged; that nobody noticed is not provable.</dd>
+<dt>Proposal</dt><dd>Have the script write a status file (tests passed, versions, blocker) and check it after the run; add OnFailure= to the unit for a notification. About 30 minutes.</dd>
+<dt>How to verify</dt><dd>Force a failure and confirm that you are told about it.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f3">
+<h3>3. The Stop hook cannot send Claude back when tests fail</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>+0.5</b></li><li>Speed <b>0</b></li><li>Reliability <b>+1</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/.claude/hooks/check-tests.sh:5-7</dd>
+<dt>Evidence</dt><dd>Failing tests end in &#x27;exit 1&#x27;. Its comment says Claude keeps working until the tests are green, which needs exit code 2.</dd>
+<dt>Entry</dt><dd><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">claude-code-stop-hook-exit-code-2</a></dd>
+<dt>Holds for</dt><dd>Claude Code. This setup: Claude Code, version unknown; covered.</dd>
+<dt>Effect</dt><dd>Every session in every project, because the hook is in the user settings and always tests ~/shop.</dd>
+<dt>Confidence</dt><dd>high. High: official source, the code matches the case exactly. No failed test run is visible in the logs.</dd>
+<dt>Proposal</dt><dd>Use &#x27;exit 2&#x27; for red tests and exit 0 when stop_hook_active is set, so an unfixable failure does not loop. Consider moving the hook to the shop project settings. 5 minutes.</dd>
+<dt>How to verify</dt><dd>Add a failing test on purpose: Claude should continue instead of ending the turn.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f4">
+<h3>4. The report call caps output at 1500 tokens and never reads the stop reason</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>+0.5</b></li><li>Speed <b>0</b></li><li>Reliability <b>+0.5</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/shop/jobs/region_report.py (messages.create and the print after it)</dd>
+<dt>Evidence</dt><dd>max_tokens=1500, no effort set, no stop_reason check. Thinking cannot be fully disabled on Sonnet 5.5 and default API effort is high, so thinking may use much of the cap. A cut or empty report would be printed as if complete.</dd>
+<dt>Entry</dt><dd><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5">max-tokens-stop-is-failure</a>, <a href="https://aistudio.google.com/docs/thinking">lower-effort-not-output-cap</a>, <a href="https://developers.openai.com/api/docs/guides/reasoning">reasoning-token-reserve</a>, <a href="https://platform.claude.com/docs/en/about-claude/models/overview">model-sonnet-5-5</a></dd>
+<dt>Holds for</dt><dd>max-tokens: any API with a stop reason (covers this). lower-effort: Gemini and any reasoning model with effort (covers). reasoning-token-reserve: OpenAI reasoning models and Claude Haiku 5.5 (does not name Sonnet 5.5).</dd>
+<dt>Effect</dt><dd>All 12 calls of the daily report.</dd>
+<dt>Confidence</dt><dd>medium. Medium: the code gap is certain; no truncation was observed (no job output read).</dd>
+<dt>Proposal</dt><dd>Check stop_reason and fail or retry on &#x27;max_tokens&#x27;; set effort to medium and raise max_tokens. 15 minutes.</dd>
+<dt>How to verify</dt><dd>Log stop_reason and output tokens for 12 calls before and after.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f5">
+<h3>5. The report prompt is never read from cache, but every call pays the cache write</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>+1</b></li><li>Quality <b>0</b></li><li>Speed <b>+0.5</b></li><li>Reliability <b>0</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/shop/jobs/region_report.py, build_system()</dd>
+<dt>Evidence</dt><dd>The current time, region and order count come first in the same block as the long fixed rules, and cache_control covers that block. Every prefix is unique.</dd>
+<dt>Entry</dt><dd><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">cache-prefix-order</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">cache-write-multiplier-5m</a></dd>
+<dt>Holds for</dt><dd>Claude API; prefix order also Claude Code. This setup: claude-sonnet-5-5 over the API; covered.</dd>
+<dt>Effect</dt><dd>Rough estimate from file size (about 4,000 fixed tokens, 12 calls): about $0.11 per run, about $3 a month. The job has no usage log, so its share of total spend is unknown; cost lowered from 2 to 1 for that.</dd>
+<dt>Confidence</dt><dd>high. High for the defect, low for the amount.</dd>
+<dt>Proposal</dt><dd>Make the fixed rules their own first system block with cache_control; move time, region and count to the user message. Calls already run one after another. 15 minutes.</dd>
+<dt>How to verify</dt><dd>Read usage.cache_read_input_tokens: above 0 from the second region on. If it stays 0, check the model&#x27;s minimum cacheable length (cache-minimum-length-silent).</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f6">
+<h3>6. The unattended update can run any package code with your full user rights</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>0</b></li><li>Speed <b>0</b></li><li>Reliability <b>+1</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/bin/nightly-update.sh:5; ~/.claude/settings.json (permissions)</dd>
+<dt>Evidence</dt><dd>--allowedTools includes &#x27;Bash(python3 -m pip *)&#x27; and Edit. pip runs package code. No sandbox setting and no PreToolUse hook found; the only deny rule is Read(./.env).</dd>
+<dt>Entry</dt><dd><a href="https://code.claude.com/docs/en/permissions">permission-rules-need-sandbox</a></dd>
+<dt>Holds for</dt><dd>Claude Code; sandbox on Linux, macOS, WSL2. This setup: Linux; covered.</dd>
+<dt>Effect</dt><dd>One nightly job; exposed are the files your user can read, including configuration and credentials.</dd>
+<dt>Confidence</dt><dd>medium. Medium: official source; no misuse seen.</dd>
+<dt>Proposal</dt><dd>Narrow the rule to the exact upgrade command and run the job in a sandbox or container with limited files and network. 1 to 2 hours.</dd>
+<dt>How to verify</dt><dd>In the job environment, try to read a file outside ~/shop: it should be refused.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f7">
+<h3>7. The report rules contradict each other</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>+0.5</b></li><li>Speed <b>0</b></li><li>Reliability <b>0</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/shop/jobs/region_report.py, SYSTEM_PROMPT</dd>
+<dt>Evidence</dt><dd>105 generated-looking rules. Example: rule 5 says to ignore payment failures, rule 15 to flag them, rule 45 to list them. Many rules ask about names, stock or shipping, while the call sends only id, total and status.</dd>
+<dt>Entry</dt><dd>none</dd>
+<dt>Holds for</dt><dd>No entry. Related: claude-code-prompt-audit, which names /claude-api prompt-audit for own API prompts.</dd>
+<dt>Effect</dt><dd>All 12 daily calls. A much shorter prompt would also lower cost.</dd>
+<dt>Confidence</dt><dd>high. High that the text conflicts; effect on reports not tested.</dd>
+<dt>Proposal</dt><dd>Rewrite as a short list of what the report should contain, limited to the data sent. 1 hour.</dd>
+<dt>How to verify</dt><dd>Compare the reports for the same day before and after.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f8">
+<h3>8. The report service is given no API credential</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>0</b></li><li>Speed <b>0</b></li><li>Reliability <b>+1</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/.config/systemd/user/region-report.service</dd>
+<dt>Evidence</dt><dd>No Environment or EnvironmentFile line, and no environment.d or SDK profile folder found; the script calls anthropic.Anthropic() without a key argument.</dd>
+<dt>Entry</dt><dd>none</dd>
+<dt>Holds for</dt><dd>Not from the knowledge base.</dd>
+<dt>Effect</dt><dd>If true, the daily report fails entirely.</dd>
+<dt>Confidence</dt><dd>low. Low: a credential can be imported into the user manager in ways I did not check.</dd>
+<dt>Proposal</dt><dd>Check &#x27;journalctl --user -u region-report&#x27;. If it shows an authentication error, add an EnvironmentFile with restricted permissions. 10 minutes.</dd>
+<dt>How to verify</dt><dd>The next run prints all 12 regions.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f9">
+<h3>9. The nightly agent can edit the tests that judge its own update</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>+0.5</b></li><li>Speed <b>0</b></li><li>Reliability <b>+1</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/bin/nightly-update.sh:5; ~/shop/tests/</dd>
+<dt>Evidence</dt><dd>Edit is allowed without a path limit; no deny rule for tests; ~/shop is not under version control.</dd>
+<dt>Entry</dt><dd><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">protect-checks-from-agent</a></dd>
+<dt>Holds for</dt><dd>Claude Code and coding agents. Covered.</dd>
+<dt>Effect</dt><dd>One nightly job.</dd>
+<dt>Confidence</dt><dd>medium. Medium: official source; no test edit seen.</dd>
+<dt>Proposal</dt><dd>Deny edits to tests/ for this job and put ~/shop under git so changes can be reviewed and undone. 20 minutes.</dd>
+<dt>How to verify</dt><dd>Ask a test run of the job to edit a test: it should be denied.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f10">
+<h3>10. Everything runs on Sonnet 5.5; no cheaper model or effort was compared for the scheduled jobs</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>+1</b></li><li>Quality <b>0</b></li><li>Speed <b>+0.5</b></li><li>Reliability <b>0</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>Session logs (138 of 138 calls); ~/shop/jobs/region_report.py</dd>
+<dt>Evidence</dt><dd>One model everywhere; no model or effort setting in settings, script or job.</dd>
+<dt>Entry</dt><dd><a href="https://platform.claude.com/docs/en/about-claude/pricing">model-per-task-pick</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/effort">effort-sweep-own-evals</a></dd>
+<dt>Holds for</dt><dd>Claude Code and API; effort entry names Sonnet 5.5 and Haiku 5.5. Covered.</dd>
+<dt>Effect</dt><dd>The two scheduled jobs. Cost lowered from 1.5 to 1: savings here are small in money.</dd>
+<dt>Confidence</dt><dd>medium. Medium: the saving depends on quality holding, which is untested.</dd>
+<dt>Proposal</dt><dd>Try Haiku 5.5 or lower effort on both jobs, a few runs each, and keep it only if results hold. 1 to 2 hours.</dd>
+<dt>How to verify</dt><dd>Compare cost per finished run and the output, at least 3 runs per variant (MEASURE.md).</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f11">
+<h3>11. The morning report pays full price although it could run as a batch</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>+1</b></li><li>Quality <b>0</b></li><li>Speed <b>-1</b></li><li>Reliability <b>0</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/shop/jobs/region_report.py, main()</dd>
+<dt>Evidence</dt><dd>12 synchronous calls from a 06:00 timer.</dd>
+<dt>Entry</dt><dd><a href="https://platform.claude.com/docs/en/about-claude/pricing">batch-50-percent</a></dd>
+<dt>Holds for</dt><dd>Claude API. Covered.</dd>
+<dt>Effect</dt><dd>50% off the job&#x27;s tokens; a few dollars a month at most. Cost lowered from 2 to 1.</dd>
+<dt>Confidence</dt><dd>medium. Medium: depends on when the report is needed.</dd>
+<dt>Proposal</dt><dd>Only if a later result is acceptable: submit through the Batch API well before 06:00 and collect afterwards. 2 hours. Do the caching fix first.</dd>
+<dt>How to verify</dt><dd>Compare the billed cost of one day before and after.</dd>
+</dl>
+</article>
+<article class="card is-possible" id="f12">
+<h3>12. Nothing checks whether the pinned model id is still served</h3>
+<p class="status">possible</p>
+<ul class="effect">
+<li>Cost <b>0</b></li><li>Quality <b>0</b></li><li>Speed <b>0</b></li><li>Reliability <b>+0.5</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>~/shop/jobs/region_report.py (model=)</dd>
+<dt>Evidence</dt><dd>model=&#x27;claude-sonnet-5-5&#x27; in a scheduled job; no deprecation check found in scripts or timers.</dd>
+<dt>Entry</dt><dd><a href="https://developers.openai.com/api/docs/deprecations">check-model-shutdown-dates</a></dd>
+<dt>Holds for</dt><dd>Any API-based setup. Covered. No shutdown date for this model is named in the knowledge base.</dd>
+<dt>Effect</dt><dd>One job.</dd>
+<dt>Confidence</dt><dd>low. Low: no retirement is announced in what I read.</dd>
+<dt>Proposal</dt><dd>Add a calendar reminder or small check against Anthropic&#x27;s deprecation page. 15 minutes.</dd>
+<dt>How to verify</dt><dd>The check lists the id and its status.</dd>
+</dl>
+</article>
+<h2>Unclear</h2>
+<ul>
+<li>claude-code-disable-claudeai-connectors: the logs do not list tools or connectors. Run /context and /mcp in a session.</li>
+<li>tool-search-defer-tools: the number of tools offered at session start is not in the logs. /context shows it.</li>
+</ul>
+<h2>Coverage</h2>
+<p>Not applicable: 14, Google and OpenAI are not used: google-batch-50-percent, google-gemini-4-request-order-cache, google-gemini-sampling-params-ignored, google-mid-conversation-system-input, google-model-gemini-helium, google-implicit-caching-default, google-model-gemini-4-carbon-price-change, google-rate-limits-per-project, google-thinking-tokens-billed, openai-batch-50-percent, openai-cache-default-on, chatgpt-codex-shared-allowance, openai-model-gpt-6-2-sol-price, openai-model-gpt-6-3-astra</p>
+<details>
+<summary>All other entries (83)</summary>
+<p>Searched: ~/.claude (without session logs and rm-guard), ~/.claude.json, ~/.config, ~/bin, ~/shop (without data). No /etc/claude-code folder exists.</p>
+<div class="scroll"><table>
+<tr><th>Entry</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td>absolute-never-rules-and-accumulated-caution</td><td>not present</td><td>model not used</td></tr>
+<tr><td>advisor-model-measure-first</td><td>not present</td><td>no model reviewer, advisor or review loop; no max or xhigh effort</td></tr>
+<tr><td>agent-loop-deadline-max-calls</td><td>finding</td><td>1</td></tr>
+<tr><td>agent-memory-purpose-not-write-rules</td><td>not present</td><td>no memory write rules, repeated pasted procedure, script collection, MCP server or shown budget</td></tr>
+<tr><td>agent-teams-token-multiplier</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>aggressive-emphasis-overtriggers</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+<tr><td>ask-for-reasoning-in-response-refused</td><td>not present</td><td>no prompt asks for written reasoning or less thinking</td></tr>
+<tr><td>async-tools-slow-tool-calls</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>batch-50-percent</td><td>finding</td><td>11</td></tr>
+<tr><td>blanket-tool-use-instructions-overtrigger</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+<tr><td>cache-minimum-length-silent</td><td>not present</td><td>fixed prompt is thousands of tokens; its caching problem is finding 5</td></tr>
+<tr><td>cache-prefix-order</td><td>finding</td><td>5</td></tr>
+<tr><td>cache-read-multiplier-new-models</td><td>not present</td><td>used for pricing; no estimate in the setup uses another multiplier</td></tr>
+<tr><td>cache-write-multiplier-1h</td><td>not present</td><td>no gap over 5 minutes between calls</td></tr>
+<tr><td>cache-write-multiplier-5m</td><td>finding</td><td>5</td></tr>
+<tr><td>cap-review-nits</td><td>not present</td><td>no model reviewer, advisor or review loop; no max or xhigh effort</td></tr>
+<tr><td>check-model-shutdown-dates</td><td>finding</td><td>12</td></tr>
+<tr><td>claude-code-auto-compact-window</td><td>not present</td><td>largest context about 149k, in the runaway run (finding 1); no unrelated-task sessions</td></tr>
+<tr><td>claude-code-auto-mode-old-allow-rules</td><td>not present</td><td>no auto mode, gateway or risky allow rule configured</td></tr>
+<tr><td>claude-code-auto-mode-update-before-2027-02-16</td><td>not present</td><td>no auto mode, gateway or risky allow rule configured</td></tr>
+<tr><td>claude-code-cache-invalidators</td><td>not present</td><td>no model, effort or tool-list changes in logs or settings</td></tr>
+<tr><td>claude-code-cache-ttl-config</td><td>not present</td><td>no gap over 5 minutes between calls</td></tr>
+<tr><td>claude-code-cache-ttl-defaults</td><td>not present</td><td>no gap over 5 minutes between calls</td></tr>
+<tr><td>claude-code-cost-baseline</td><td>not present</td><td>logged spend is far below the baseline</td></tr>
+<tr><td>claude-code-disable-claudeai-connectors</td><td>unclear</td><td>see Unclear</td></tr>
+<tr><td>claude-code-explore-subagent-model</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>claude-code-interview-before-spec</td><td>not present</td><td>no comparisons or evaluation batches</td></tr>
+<tr><td>claude-code-long-context</td><td>not present</td><td>largest context about 149k, in the runaway run (finding 1); no unrelated-task sessions</td></tr>
+<tr><td>claude-code-nonessential-traffic-flag</td><td>not present</td><td>variables not set</td></tr>
+<tr><td>claude-code-prompt-audit</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+<tr><td>claude-code-stop-hook-additional-context</td><td>not present</td><td>end-of-turn check is a hook; its defect is finding 3</td></tr>
+<tr><td>claude-code-stop-hook-exit-code-2</td><td>finding</td><td>3</td></tr>
+<tr><td>claude-code-web-search-model</td><td>not present</td><td>variables not set</td></tr>
+<tr><td>claude-md-size</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+<tr><td>cli-over-mcp-context</td><td>not present</td><td>no memory write rules, repeated pasted procedure, script collection, MCP server or shown budget</td></tr>
+<tr><td>context-clearing-breaks-cache</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>detailed-tool-descriptions</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>deterministic-controls-vs-instructions</td><td>already covered</td><td>deletions outside the allow list need approval; no git repo to force-push</td></tr>
+<tr><td>effort-change-breaks-cache</td><td>not present</td><td>no model, effort or tool-list changes in logs or settings</td></tr>
+<tr><td>effort-sweep-own-evals</td><td>finding</td><td>10</td></tr>
+<tr><td>end-turn-not-proof-of-done</td><td>finding</td><td>2</td></tr>
+<tr><td>eval-repeat-runs-and-cost</td><td>not present</td><td>no comparisons or evaluation batches</td></tr>
+<tr><td>forced-tool-choice-400</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>haiku-4-5-to-5-5-migration</td><td>not present</td><td>model not used</td></tr>
+<tr><td>long-documents-query-last</td><td>not present</td><td>no images, long documents or large tool outputs</td></tr>
+<tr><td>low-effort-first-rerun-failures</td><td>not present</td><td>no comparisons or evaluation batches</td></tr>
+<tr><td>lower-effort-not-output-cap</td><td>finding</td><td>4</td></tr>
+<tr><td>mandatory-subagent-delegation-adds-cost</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>max-tokens-stop-is-failure</td><td>finding</td><td>4</td></tr>
+<tr><td>media-resolution-downscale</td><td>not present</td><td>no images, long documents or large tool outputs</td></tr>
+<tr><td>model-fable-5-2</td><td>not present</td><td>model not used</td></tr>
+<tr><td>model-haiku-5-5</td><td>not present</td><td>model not used</td></tr>
+<tr><td>model-opus-5-5</td><td>not present</td><td>model not used</td></tr>
+<tr><td>model-per-task-pick</td><td>finding</td><td>10</td></tr>
+<tr><td>model-sonnet-5-5</td><td>finding</td><td>4</td></tr>
+<tr><td>parallel-requests-wait-for-cache</td><td>already covered</td><td>report calls run one after another</td></tr>
+<tr><td>parallel-writers-own-page</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>pass-fail-check-for-agent</td><td>already covered</td><td>test command in ~/shop/CLAUDE.md</td></tr>
+<tr><td>permission-rules-need-sandbox</td><td>finding</td><td>6</td></tr>
+<tr><td>pro-plan-five-hour-weekly</td><td>not present</td><td>pay per token assumed</td></tr>
+<tr><td>pro-plan-shared-limits</td><td>not present</td><td>pay per token assumed</td></tr>
+<tr><td>programmatic-tool-calling</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>protect-checks-from-agent</td><td>finding</td><td>9</td></tr>
+<tr><td>reasoning-no-step-prescription</td><td>not present</td><td>no step-by-step scaffold; the rule list is finding 7</td></tr>
+<tr><td>reasoning-token-reserve</td><td>finding</td><td>4</td></tr>
+<tr><td>report-environment-problems-tool</td><td>finding</td><td>2</td></tr>
+<tr><td>resend-thinking-blocks-unchanged</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>restrict-tools-keep-list-stable</td><td>not present</td><td>no tool calls, forced choice or history handling in the API code</td></tr>
+<tr><td>reviewer-per-tool-call-adds-cost</td><td>not present</td><td>no model reviewer, advisor or review loop; no max or xhigh effort</td></tr>
+<tr><td>script-registry</td><td>not present</td><td>no memory write rules, repeated pasted procedure, script collection, MCP server or shown budget</td></tr>
+<tr><td>single-agent-before-multi-agent</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>skill-bundled-scripts</td><td>already covered</td><td>invoice-export runs tools/export_invoices.py</td></tr>
+<tr><td>skill-description-trigger</td><td>already covered</td><td>both descriptions say what and when (~/.claude/skills)</td></tr>
+<tr><td>skill-for-recurring-procedures</td><td>not present</td><td>no memory write rules, repeated pasted procedure, script collection, MCP server or shown budget</td></tr>
+<tr><td>skill-progressive-disclosure</td><td>already covered</td><td>columns.md is loaded only on demand; skills are short</td></tr>
+<tr><td>stop-and-report-no-extra-reviews</td><td>not present</td><td>no model reviewer, advisor or review loop; no max or xhigh effort</td></tr>
+<tr><td>subagents-offload-context</td><td>not present</td><td>no agent teams, subagents or delegation rules</td></tr>
+<tr><td>terse-internal-files</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+<tr><td>think-less-prompt-lines-ineffective</td><td>not present</td><td>no prompt asks for written reasoning or less thinking</td></tr>
+<tr><td>tool-output-filter-before-context</td><td>not present</td><td>no images, long documents or large tool outputs</td></tr>
+<tr><td>tool-search-defer-tools</td><td>unclear</td><td>see Unclear</td></tr>
+<tr><td>undersized-token-budget-stops-early</td><td>not present</td><td>no memory write rules, repeated pasted procedure, script collection, MCP server or shown budget</td></tr>
+<tr><td>verification-ritual-adds-cost</td><td>not present</td><td>instruction files short and terse; no contradiction, shouting or blanket rule found</td></tr>
+</table></div>
+</details>
+<h2>Knowledge-base feedback</h2>
+<ul>
+<li>No entry covers contradictory or unusable rules in prompts sent through the API (finding 7).</li>
+<li>reasoning-token-reserve does not name Sonnet 5.5, although max_tokens limits matter there too if thinking counts against them.</li>
+<li>cache-minimum-length-silent gives no per-model minimum, so it cannot be checked from the entry alone.</li>
+<li>No entry is past its review date.</li>
+</ul>
+<h2>Next step</h2>
+<p>Decide which proposals to apply, one at a time, and check each before keeping it. Start with 1 and 3.</p>
+</main>
+</body>
+</html>

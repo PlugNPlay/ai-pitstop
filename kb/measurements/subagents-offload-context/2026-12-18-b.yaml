@@ -1,0 +1,53 @@
+supports: subagents-offload-context
+protocol: prompt-pattern-ab
+protocol_rev: 517fe29a2e8e
+date: 2026-12-18
+tool_version: claude-code 2.1.352
+model: claude-opus-5-5
+metric: cost_micro_usd
+setup: synthetic task pack call-review: 36 points, no user settings, no MCP servers, 7 tools
+variable: text
+pattern: subagents-offload-context
+a_label: A the main conversation reads 20 call transcripts itself
+b_label: B a subagent on the same model reads them and returns one line per call
+a_effort: medium
+b_effort: medium
+driver_unit: delegated reading task
+a_driver: [0, 0, 0]
+b_driver: [1, 1, 1]
+a_runs: [902916, 856136, 850098]
+a2_runs: [921737, 782210, 864591]
+b_runs: [672786, 585665, 576489]
+b_outside_a_range: yes
+points_max: 36
+a_points: [36, 36, 36]
+a2_points: [36, 36, 36]
+b_points: [36, 36, 36]
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_output_tokens: [4400, 4616, 4507]
+a2_output_tokens: [4902, 3921, 4953]
+b_output_tokens: [6686, 6642, 6459]
+a_total_tokens: [1275094, 1280057, 1275867]
+a2_total_tokens: [1285491, 1184955, 1283393]
+b_total_tokens: [426559, 414211, 401736]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [74607, 66077, 74391]
+a_tool_calls: [38, 38, 38]
+a2_tool_calls: [39, 23, 39]
+b_tool_calls: [42, 41, 42]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [272367127, 272367127, 272367127]
+b_control: [272367127, 272367127, 272367127]
+pack_sha256: 54ebed933ad7
+a_text_sha256: bdbbca707992
+b_text_sha256: 5026cd7c0006
+agents_sha256: 7013bc194603

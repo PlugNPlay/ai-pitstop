@@ -1,0 +1,18 @@
+{
+ "supports": "reasoning-no-step-prescription",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "prescribed step",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A goal, limits and output format in CLAUDE.md"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 14,
+  "label": "B the same plus a list of 14 steps how to think and work"
+ }
+}

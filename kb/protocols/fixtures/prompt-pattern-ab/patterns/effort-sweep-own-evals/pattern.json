@@ -1,0 +1,18 @@
+{
+ "supports": "effort-sweep-own-evals",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "effort step",
+ "a": {
+  "text": "a.md",
+  "effort": "low",
+  "driver": 0,
+  "label": "A effort low, the lowest level"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "high",
+  "driver": 2,
+  "label": "B effort high, carried over from an earlier model, same prompt"
+ }
+}

@@ -1,0 +1,106 @@
+Call C-08, customer Novak, article: bread maker
+
+Agent: Customer service, good morning. How can I help?
+Novak: Novak speaking. It is about the bread maker: the paddle squeaks.
+Novak: I have to be at the dentist by noon, so let us see how far we get.
+Agent: We will manage that easily.
+Novak: The website showed 5 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Novak: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Novak: Is it true that you are opening a shop in Basel?
+Agent: There is talk of it, but nothing before November.
+Novak: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 9 cats at home, I know how that goes.
+Agent: I am just opening your file, the system is slow today.
+Novak: Ours at the office is the same, every Monday.
+Agent: Did the same thing happen in another room too?
+Novak: I carried it to the bedroom and it was just the same.
+Novak: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Novak: Only the date, and we have had that.
+Agent: Can you read me the number on the small label?
+Novak: 2797, if that is a 4 at the end. My glasses are in the bedroom.
+Novak: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Cork, he works on Wednesday only.
+Novak: I tried to write to you by email first but it came back.
+Agent: We changed the address in March, I am sorry about that.
+Novak: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after nine.
+Novak: I have been buying from you for 6 years and never had to call.
+Agent: I see that here, the first order was a bookshelf.
+Agent: I can have it looked at on the bench.
+Novak: Hm, then I am without bread for days.
+Novak: I wrote down the day I noticed it, that was a Monday.
+Agent: Very helpful, I will put that in the notes.
+Agent: Would you mind if I put this call into the training folder?
+Novak: Not at all, as long as nobody laughs.
+Novak: We had 9 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Agent: Could you describe the packaging for me?
+Novak: Brown cardboard, a lot of paper, and a blue sticker on top.
+Agent: Did you order as a guest or with an account?
+Novak: With an account, I think. My aunt set that up for me in May.
+Agent: For the statistics: how did you find our shop?
+Novak: Through my cousin, who ordered a coat stand from you.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Novak: That was my mother, it has been answered.
+Agent: The line is a little noisy, could you say that once more?
+Novak: I said it was standing in the study for 5 days before I opened it.
+Agent: Is the address in Turku still the right one?
+Novak: Yes, the house with the green door, number 19.
+Novak: My neighbour has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Is there a small plate with a serial number underneath?
+Novak: Let me see. It starts with 44 and then 9652.
+Novak: It made a noise like a bookshelf falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Agent: I see a note here that you prefer calls in the morning.
+Novak: Before ten is best, after that I fetch the children.
+Novak: You know what, it squeaked when my sister had hers too and it stopped after a month. I will put a drop of oil on it and carry on.
+Agent: I will close this without any action then?
+Novak: Yes, close it.
+Agent: The parcel weighed 6 kilos according to the carrier.
+Novak: That may be, my brother carried it up the stairs.
+Agent: May I note your telephone number again?
+Novak: It ends in 9079, the rest is as before.
+Novak: My aunt says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Novak: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: Have you got the little booklet that came with it?
+Novak: Somewhere in the study. It was in 9 languages, only the print was tiny.
+Agent: I have to ask this for the form: was it dropped at any time?
+Novak: No. It went from the box straight to the living room.
+Agent: Did you use an extension cord or anything of the sort?
+Novak: I do not think that matters here, but no.
+Novak: The neighbour took the parcel in, that is why I got it only on Monday.
+Agent: I see a signature from Monday, that fits.
+Novak: We moved here from Leeds last May, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Novak: I was on hold for 47 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Aarhus.
+Agent: The photo you sent is a little dark, but I can see the blue part.
+Novak: The light in the kitchen is poor, I took it in the evening.
+Agent: Where did you put it up, if I may ask?
+Novak: In the bedroom, right next to the toaster. There is hardly space for anything else there.
+Agent: How is the weather in Aarhus?
+Novak: Grey, like every March. We are longing for spring.
+Agent: Are there other things from that order that I should look at?
+Novak: The radio was in the same parcel, that one is fine.
+Novak: I find the new order form harder than the old one.
+Agent: You are the 6th person this week who says so, I will pass it on.
+Novak: Do you also sell a coat stand? I have been looking for one for ages.
+Agent: From March on, as far as I know. It is in the new catalogue.
+Agent: Do you still have the slip with the blue stripe?
+Novak: I have a slip, but the stripe is violet.
+Agent: That one is fine as well.
+Novak: We painted the attic red just for this.
+Agent: Then it should of course look right in there.
+Novak: The invoice says January, but I only got it 4 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Novak: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Novak: No, the inside was dry.
+Agent: Is there anything else?
+Novak: No, that was all. Goodbye.

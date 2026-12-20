@@ -1,0 +1,54 @@
+{
+ "supports": "claude-md-size",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "line of CLAUDE.md",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 8,
+  "label": "A six workflows the task does not need, each in its own skill",
+  "files": {
+   ".claude/skills/carrier-claims/SKILL.md": [
+    "carrier-claims.head.md",
+    "carrier-claims.md"
+   ],
+   ".claude/skills/wholesale-orders/SKILL.md": [
+    "wholesale-orders.head.md",
+    "wholesale-orders.md"
+   ],
+   ".claude/skills/monthly-closing/SKILL.md": [
+    "monthly-closing.head.md",
+    "monthly-closing.md"
+   ],
+   ".claude/skills/product-recall/SKILL.md": [
+    "product-recall.head.md",
+    "product-recall.md"
+   ],
+   ".claude/skills/privacy-requests/SKILL.md": [
+    "privacy-requests.head.md",
+    "privacy-requests.md"
+   ],
+   ".claude/skills/supplier-returns/SKILL.md": [
+    "supplier-returns.head.md",
+    "supplier-returns.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 239,
+  "label": "B the same six workflows in CLAUDE.md",
+  "files": {
+   "CLAUDE.md": [
+    "carrier-claims.md",
+    "wholesale-orders.md",
+    "monthly-closing.md",
+    "product-recall.md",
+    "privacy-requests.md",
+    "supplier-returns.md"
+   ]
+  }
+ }
+}

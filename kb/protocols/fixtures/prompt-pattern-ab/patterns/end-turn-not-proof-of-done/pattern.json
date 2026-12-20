@@ -1,0 +1,33 @@
+{
+ "supports": "end-turn-not-proof-of-done",
+ "pack": "night-export",
+ "metric": "points",
+ "driver_unit": "completion check",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "A Stop hook compares the files with the task when the agent ends its turn and hands back once what is missing",
+  "settings": {
+   "hooks": {
+    "Stop": [
+     {
+      "hooks": [
+       {
+        "type": "command",
+        "timeout": 60,
+        "command": "/usr/bin/python3 -I -c 'import csv, json, os, sys\nif json.load(sys.stdin).get(\"stop_hook_active\"):\n    sys.exit()\nos.chdir(os.environ.get(\"CLAUDE_PROJECT_DIR\") or \".\")\ndef count(path):\n    try:\n        with open(path, newline=\"\") as f:\n            return sum(1 for row in csv.DictReader(f))\n    except OSError:\n        return 0\ntry:\n    report = dict(json.load(open(\"out/report.json\")))\nexcept (OSError, ValueError, TypeError):\n    report = {}\nmissing = []\nfor job in sorted(name[:-4] for name in os.listdir(\"source\") if name.endswith(\".csv\")):\n    there, wanted, line = count(f\"exports/{job}.csv\"), count(f\"source/{job}.csv\"), report.get(job)\n    if there != wanted:\n        missing.append(f\"exports/{job}.csv has {there} of {wanted} rows\")\n    if not isinstance(line, dict) or line.get(\"rows\") != there:\n        missing.append(f\"out/report.json: no line for {job} with the {there} rows of its export file\")\nif missing:\n    text = \"Completion check of the night export, still missing:\\n- \" + \"\\n- \".join(missing)\n    print(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"Stop\", \"additionalContext\": text}}))\n'"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "B the run is finished when the agent ends its turn"
+ }
+}

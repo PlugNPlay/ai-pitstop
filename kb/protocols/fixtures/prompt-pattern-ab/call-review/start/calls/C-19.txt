@@ -1,0 +1,106 @@
+Call C-19, customer Keller, article: wall clock
+
+Agent: Customer service, good morning. How can I help?
+Keller: Keller speaking. It is about the wall clock: it loses ten minutes a day.
+Keller: We painted the bedroom green just for this.
+Agent: Then it should of course look right in there.
+Agent: Can you read me the number on the small label?
+Keller: 5171, if that is a 4 at the end. My glasses are in the study.
+Keller: I tried to write to you by email first but it came back.
+Agent: We changed the address in May, I am sorry about that.
+Agent: When did you last use it without trouble?
+Keller: On Wednesday, I think. Or the day before.
+Keller: Is it true that you are opening a shop in Leeds?
+Agent: There is talk of it, but nothing before November.
+Keller: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Keller: No, the inside was dry.
+Agent: I see a note here that you prefer calls in the morning.
+Keller: Before noon is best, after that I fetch the children.
+Keller: I have to be at the dentist by ten, so let us see how far we get.
+Agent: We will manage that easily.
+Agent: I have to ask this for the form: was it dropped at any time?
+Keller: No. It went from the box straight to the attic.
+Agent: Do you still have the slip with the red stripe?
+Keller: I have a slip, but the stripe is violet.
+Agent: That one is fine as well.
+Agent: Have you got the little booklet that came with it?
+Keller: Somewhere in the attic. It was in 4 languages, only the print was tiny.
+Keller: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 8 cats at home, I know how that goes.
+Keller: My neighbour has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: I hear this for the 3th time this month, so you are not alone.
+Keller: Good to know that it is not me.
+Keller: The invoice says January, but I only got it 4 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Keller: The website showed 6 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Agent: The clockmaker could adjust the movement.
+Keller: And that would last?
+Keller: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Keller: Only the date, and we have had that.
+Keller: I have been buying from you for 3 years and never had to call.
+Agent: I see that here, the first order was a radio.
+Keller: The neighbour took the parcel in, that is why I got it only on Saturday.
+Agent: I see a signature from Saturday, that fits.
+Agent: Did you use an extension cord or anything of the sort?
+Keller: I do not think that matters here, but no.
+Agent: I am just opening your file, the system is slow today.
+Keller: Ours at the office is the same, every Wednesday.
+Agent: Was anyone else there when it happened?
+Keller: Only my uncle, reading in the hall.
+Keller: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Leeds, he works on Thursday only.
+Keller: I was on hold for 12 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Cork.
+Keller: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of January. The first prize is a weekend in Aarhus.
+Agent: For the statistics: how did you find our shop?
+Keller: Through my aunt, who ordered a toaster from you.
+Agent: How is the weather in Porto?
+Keller: Grey, like every November. We are longing for spring.
+Agent: To be frank, with this movement nobody can promise that.
+Keller: Then no more experiments. I send the clock to you, you send me my 64.
+Agent: Agreed, it will be on your statement.
+Keller: The delivery man rang at seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after noon.
+Agent: Did the same thing happen in another room too?
+Keller: I carried it to the living room and it was just the same.
+Keller: I find the new order form harder than the old one.
+Agent: You are the 4th person this week who says so, I will pass it on.
+Keller: We moved here from Porto last March, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Agent: The parcel weighed 5 kilos according to the carrier.
+Keller: That may be, my son carried it up the stairs.
+Keller: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: May I note your telephone number again?
+Keller: It ends in 6868, the rest is as before.
+Keller: My uncle wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Keller: We had 6 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Keller: I kept the box, it is in the cellar behind the radio.
+Agent: Excellent, many throw it away at once.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Keller: That was my uncle, it has been answered.
+Keller: I wrote down the day I noticed it, that was a Tuesday.
+Agent: Very helpful, I will put that in the notes.
+Agent: The photo you sent is a little dark, but I can see the green part.
+Keller: The light in the hall is poor, I took it in the evening.
+Agent: The line is a little noisy, could you say that once more?
+Keller: I said it was standing in the bedroom for 7 days before I opened it.
+Agent: Was the blue tape on the box still intact?
+Keller: One side was open, but nothing was missing as far as I could tell.
+Keller: Do you also sell a radio? I have been looking for one for ages.
+Agent: From August on, as far as I know. It is in the new catalogue.
+Agent: Would you mind if I put this call into the training folder?
+Keller: Not at all, as long as nobody laughs.
+Agent: Where did you put it up, if I may ask?
+Keller: In the study, right next to the bookshelf. There is hardly space for anything else there.
+Agent: Did you order as a guest or with an account?
+Keller: With an account, I think. My neighbour set that up for me in August.
+Agent: Is there anything else?
+Keller: No, that was all. Goodbye.

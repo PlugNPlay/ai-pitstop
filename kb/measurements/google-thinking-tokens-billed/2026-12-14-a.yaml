@@ -1,0 +1,21 @@
+supports: google-thinking-tokens-billed
+protocol: gemini-api-ab
+protocol_rev: fb0ecc97e5f9
+date: 2026-12-14
+tool_version: gemini-api v1beta
+model: gemini-4-hydrogen
+metric: thought_tokens
+setup: gemini api generateContent, scenario thinking, free tier
+kind: ab
+scenario: thinking
+a_label: A includeThoughts false
+b_label: B includeThoughts true (thought summary returned)
+a_runs: [180, 300, 161]
+b_runs: [161, 166, 176]
+control_metric: prompt_tokens
+a_control: [77, 77, 77]
+b_control: [77, 77, 77]
+b_summary_chars: [470, 737, 615]
+b_output_tokens: [3, 3, 3]
+total_includes_thoughts: yes (totalTokenCount = prompt + output + thoughts in every run)
+note: thinking level high, one arithmetic task; metric usageMetadata.thoughtsTokenCount; free tier, so counts not billed amounts; n=3, A-B difference (-14) lies inside the within-arm spread (139), so no difference between arms is shown; planned n=6 rerun failed on 2026-12-19 (HTTP 503 overload)

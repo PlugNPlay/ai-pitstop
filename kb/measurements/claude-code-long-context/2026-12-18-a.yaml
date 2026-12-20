@@ -1,0 +1,22 @@
+supports: claude-code-long-context
+protocol: long-session-ab
+protocol_rev: 749d51c398bc
+date: 2026-12-18
+tool_version: claude-code 2.1.352
+model: claude-haiku-5-5
+metric: cost_micro_usd
+pattern: fresh-start
+setup: synthetic headless sessions, no user settings, no MCP servers, no tools
+kind: ab
+a_label: A small question in a session with 80k tokens of unrelated text
+b_label: B same question in a new session
+a_runs: [819, 819, 819]
+a2_runs: [819, 819, 819]
+b_runs: [113, 113, 113]
+control_metric: right_answers
+a_control: [2, 2, 2]
+b_control: [2, 2, 2]
+a_last_prompt_tokens: [80749, 80743, 80746]
+b_last_prompt_tokens: [3633, 3633, 3633]
+list_price_usd_all_calls: 0.15
+note: list price of the measured calls of one arm; every arm has its own session; A2 repeats A and shows the noise

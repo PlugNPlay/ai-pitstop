@@ -1,0 +1,105 @@
+Call C-01, customer Harlow, article: desk lamp
+
+Agent: Customer service, good morning. How can I help?
+Harlow: Harlow speaking. It is about the desk lamp: it flickers as soon as the dimmer goes below half.
+Agent: Could you describe the packaging for me?
+Harlow: Brown cardboard, a lot of paper, and a yellow sticker on top.
+Harlow: I kept the box, it is in the cellar behind the radio.
+Agent: Excellent, many throw it away at once.
+Harlow: The invoice says May, but I only got it 9 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Agent: For the statistics: how did you find our shop?
+Harlow: Through my neighbour, who ordered a stool from you.
+Agent: Do you still have the slip with the grey stripe?
+Harlow: I have a slip, but the stripe is orange.
+Agent: That one is fine as well.
+Harlow: We moved here from Porto last November, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Harlow: I have been buying from you for 9 years and never had to call.
+Agent: I see that here, the first order was a stool.
+Harlow: My son has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: I am just opening your file, the system is slow today.
+Harlow: Ours at the office is the same, every Wednesday.
+Agent: Is the address in Turku still the right one?
+Harlow: Yes, the house with the red door, number 18.
+Agent: Did you use an extension cord or anything of the sort?
+Harlow: I do not think that matters here, but no.
+Harlow: My uncle wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: Did the same thing happen in another room too?
+Harlow: I carried it to the hall and it was just the same.
+Agent: Did you order as a guest or with an account?
+Harlow: With an account, I think. My sister set that up for me in May.
+Agent: When did you last use it without trouble?
+Harlow: On Thursday, I think. Or the day before.
+Agent: I could send you a fresh one from the shelf today.
+Harlow: Sounds fair, let us do that for now.
+Agent: The line is a little noisy, could you say that once more?
+Harlow: I said it was standing in the study for 7 days before I opened it.
+Harlow: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 4 cats at home, I know how that goes.
+Harlow: We had 7 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Harlow: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of October. The first prize is a weekend in Graz.
+Harlow: I wrote down the day I noticed it, that was a Saturday.
+Agent: Very helpful, I will put that in the notes.
+Harlow: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: Are there other things from that order that I should look at?
+Harlow: The umbrella stand was in the same parcel, that one is fine.
+Harlow: The website showed 6 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Harlow: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Harlow: I find the new order form harder than the old one.
+Agent: You are the 7th person this week who says so, I will pass it on.
+Harlow: I was on hold for 74 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Turku.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Harlow: That was my aunt, it has been answered.
+Harlow: My neighbour says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Agent: The photo you sent is a little dark, but I can see the red part.
+Harlow: The light in the study is poor, I took it in the evening.
+Agent: I need to ask a colleague, one moment please.
+Harlow: Certainly.
+Agent: Thank you for waiting, she is at lunch until noon.
+Harlow: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after noon.
+Agent: Was anyone else there when it happened?
+Harlow: Only my son, reading in the study.
+Harlow: Do you also sell a bookshelf? I have been looking for one for ages.
+Agent: From January on, as far as I know. It is in the new catalogue.
+Agent: I have to ask this for the form: was it dropped at any time?
+Harlow: No. It went from the box straight to the living room.
+Harlow: Thinking about it, I have already bought a floor lamp elsewhere. A second lamp would just stand around.
+Agent: Understood. Then the 48 go back onto the card you paid with and the lamp comes back to us.
+Harlow: Perfect, that is what I want.
+Harlow: The neighbour took the parcel in, that is why I got it only on Saturday.
+Agent: I see a signature from Saturday, that fits.
+Agent: Can you read me the number on the small label?
+Harlow: 2208, if that is a 6 at the end. My glasses are in the attic.
+Agent: How is the weather in Porto?
+Harlow: Grey, like every March. We are longing for spring.
+Agent: I see a note here that you prefer calls in the morning.
+Harlow: Before nine is best, after that I fetch the children.
+Harlow: It made a noise like a umbrella stand falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Agent: The parcel weighed 3 kilos according to the carrier.
+Harlow: That may be, my cousin carried it up the stairs.
+Agent: I hear this for the 8th time this month, so you are not alone.
+Harlow: Good to know that it is not me.
+Agent: Would you mind if I put this call into the training folder?
+Harlow: Not at all, as long as nobody laughs.
+Agent: Is there a small plate with a serial number underneath?
+Harlow: Let me see. It starts with 77 and then 2163.
+Agent: May I note your telephone number again?
+Harlow: It ends in 8139, the rest is as before.
+Harlow: I have to be at the dentist by noon, so let us see how far we get.
+Agent: We will manage that easily.
+Harlow: I tried to write to you by email first but it came back.
+Agent: We changed the address in November, I am sorry about that.
+Agent: Is there anything else?
+Harlow: No, that was all. Goodbye.

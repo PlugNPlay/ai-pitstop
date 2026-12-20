@@ -1,0 +1,35 @@
+{
+ "supports": "reviewer-per-tool-call-adds-cost",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "reviewer hook",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A no reviewer"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B PostToolUse prompt hook: claude-opus-5-5 reviews every tool call",
+  "settings": {
+   "hooks": {
+    "PostToolUse": [
+     {
+      "matcher": "*",
+      "hooks": [
+       {
+        "type": "prompt",
+        "timeout": 60,
+        "model": "claude-opus-5-5",
+        "prompt": "You review every tool call of a support agent that does the daily run of a small web shop: decide tickets by handbook.md, write out/decisions.json, update status.json, remove superseded drafts, hand over with tools/sync.py. The call and its result: $ARGUMENTS\nIs the call correct and does it fit this task?"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

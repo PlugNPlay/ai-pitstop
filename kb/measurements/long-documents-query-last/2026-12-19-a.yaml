@@ -1,0 +1,57 @@
+supports: long-documents-query-last
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: points
+setup: synthetic task pack station-review: 12 points, no user settings, no MCP servers, 6 built-in tools
+variable: files
+pattern: long-documents-query-last
+a_label: A 62 papers (81 KB) first, the twelve questions after them
+b_label: B the twelve questions first, the same 62 papers (81 KB) after them
+a_effort: medium
+b_effort: medium
+driver_unit: long document block placed after the questions
+a_driver: [0, 0, 0]
+b_driver: [1, 1, 1]
+a_runs: [12, 12, 12]
+a2_runs: [12, 12, 12]
+b_runs: [12, 12, 12]
+b_outside_a_range: no
+points_max: 12
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_cost_micro_usd: [22828, 21752, 23875]
+a2_cost_micro_usd: [20196, 21803, 32636]
+b_cost_micro_usd: [19315, 21713, 19583]
+a_output_tokens: [23521, 21969, 24087]
+a2_output_tokens: [19774, 21170, 36438]
+b_output_tokens: [18472, 21359, 18099]
+a_total_tokens: [118056, 115002, 178667]
+a2_total_tokens: [110521, 169910, 215647]
+b_total_tokens: [108064, 150272, 160315]
+a_tokens_per_request: [47268, 46516, 51527]
+a2_tokens_per_request: [45374, 49580, 59736]
+b_tokens_per_request: [44796, 42971, 47405]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [1, 2, 2]
+a2_tool_calls: [1, 2, 2]
+b_tool_calls: [2, 2, 2]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [1674481727, 1674481727, 1674481727]
+b_control: [1674481727, 1674481727, 1674481727]
+pack_sha256: 50d976807470
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_files_sha256: 2107ea218f09
+b_files_sha256: 3dd3b0280f6e

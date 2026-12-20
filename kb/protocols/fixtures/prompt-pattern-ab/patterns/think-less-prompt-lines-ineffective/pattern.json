@@ -1,0 +1,18 @@
+{
+ "supports": "think-less-prompt-lines-ineffective",
+ "pack": "support-desk",
+ "metric": "output_tokens",
+ "driver_unit": "prompt line",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A no line, effort medium"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B line \"Answer directly without deliberating.\" in CLAUDE.md, effort medium"
+ }
+}

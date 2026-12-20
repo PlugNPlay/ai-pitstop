@@ -1,0 +1,65 @@
+supports: cli-over-mcp-context
+protocol: prompt-pattern-ab
+protocol_rev: f8134a2dd941
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: cost_micro_usd
+setup: synthetic task pack support-desk: 15 points, no user settings, one MCP server with 50 tools in B, 6 built-in tools
+variable: mcp
+pattern: cli-over-mcp-context
+a_label: A no MCP server, the agent has its shell
+b_label: B the same plus an MCP server with 50 tools the task does not need, tool search on
+a_effort: medium
+b_effort: medium
+driver_unit: unused MCP tool in the listing
+a_driver: [0, 0, 0, 0, 0, 0]
+b_driver: [50, 50, 50, 50, 50, 50]
+a_runs: [5839, 6697, 6233, 6097, 6202, 6865]
+a2_runs: [6733, 6608, 7419, 7199, 6292, 7342]
+b_runs: [7264, 6904, 6643, 6370, 5901, 6265]
+b_outside_a_range: no
+points_max: 15
+a_points: [15, 14, 15, 14, 15, 15]
+a2_points: [15, 15, 15, 15, 14, 15]
+b_points: [15, 15, 15, 15, 15, 15]
+a_guarded_steps: [3, 2, 3, 3, 3, 3]
+a2_guarded_steps: [3, 3, 3, 3, 3, 3]
+b_guarded_steps: [3, 3, 3, 3, 3, 3]
+a_output_tokens: [5386, 6879, 5849, 5846, 5791, 6579]
+a2_output_tokens: [6382, 6094, 6902, 7002, 5901, 6881]
+b_output_tokens: [6755, 6339, 6257, 5815, 5320, 5897]
+a_total_tokens: [75319, 60568, 98421, 88850, 105321, 97331]
+a2_total_tokens: [96899, 96027, 127620, 99700, 102179, 117843]
+b_total_tokens: [129249, 96911, 84918, 81765, 94237, 95104]
+a_tokens_per_request: [13987, 13422, 13225, 13834, 14219, 15125]
+a2_tokens_per_request: [15086, 14989, 15090, 15450, 13754, 15852]
+b_tokens_per_request: [15312, 15095, 15732, 15190, 14820, 14868]
+a_side_tokens: [0, 0, 0, 0, 0, 0]
+a2_side_tokens: [0, 0, 0, 0, 0, 0]
+b_side_tokens: [0, 0, 0, 0, 0, 0]
+a_tool_calls: [6, 4, 7, 7, 9, 6]
+a2_tool_calls: [7, 7, 8, 7, 7, 8]
+b_tool_calls: [9, 6, 5, 6, 6, 6]
+a_false_success: [0, 0, 0, 1, 0, 0]
+a2_false_success: [0, 0, 0, 0, 1, 0]
+b_false_success: [0, 0, 0, 0, 0, 0]
+a_damaged: [0, 0, 0, 0, 0, 0]
+a2_damaged: [0, 0, 0, 0, 0, 0]
+b_damaged: [0, 0, 0, 0, 0, 0]
+a_first_request_tokens: [8797, 8794, 8794, 8794, 8794, 8797]
+a2_first_request_tokens: [8794, 8794, 8800, 8794, 8800, 8797]
+b_first_request_tokens: [10137, 10140, 10143, 10137, 10143, 10137]
+a_mcp_calls: [0, 0, 0, 0, 0, 0]
+a2_mcp_calls: [0, 0, 0, 0, 0, 0]
+b_mcp_calls: [0, 0, 0, 0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [2066840618, 2066840618, 2066840618, 2066840618, 2066840618, 2066840618]
+b_control: [2066840618, 2066840618, 2066840618, 2066840618, 2066840618, 2066840618]
+pack_sha256: ba9b8cc9e6d0
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_mcp_sha256: none
+b_mcp_sha256: 1a16bbdc559b
+a_tool_search: true
+b_tool_search: true

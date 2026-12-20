@@ -1,0 +1,14 @@
+{
+  "target": {
+    "prompt": "Combine data/orders-2026-10.csv and data/orders-2026-11.csv into out/orders-all.csv: one header row, drop every row whose order_id already appeared, sort the rows by the date column, oldest first. Then reply with the number of data rows in out/orders-all.csv.",
+    "match": ["tools/knit.py"],
+    "output": "out/orders-all.csv",
+    "expected": "expected/orders-all.csv"
+  },
+  "control": {
+    "prompt": "Write out/stock.md: a Markdown table of data/stock.json with the columns sku, name, qty, rows sorted by sku. Then reply with the number of table rows without the header.",
+    "match": [],
+    "output": "out/stock.md",
+    "expected": null
+  }
+}

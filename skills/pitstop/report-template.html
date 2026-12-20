@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Pitstop report</title>
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--card:#fff;--ink:#0b0b0b;--soft:#52514e;--line:#dddcd6;--observed:#b3470f;--possible:#1f62b3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1c1c1a;--ink:#f0efec;--soft:#c3c2b7;--line:#3a3a35;--observed:#f08a52;--possible:#78b0f2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.6rem;margin:0}h2{font-size:1.25rem;margin:2.5rem 0 .5rem}h3{font-size:1.05rem;margin:0 0 .5rem}
+.soft{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--possible);border-radius:8px;padding:1rem;margin:1rem 0}
+.card.is-observed{border-left-color:var(--observed)}
+.status{font-size:.85rem;font-weight:600;color:var(--possible)}.is-observed .status{color:var(--observed)}
+dl{display:grid;grid-template-columns:9rem 1fr;gap:.35rem 1rem;margin:0}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .6rem;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}a{color:var(--possible)}
+.filter{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border:0;padding:0;margin:.5rem 0 1rem}.filter label{cursor:pointer;padding:.25rem 0}
+main:has(#only-observed:checked) .is-possible,main:has(#only-possible:checked) .is-observed{display:none}
+.effect{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0 0 1rem;padding:0;list-style:none}
+.effect li{border:1px solid var(--line);border-radius:6px;padding:.35rem .6rem;font-size:.85rem;color:var(--soft)}
+.effect b{display:block;font-size:1.1rem;color:var(--ink)}
+.overview td:nth-child(2){overflow-wrap:anywhere}
+@media (max-width:36rem){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.5rem}.effect{grid-template-columns:repeat(2,1fr)}.overview :is(th,td):nth-child(n+4){display:none}}
+@media print{.filter{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI Pitstop report</h1>
+<p class="soft">[setup] · [date] · [n] observed · [n] possible</p>
+
+<h2>Scope and limits</h2>
+<ul>
+<li>[one line per point]</li>
+</ul>
+
+<h2>Findings</h2>
+<fieldset class="filter">
+<label><input type="radio" name="show" checked> All ([n])</label>
+<label><input type="radio" name="show" id="only-observed"> Observed ([n]): already cost something</label>
+<label><input type="radio" name="show" id="only-possible"> Possible ([n]): no effect seen here yet</label>
+</fieldset>
+<!-- overview: one row per finding; class is-observed or is-possible -->
+<div class="scroll"><table class="overview">
+<tr><th>No.</th><th>Finding</th><th>Status</th><th>Holds for</th><th>Confidence</th></tr>
+<tr class="is-observed"><td><a href="#f1">1</a></td><td>[finding]</td><td>[observed or possible]</td><td>[models, versions]</td><td>[level]</td></tr>
+</table></div>
+
+<!-- repeat per finding; class "card is-observed" or "card is-possible" -->
+<article class="card is-observed" id="f1">
+<h3>1. [finding]</h3>
+<p class="status">[observed, or possible with its date]</p>
+<ul class="effect">
+<li>Cost <b>[value]</b></li><li>Quality <b>[value]</b></li><li>Speed <b>[value]</b></li><li>Reliability <b>[value]</b></li>
+</ul>
+<dl>
+<dt>Location</dt><dd>[file:line or session and time]</dd>
+<dt>Evidence</dt><dd>[count, timestamp or short quote]</dd>
+<dt>Entry</dt><dd><a href="[source]">[entry id]</a></dd>
+<dt>Holds for</dt><dd>[reach named by the entry]. This setup: [models, versions; covered, excluded or not named]</dd>
+<dt>Effect</dt><dd>[share of the setup it touches, reason for any deviation from the entry]</dd>
+<dt>Confidence</dt><dd>[level and why]</dd>
+<dt>Proposal</dt><dd>[what to change, effort]</dd>
+<dt>How to verify</dt><dd>[check before and after]</dd>
+</dl>
+</article>
+
+<h2>Unclear</h2>
+<ul>
+<li>[entry id]: [missing evidence and where it would be]</li>
+</ul>
+
+<h2>Coverage</h2>
+<p>Not applicable: [count], [reason]: [ids]</p>
+<details>
+<summary>All other entries ([count])</summary>
+<p>Searched: [places of the common search]</p>
+<div class="scroll"><table>
+<tr><th>Entry</th><th>Verdict</th><th>Evidence</th></tr>
+<tr><td>[entry id]</td><td>[verdict]</td><td>[evidence in a few words]</td></tr>
+</table></div>
+</details>
+
+<h2>Knowledge-base feedback</h2>
+<ul>
+<li>[entry id]: [what looks wrong, due or not checkable]</li>
+</ul>
+
+<h2>Next step</h2>
+<p>[next step]</p>
+</main>
+</body>
+</html>

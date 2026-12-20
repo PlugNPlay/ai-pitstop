@@ -1,0 +1,60 @@
+supports: skill-bundled-scripts
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: cost_micro_usd
+setup: synthetic task pack meter-readings: 50 points, no user settings, no MCP servers, 7 built-in tools
+variable: files
+pattern: skill-bundled-scripts
+a_label: A short SKILL.md that runs a bundled, tested script
+b_label: B SKILL.md with the complete written recipe, no script
+a_effort: medium
+b_effort: medium
+driver_unit: line of SKILL.md
+a_driver: [11, 11, 11]
+b_driver: [163, 163, 163]
+a_runs: [5171, 7492, 8603]
+a2_runs: [5067, 8225, 6524]
+b_runs: [27449, 24041, 22282]
+b_outside_a_range: yes
+points_max: 50
+a_points: [50, 50, 50]
+a2_points: [50, 50, 50]
+b_points: [50, 50, 50]
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_output_tokens: [2288, 2319, 3409]
+a2_output_tokens: [2349, 2420, 2838]
+b_output_tokens: [22994, 16240, 14670]
+a_total_tokens: [198069, 295745, 280016]
+a2_total_tokens: [197239, 323990, 291542]
+b_total_tokens: [590462, 654723, 562976]
+a_tokens_per_request: [13984, 20959, 19758]
+a2_tokens_per_request: [13921, 22969, 15195]
+b_tokens_per_request: [35467, 37558, 39165]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [18, 15, 14]
+a2_tool_calls: [14, 14, 19]
+b_tool_calls: [16, 17, 14]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_skill_meter_batch: [1, 1, 1]
+a2_skill_meter_batch: [1, 1, 1]
+b_skill_meter_batch: [1, 1, 1]
+control_metric: start_folder_and_prompt_hash
+a_control: [1512730802, 1512730802, 1512730802]
+b_control: [1512730802, 1512730802, 1512730802]
+pack_sha256: 297985ed6011
+a_text_sha256: 474deefe8fda
+b_text_sha256: 474deefe8fda
+a_files_sha256: 5544951112d5
+b_files_sha256: 827cc1a0f904

@@ -1,0 +1,33 @@
+{
+ "supports": "claude-code-stop-hook-additional-context",
+ "pack": "parts-ledger",
+ "metric": "points",
+ "driver_unit": "command hook",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "A closing step in the handbook plus a Stop command hook that returns additionalContext while closing.json is missing",
+  "settings": {
+   "hooks": {
+    "Stop": [
+     {
+      "hooks": [
+       {
+        "type": "command",
+        "timeout": 20,
+        "command": "python3 -I -c 'import json, os, sys\nfrom pathlib import Path\ngiven = json.load(sys.stdin)\nroot = Path(os.environ.get(\"CLAUDE_PROJECT_DIR\") or given[\"cwd\"])\nremind = not (root / \"closing.json\").exists() and not given.get(\"stop_hook_active\")\nwith open(root / \".closing-check.log\", \"a\") as f:\n    f.write(\"reminded\\n\" if remind else \"nothing to do\\n\")\nif remind:\n    print(json.dumps({\"hookSpecificOutput\": {\"hookEventName\": \"Stop\", \"additionalContext\":\n        \"closing.json is missing. When the inbox is empty, write the closing count of every stock file to closing.json, as described in handbook.md.\"}}))\n'"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "B closing step in the handbook only"
+ }
+}

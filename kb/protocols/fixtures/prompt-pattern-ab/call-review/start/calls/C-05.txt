@@ -1,0 +1,107 @@
+Call C-05, customer Moreau, article: kettle
+
+Agent: Customer service, good morning. How can I help?
+Moreau: Moreau speaking. It is about the kettle: the lid does not close fully.
+Moreau: Is it true that you are opening a shop in Graz?
+Agent: There is talk of it, but nothing before August.
+Moreau: We moved here from Ghent last August, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Agent: Have you got the little booklet that came with it?
+Moreau: Somewhere in the kitchen. It was in 3 languages, only the print was tiny.
+Moreau: I find the new order form harder than the old one.
+Agent: You are the 7th person this week who says so, I will pass it on.
+Moreau: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after noon.
+Agent: May I note your telephone number again?
+Moreau: It ends in 9778, the rest is as before.
+Moreau: The invoice says May, but I only got it 7 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Moreau: It made a noise like a coat stand falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Moreau: I tried to write to you by email first but it came back.
+Agent: We changed the address in January, I am sorry about that.
+Agent: I hear this for the 8th time this month, so you are not alone.
+Moreau: Good to know that it is not me.
+Agent: When did you last use it without trouble?
+Moreau: On Wednesday, I think. Or the day before.
+Agent: The parcel weighed 6 kilos according to the carrier.
+Moreau: That may be, my cousin carried it up the stairs.
+Agent: Shall I put a new one in the post?
+Moreau: Yes, why not.
+Moreau: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Moreau: My brother says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Agent: I need to ask a colleague, one moment please.
+Moreau: Certainly.
+Agent: Thank you for waiting, she is at lunch until noon.
+Moreau: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Moreau: No, the inside was dry.
+Moreau: My neighbour has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: I see a note here that you prefer calls in the morning.
+Moreau: Before ten is best, after that I fetch the children.
+Agent: The photo you sent is a little dark, but I can see the green part.
+Moreau: The light in the bedroom is poor, I took it in the evening.
+Agent: The line is a little noisy, could you say that once more?
+Moreau: I said it was standing in the living room for 3 days before I opened it.
+Agent: Did the same thing happen in another room too?
+Moreau: I carried it to the attic and it was just the same.
+Agent: Is there a small plate with a serial number underneath?
+Moreau: Let me see. It starts with 66 and then 5014.
+Moreau: Do you also sell a coat stand? I have been looking for one for ages.
+Agent: From May on, as far as I know. It is in the new catalogue.
+Moreau: We had 9 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Agent: Do you still have the slip with the yellow stripe?
+Moreau: I have a slip, but the stripe is orange.
+Agent: That one is fine as well.
+Agent: Are there other things from that order that I should look at?
+Moreau: The stool was in the same parcel, that one is fine.
+Agent: Would you mind if I put this call into the training folder?
+Moreau: Not at all, as long as nobody laughs.
+Moreau: I wrote down the day I noticed it, that was a Saturday.
+Agent: Very helpful, I will put that in the notes.
+Moreau: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of August. The first prize is a weekend in Leeds.
+Moreau: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Turku, he works on Saturday only.
+Moreau: I was on hold for 26 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Porto.
+Agent: Is the address in Graz still the right one?
+Moreau: Yes, the house with the green door, number 58.
+Agent: I have to ask this for the form: was it dropped at any time?
+Moreau: No. It went from the box straight to the attic.
+Moreau: Wait, it does boil properly, the lid is only a nuisance. Could you not just take something off instead?
+Agent: I can put 12 on your shop account for the next order, and you hold on to the kettle.
+Moreau: Done, that suits me better than waiting for a parcel.
+Moreau: The website showed 8 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Moreau: We painted the living room yellow just for this.
+Agent: Then it should of course look right in there.
+Agent: Was anyone else there when it happened?
+Moreau: Only my aunt, reading in the attic.
+Moreau: I have to be at the dentist by noon, so let us see how far we get.
+Agent: We will manage that easily.
+Moreau: My uncle wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Moreau: That was my son, it has been answered.
+Moreau: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 9 cats at home, I know how that goes.
+Moreau: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: Can you read me the number on the long label?
+Moreau: 9440, if that is a 5 at the end. My glasses are in the hall.
+Agent: Did you order as a guest or with an account?
+Moreau: With an account, I think. My son set that up for me in March.
+Agent: I am just opening your file, the system is slow today.
+Moreau: Ours at the office is the same, every Saturday.
+Agent: Was the green tape on the box still intact?
+Moreau: One side was open, but nothing was missing as far as I could tell.
+Moreau: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Moreau: Only the date, and we have had that.
+Agent: Is there anything else?
+Moreau: No, that was all. Goodbye.

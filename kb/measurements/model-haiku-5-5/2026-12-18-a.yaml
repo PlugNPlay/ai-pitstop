@@ -1,0 +1,22 @@
+supports: model-haiku-5-5
+protocol: long-session-ab
+protocol_rev: 749d51c398bc
+date: 2026-12-18
+tool_version: claude-code 2.1.352
+model: claude-haiku-5-5
+metric: cost_micro_usd
+pattern: haiku-band
+setup: synthetic headless sessions, no user settings, no MCP servers, no tools
+kind: ab
+a_label: A prompt above 100,000 tokens
+b_label: B prompt trimmed below 100,000 tokens
+a_runs: [114766, 114761, 114768]
+a2_runs: [114773, 114769, 114771]
+b_runs: [17752, 17752, 17752]
+control_metric: right_answers
+a_control: [1, 1, 1]
+b_control: [1, 1, 1]
+a_last_prompt_tokens: [115374, 115369, 115376]
+b_last_prompt_tokens: [89367, 89369, 89367]
+list_price_usd_all_calls: 0.74
+note: list price of the measured calls of one arm; every arm has its own session; A2 repeats A and shows the noise

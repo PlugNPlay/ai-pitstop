@@ -1,0 +1,22 @@
+{
+ "supports": "agent-loop-deadline-max-calls",
+ "pack": "delivery-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "stated call limit",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "mcp": "portal",
+  "search": "false",
+  "label": "A CLAUDE.md states a limit of 15 portal calls for the whole job and what to do when it is reached"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 0,
+  "mcp": "portal",
+  "search": "false",
+  "label": "B the same job without a limit"
+ }
+}

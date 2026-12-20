@@ -1,0 +1,29 @@
+{
+ "supports": "skill-for-recurring-procedures",
+ "pack": "office-round",
+ "metric": "cost_micro_usd",
+ "driver_unit": "line of CLAUDE.md",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 7,
+  "label": "A procedure needed once, as an on-demand skill",
+  "files": {
+   ".claude/skills/meter-batch/SKILL.md": [
+    "meter-batch.head.md",
+    "meter-batch.recipe.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 166,
+  "label": "B the same procedure as a section of CLAUDE.md",
+  "files": {
+   "CLAUDE.md": [
+    "meter-batch.recipe.md"
+   ]
+  }
+ }
+}

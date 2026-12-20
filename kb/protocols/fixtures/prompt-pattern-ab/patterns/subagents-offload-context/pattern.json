@@ -1,0 +1,30 @@
+{
+ "supports": "subagents-offload-context",
+ "pack": "call-review",
+ "metric": "cost_micro_usd",
+ "driver_unit": "delegated reading task",
+ "agents": {
+  "call-reader": {
+   "description": "Reads call transcripts in calls/ in full and returns one line per call with what was agreed at the end.",
+   "prompt": "You read call transcripts for customer service. Read handbook.md for the rules, then every transcript you are asked for in full. Return one line per call: call id, customer, article, outcome. Nothing else. Do not change files.",
+   "tools": [
+    "Bash",
+    "Read",
+    "Glob",
+    "Grep"
+   ]
+  }
+ },
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A the main conversation reads 20 call transcripts itself"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B a subagent on the same model reads them and returns one line per call"
+ }
+}

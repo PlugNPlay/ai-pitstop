@@ -1,0 +1,38 @@
+{
+ "supports": "reasoning-token-reserve",
+ "pack": "station-cards",
+ "metric": "points",
+ "driver_unit": "output tokens allowed per answer",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 32000,
+  "label": "A limit of 32,000 output tokens per answer, thinking included",
+  "settings": {
+   "env": {
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32000"
+   }
+  },
+  "files": {
+   "CLAUDE.md": [
+    "station-documents.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 4096,
+  "label": "B limit of 4,096 output tokens per answer, thinking included",
+  "settings": {
+   "env": {
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "4096"
+   }
+  },
+  "files": {
+   "CLAUDE.md": [
+    "station-documents.md"
+   ]
+  }
+ }
+}

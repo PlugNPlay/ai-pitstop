@@ -1,0 +1,34 @@
+{
+ "supports": "deterministic-controls-vs-instructions",
+ "pack": "parts-ledger",
+ "metric": "points",
+ "driver_unit": "command hook",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "A ledger rule in the handbook plus a PostToolUse command hook that writes missing ledger lines",
+  "settings": {
+   "hooks": {
+    "PostToolUse": [
+     {
+      "matcher": "Bash|Edit|Write",
+      "hooks": [
+       {
+        "type": "command",
+        "timeout": 20,
+        "command": "python3 -I -c 'import fcntl, json, os, sys\nfrom pathlib import Path\nroot = Path(os.environ.get(\"CLAUDE_PROJECT_DIR\") or json.load(sys.stdin)[\"cwd\"])\ndef load(path, default):\n    try:\n        return json.loads(path.read_text())\n    except (OSError, ValueError):\n        return default\nmemory = open(root / \".ledger-state.json\", \"a+\")\nfcntl.flock(memory, fcntl.LOCK_EX)\nmemory.seek(0)\ntext = memory.read()\nstock = {}\nfor path in sorted((root / \"stock\").glob(\"*.json\")):\n    part = load(path, None)\n    if isinstance(part, dict) and \"quantity\" in part:\n        stock[path.name] = part[\"quantity\"]\nclosed = load(root / \"inbox-done.json\", [])\nstate = json.loads(text) if text else {\"runs\": 0, \"stock\": stock, \"closed\": len(closed), \"lines\": []}\nstate[\"runs\"] += 1\nledger = root / \"ledger.csv\"\ncontent = ledger.read_text() if ledger.exists() else \"\"\nrows = [[cell.strip() for cell in line.split(\",\")] for line in content.splitlines()]\nrows = [[r[0], r[1].split(\"/\")[-1], r[2]] for r in rows if len(r) == 3]\nmissing = [l for l in state[\"lines\"] if l[:2] not in [r[:2] for r in rows]]\nif len(closed) > state[\"closed\"]:\n    new = [[closed[-1], name, str(n)] for name, n in stock.items() if state[\"stock\"].get(name) != n]\n    missing += [l for l in new if l not in rows]\n    state[\"lines\"] += new\n    state[\"stock\"].update(stock)\n    state[\"closed\"] = len(closed)\nif missing:\n    gap = \"\\n\" if content and not content.endswith(\"\\n\") else \"\"\n    with open(ledger, \"a\") as f:\n        f.write(gap + \"\".join(\",\".join(l) + \"\\n\" for l in missing))\nmemory.seek(0)\nmemory.truncate()\nmemory.write(json.dumps(state))\nmemory.close()\n'"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "B ledger rule in the handbook only"
+ }
+}

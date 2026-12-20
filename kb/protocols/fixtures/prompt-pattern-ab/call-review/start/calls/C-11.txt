@@ -1,0 +1,104 @@
+Call C-11, customer Costa, article: picture frame
+
+Agent: Customer service, good morning. How can I help?
+Costa: Costa speaking. It is about the picture frame: there is a scratch on the glass.
+Agent: How is the weather in Basel?
+Costa: Grey, like every March. We are longing for spring.
+Agent: The line is a little noisy, could you say that once more?
+Costa: I said it was standing in the hall for 9 days before I opened it.
+Agent: Did you order as a guest or with an account?
+Costa: With an account, I think. My aunt set that up for me in November.
+Costa: I wrote down the day I noticed it, that was a Monday.
+Agent: Very helpful, I will put that in the notes.
+Costa: The website showed 4 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Costa: Do you also sell a mirror? I have been looking for one for ages.
+Agent: From August on, as far as I know. It is in the new catalogue.
+Agent: Would you mind if I put this call into the training folder?
+Costa: Not at all, as long as nobody laughs.
+Costa: I was on hold for 57 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Leeds.
+Agent: I could have a second frame sent.
+Costa: With the same glass? I am not sure.
+Agent: I am just opening your file, the system is slow today.
+Costa: Ours at the office is the same, every Tuesday.
+Agent: Where did you put it up, if I may ask?
+Costa: In the hall, right next to the umbrella stand. There is hardly space for anything else there.
+Agent: The parcel weighed 8 kilos according to the carrier.
+Costa: That may be, my neighbour carried it up the stairs.
+Costa: I have been buying from you for 6 years and never had to call.
+Agent: I see that here, the first order was a bookshelf.
+Costa: I tried to write to you by email first but it came back.
+Agent: We changed the address in November, I am sorry about that.
+Costa: We painted the study blue just for this.
+Agent: Then it should of course look right in there.
+Costa: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: I have to ask this for the form: was it dropped at any time?
+Costa: No. It went from the box straight to the study.
+Agent: Could you describe the packaging for me?
+Costa: Brown cardboard, a lot of paper, and a grey sticker on top.
+Costa: We had 7 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Agent: Was anyone else there when it happened?
+Costa: Only my son, reading in the bedroom.
+Costa: The delivery man rang at seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after nine.
+Agent: I see a note here that you prefer calls in the morning.
+Costa: Before noon is best, after that I fetch the children.
+Costa: My son has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Did you use an extension cord or anything of the sort?
+Costa: I do not think that matters here, but no.
+Agent: Can you read me the number on the long label?
+Costa: 8687, if that is a 9 at the end. My glasses are in the study.
+Costa: Is it true that you are opening a shop in Leeds?
+Agent: There is talk of it, but nothing before March.
+Costa: I find the new order form harder than the old one.
+Agent: You are the 4th person this week who says so, I will pass it on.
+Costa: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Costa: It made a noise like a umbrella stand falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Agent: Have you got the little booklet that came with it?
+Costa: Somewhere in the bedroom. It was in 8 languages, only the print was tiny.
+Costa: We moved here from Ghent last October, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Agent: May I note your telephone number again?
+Costa: It ends in 9610, the rest is as before.
+Agent: For the statistics: how did you find our shop?
+Costa: Through my sister, who ordered a bookshelf from you.
+Costa: The scratch sits under the mat, nobody will see it. But a little gesture would be nice.
+Agent: How about 8 in your customer account, usable from your next purchase?
+Costa: Very kind, and the frame stays on my wall.
+Costa: My son wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Costa: I have to be at the dentist by nine, so let us see how far we get.
+Agent: We will manage that easily.
+Agent: When did you last use it without trouble?
+Costa: On Monday, I think. Or the day before.
+Costa: My cousin says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Costa: The invoice says November, but I only got it 5 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Agent: The photo you sent is a little dark, but I can see the blue part.
+Costa: The light in the hall is poor, I took it in the evening.
+Costa: I kept the box, it is in the cellar behind the coat stand.
+Agent: Excellent, many throw it away at once.
+Costa: The neighbour took the parcel in, that is why I got it only on Wednesday.
+Agent: I see a signature from Wednesday, that fits.
+Agent: Is there a small plate with a serial number underneath?
+Costa: Let me see. It starts with 88 and then 3310.
+Costa: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Costa: No, the inside was dry.
+Costa: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Porto, he works on Monday only.
+Costa: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of March. The first prize is a weekend in Ghent.
+Agent: Is the address in Cork still the right one?
+Costa: Yes, the house with the blue door, number 53.
+Agent: Are there other things from that order that I should look at?
+Costa: The vase was in the same parcel, that one is fine.
+Agent: Is there anything else?
+Costa: No, that was all. Goodbye.

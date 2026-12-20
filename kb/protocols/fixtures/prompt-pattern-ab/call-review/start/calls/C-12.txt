@@ -1,0 +1,106 @@
+Call C-12, customer Whitlock, article: coffee grinder
+
+Agent: Customer service, good morning. How can I help?
+Whitlock: Whitlock speaking. It is about the coffee grinder: it grinds much too coarse.
+Agent: I hear this for the 9th time this month, so you are not alone.
+Whitlock: Good to know that it is not me.
+Agent: I need to ask a colleague, one moment please.
+Whitlock: Certainly.
+Agent: Thank you for waiting, she is at lunch until ten.
+Agent: Was the grey tape on the box still intact?
+Whitlock: One side was open, but nothing was missing as far as I could tell.
+Whitlock: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Whitlock: Only the date, and we have had that.
+Whitlock: I kept the box, it is in the cellar behind the bookshelf.
+Agent: Excellent, many throw it away at once.
+Agent: May I note your telephone number again?
+Whitlock: It ends in 2681, the rest is as before.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Whitlock: That was my aunt, it has been answered.
+Agent: Where did you put it up, if I may ask?
+Whitlock: In the kitchen, right next to the radio. There is hardly space for anything else there.
+Agent: Is the address in Basel still the right one?
+Whitlock: Yes, the house with the grey door, number 28.
+Agent: Have you got the little booklet that came with it?
+Whitlock: Somewhere in the attic. It was in 4 languages, only the print was tiny.
+Whitlock: My neighbour wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Whitlock: It made a noise like a stool falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Agent: Sounds like a worn burr, our workshop would change it.
+Whitlock: Good, do that.
+Agent: I have to ask this for the form: was it dropped at any time?
+Whitlock: No. It went from the box straight to the hall.
+Whitlock: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Porto, he works on Saturday only.
+Whitlock: I tried to write to you by email first but it came back.
+Agent: We changed the address in October, I am sorry about that.
+Agent: I see a note here that you prefer calls in the morning.
+Whitlock: Before noon is best, after that I fetch the children.
+Whitlock: The website showed 8 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Whitlock: Is it true that you are opening a shop in Basel?
+Agent: There is talk of it, but nothing before November.
+Whitlock: My sister has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Whitlock: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 7 cats at home, I know how that goes.
+Whitlock: The invoice says November, but I only got it 9 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Whitlock: I have to be at the dentist by ten, so let us see how far we get.
+Agent: We will manage that easily.
+Agent: Would you mind if I put this call into the training folder?
+Whitlock: Not at all, as long as nobody laughs.
+Agent: Are there other things from that order that I should look at?
+Whitlock: The vase was in the same parcel, that one is fine.
+Agent: Did the same thing happen in another room too?
+Whitlock: I carried it to the hall and it was just the same.
+Agent: Was anyone else there when it happened?
+Whitlock: Only my sister, reading in the kitchen.
+Whitlock: We had 7 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Whitlock: We painted the living room blue just for this.
+Agent: Then it should of course look right in there.
+Whitlock: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of January. The first prize is a weekend in Graz.
+Whitlock: My wife has just shown me that I never turned the ring at the bottom. It is fine as dust now. How embarrassing.
+Agent: That happens every week here. Then the workshop order is off.
+Whitlock: Off, yes. Thank you for your patience.
+Whitlock: I wrote down the day I noticed it, that was a Saturday.
+Agent: Very helpful, I will put that in the notes.
+Whitlock: Do you also sell a vase? I have been looking for one for ages.
+Agent: From May on, as far as I know. It is in the new catalogue.
+Whitlock: My uncle says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Whitlock: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Whitlock: No, the inside was dry.
+Agent: Is there a small plate with a serial number underneath?
+Whitlock: Let me see. It starts with 77 and then 2761.
+Agent: The parcel weighed 9 kilos according to the carrier.
+Whitlock: That may be, my uncle carried it up the stairs.
+Agent: Did you use an extension cord or anything of the sort?
+Whitlock: I do not think that matters here, but no.
+Whitlock: I was on hold for 11 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Aarhus.
+Agent: Did you order as a guest or with an account?
+Whitlock: With an account, I think. My uncle set that up for me in May.
+Whitlock: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Whitlock: I find the new order form harder than the old one.
+Agent: You are the 8th person this week who says so, I will pass it on.
+Agent: The line is a little noisy, could you say that once more?
+Whitlock: I said it was standing in the attic for 5 days before I opened it.
+Whitlock: The delivery man rang at seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after ten.
+Whitlock: I have been buying from you for 3 years and never had to call.
+Agent: I see that here, the first order was a bookshelf.
+Agent: I am just opening your file, the system is slow today.
+Whitlock: Ours at the office is the same, every Wednesday.
+Agent: Can you read me the number on the small label?
+Whitlock: 9624, if that is a 3 at the end. My glasses are in the attic.
+Agent: How is the weather in Cork?
+Whitlock: Grey, like every August. We are longing for spring.
+Agent: Is there anything else?
+Whitlock: No, that was all. Goodbye.

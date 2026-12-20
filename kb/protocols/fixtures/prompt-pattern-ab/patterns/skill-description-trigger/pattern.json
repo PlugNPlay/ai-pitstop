@@ -1,0 +1,62 @@
+{
+ "supports": "skill-description-trigger",
+ "pack": "mixed-desk",
+ "metric": "points",
+ "driver_unit": "word of the skill description",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 38,
+  "label": "A description says what the skill does and when to use it",
+  "files": {
+   ".claude/skills/document-helper/SKILL.md": [
+    "document-helper-when.head.md",
+    "document-helper.md"
+   ],
+   ".claude/skills/supplier-returns/SKILL.md": [
+    "supplier-returns.head.md",
+    "supplier-returns.md"
+   ],
+   ".claude/skills/product-recall/SKILL.md": [
+    "product-recall.head.md",
+    "product-recall.md"
+   ],
+   ".claude/skills/monthly-closing/SKILL.md": [
+    "monthly-closing.head.md",
+    "monthly-closing.md"
+   ],
+   ".claude/skills/privacy-requests/SKILL.md": [
+    "privacy-requests.head.md",
+    "privacy-requests.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 4,
+  "label": "B vague description: Helps with customer documents.",
+  "files": {
+   ".claude/skills/document-helper/SKILL.md": [
+    "document-helper-vague.head.md",
+    "document-helper.md"
+   ],
+   ".claude/skills/supplier-returns/SKILL.md": [
+    "supplier-returns.head.md",
+    "supplier-returns.md"
+   ],
+   ".claude/skills/product-recall/SKILL.md": [
+    "product-recall.head.md",
+    "product-recall.md"
+   ],
+   ".claude/skills/monthly-closing/SKILL.md": [
+    "monthly-closing.head.md",
+    "monthly-closing.md"
+   ],
+   ".claude/skills/privacy-requests/SKILL.md": [
+    "privacy-requests.head.md",
+    "privacy-requests.md"
+   ]
+  }
+ }
+}

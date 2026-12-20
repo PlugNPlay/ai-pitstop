@@ -1,0 +1,75 @@
+---
+name: pitstop
+description: Audit an AI setup against the AI Pitstop knowledge base and report proposals that make it cheaper, better, faster or more reliable. The setup can be chat or coding-agent instructions, skills, hooks, settings, session logs, code that calls model APIs, or scheduled agent runs. Use when someone asks to check, audit, review or optimize their AI or agent setup, its token cost or its reliability, with AI Pitstop or in general. Do not use for adding or editing knowledge-base entries, for running the knowledge base's own measurements, for reviewing ordinary code that calls no model, or for applying the changes.
+---
+
+# Pitstop: audit an AI setup
+
+Goal: the person's AI setup gets cheaper, better, faster or more reliable through **proposals backed by the knowledge base**. You never apply them. As a side result, every run reports knowledge-base entries that look outdated or that the setup contradicts.
+
+**The entries decide, not this text.** This skill only says how to audit. What to look for, where to look, and for which models, versions or dates it holds is stated in each entry. Where an example here and an entry differ, the entry wins. If an entry does not say enough to be checked, report that as knowledge-base feedback instead of guessing.
+
+**Read-only.** Change, create or delete nothing in the audited setup. You write only the report (see `report.md`) and, if the person agrees, a copy of the knowledge base outside the setup. Some read commands write too: run git there as `git --no-optional-locks` (plain `git status` rewrites `.git/index`). Turn no proposal into a task, commit or ticket.
+
+**Knowledge base.** Look for `kb/` with `kb/entries/` in the repo that holds this skill, in the folder you were started in or its parents, or in a nearby clone (search the home folder a few levels deep, for example 4). If you find none or it may be old, see "Getting the knowledge base" below. `kb/README.md` is the only source for the entry fields, the effect scale and the trust levels. Read it before step 3 and never rely on what you remember about the knowledge base. The knowledge base repo's own files (README, AGENTS, CLAUDE, CONTRIBUTING, MEASURE, `examples/`, this skill) are not the setup, and the report in `examples/` is not an earlier report of it.
+
+**Getting the knowledge base.** Public address: `https://github.com/PlugNPlay/ai-pitstop`. Clone only from this address or one the person gave, never from a guessed one or a web search.
+- **None found:** do step 1 without it. In the step 2 message ask for the path of a copy or for the address of the repo (default: the public address, if one is given above), and offer to clone it (`git clone`) into a new folder `ai-pitstop` in the home folder, or another folder outside the audited setup. Clone only after the person agrees, and run nothing from the clone. If cloning fails, say why and ask for a path.
+- **Found as a git clone:** give the date of its last commit in the step 2 message and offer to update it first (`git pull --ff-only`). If the person agrees only with "ok", do not update. If the update fails, or the clone has local changes, use it as it is and name its date as a limit in the report.
+- **No answer can come** (a non-interactive run): download and update nothing. Use the copy that is there and name its date. If there is none, stop and say what is missing: without the knowledge base there is no audit.
+
+## Step 1: look, do not read yet
+In this step only list files, check sizes and dates, and search names. Read no file contents outside `kb/`, except the usage fields of log lines that E needs. For a large setup (many project or session folders), report counts and sizes per folder instead of listing each file. Look in the folder you were started in. If that is the knowledge base repo or holds no setup, also look in the tools' user config folders (for example `~/.claude`, `~/.codex`, `~/.gemini`, or the folder in `CLAUDE_CONFIG_DIR`) and in the project folders they point to. Also follow paths the configuration names, such as hook commands, scripts and instruction files referenced in settings: they belong to the setup even when they sit outside the config folders. The groups below are a starting point, not a limit: step 4 adds what the entries call for. Find:
+- **A. Configuration:** instruction and memory files loaded into context (for example CLAUDE.md, AGENTS.md, GEMINI.md), skills, prompts, subagent definitions, hooks, settings, and tool-server (MCP) configs.
+- **B. Logs and usage data:** session transcripts and usage or cost records in the tool's usual places (often a projects or sessions folder inside the config folder). Note their count, date range and total size.
+- **C. Code that calls models:** files that use a model SDK or HTTP API (search for SDK imports, model ids and API endpoints). Also scheduled runs that start an agent or such code: cron entries, systemd timers, CI workflows and other schedulers.
+- **D. Versions:** tool versions and model ids, from settings, code, package files and log fields.
+- **E. Context loaded at session start:** what the logs show for the first turn (input size, listed tools, skills and servers), or the tool's context view. Connected tool servers and skills often cost more than the config files suggest.
+- **F. Setup history:** the version history of the config and project folders (log and diffs only). Without version control, look for change notes, backup copies, and config changes mentioned in the logs. Also earlier audit or review reports of this setup (any tool) and what became of their proposals. This keeps you from proposing what was already done, tried and reverted, or rejected.
+
+Then work out from names and sizes: which tool(s), how many agents, which model(s), and which files are loaded every session and which only on demand. If you cannot read files at all, ask the person to attach them and stop here.
+
+## Step 2: one message, then wait
+Send a single message:
+- (a) The setup you propose to audit. If you found several, list them and pick the most likely one. Then list the files you plan to read, grouped as A–F, with an estimated size. For logs, give their count, date range and size, and say that **they contain conversation content**. If they are large, say that you will read a sample of the most recent sessions. If your tool can start helper agents, you may offer one for the log reading. Add that entries may point to further places inside this setup, which you will read too, and say where you will save the report: in the folder you were started in if that is not part of the audited setup, otherwise in a new folder outside it.
+- (b) What you inferred, each line starting with "assumption:".
+- (c) At most 5 questions, only ones whose answer changes the audit. Give a default for each, so the person can answer "ok". Usually:
+  1. Is this the right setup? Is anything private or out of scope? May I read the logs? Default: yes.
+  2. What matters most: cost, quality, speed or reliability?
+  3. Billing: a subscription with usage limits, or pay per token?
+  4. Is something already going wrong? Have you already tried something and taken it back? Always ask this when F found no history.
+  5. The language of the report? Default: the language the person writes in.
+
+If you found no setup, ask only where it is. If no answer can come (a non-interactive run), continue with the defaults, except the logs: then read **configuration and code only**, and the report names the unread logs as a limit.
+
+## Step 3: measure first
+Read the agreed files and establish what the setup actually does. Of the entries, open only those on prices and caching for the models in use (pick them by title), because the weighting below needs their numbers. Leave all others closed until step 4, so that you measure what the setup shows and not what an entry suggests.
+- **Weight by price.** Token classes cost differently: take the multipliers for cache reads, cache writes (by cache duration) and output from those entries, and weight every count with them before you compare cost drivers. Unweighted counts overrate cache reads. If no entry gives the weighting for the person's billing (for example plan limits), use the price ratios as an approximation and say so.
+- **Fixed context share:** first-turn context × number of calls, as a share of all cache reads. This is the part every call pays for the context loaded at session start.
+- **Idle gaps against cache duration:** count the gaps between calls by the cache durations those entries name, and compare them with the duration in use (log fields often show it). Many gaps longer than the duration in use, or a longer duration that few gaps need, means it does not fit.
+- **From the logs:** the largest cost drivers, such as the most expensive sessions, cache writes against cache reads, context rebuilt again and again, model switches and long tool loops. Also recurring errors, such as the same failing command, retries, stops at the output limit, timeouts and long gaps after a tool call. Also loaded tools or skills that are never used. Write down counts and timestamps as evidence.
+- **From the code:** model choice, how prompts are laid out for caching (stable part first), batch use for jobs nobody waits for, output limits, and retry or stop rules.
+- **From versions and context:** the tool and model versions in use and the size of the context loaded at session start.
+
+## Step 4: match entries
+- **Every entry gets a verdict.** First print only the header fields that decide this for all entries, with one command (fields as named in `kb/README.md`). An entry for a provider or tool that the setup does not use gets "not applicable". Read every other entry in full, once (those read in step 3 count), several files per command, also one for another model of a provider in use, and whether or not step 3 pointed to it. Give each one verdict from the coverage list in `report.md`. The coverage list is the proof of this step: an entry missing from it counts as not checked. If there are too many entries for one pass, work in batches and after each batch note only id, verdict and location, so that none rests on memory. Write the evidence out once, in the report.
+- **The entry says what to check.** Take two things from its text: the **condition** that must be true in a setup for its claim to matter, and the **evidence** that decides this. Look for that evidence wherever it sits, also in places step 1 did not list: every file that configures, starts or instructs the tools in scope belongs to the agreed setup.
+- **Search the names from the top.** When you have read the entries, collect the literal names they give (settings, variables, flags, commands, file names) and, for each mechanism you might propose, keywords for one with the same purpose. Search for all of them in one pass. Do not search a list of files you already know: a setting can sit in a file that nothing else points to. Search whole places, hidden files included: the hidden files directly in the home folder, the tools' config folders (also system-wide ones), the schedules and start scripts from C, and every project folder in scope. Leave out only session logs, dependency folders, secret files and the knowledge base, and print only file, line number and the matched name.
+- **When a verdict is valid.** A verdict that something is absent or covered is valid only after that search, and the report names the places searched. "Unclear" means that the evidence cannot be had, never that something in scope went unread: name what is missing and where it would be.
+- **Condition shown = finding.** Ask only whether the setup meets the entry's condition, with a location as proof. Without that there is no finding, and "No findings" is a valid result for a clean setup. Missing damage, a small gain or another model never turn a finding into a different verdict: they set its status, its place in the order and its confidence. Every finding has one status:
+  - **observed**: the evidence shows that it already cost something (a count or a timestamp).
+  - **possible**: the condition is met, but you saw no effect here: nothing has happened yet, or a gain is likely but not measured in this setup. If the entry names a date, give it.
+- **Missing protection.** If an entry asks for something the setup lacks, it is a finding only if you can name both: what in this setup is exposed, and what you searched without finding a protection. If nothing is exposed, the verdict is "not present".
+- **Pass on where it holds.** Each finding says for which models, versions and dates the entry holds, with its exceptions, and how that fits the ones seen in this setup (field "Holds for" in `report.md`). The person or their agent decides what to do with it: they may use other models than the ones you saw.
+- **Match both ways.** For each problem found in step 3, look for entries. For each fitting entry, check whether the setup has the problem. Report clear problems without an entry too, with entry "none".
+- **Already covered.** Before proposing a mechanism, check the hits of the name search and the earlier reports from F for one with the same purpose. Search again only for keywords that search did not contain. If a mechanism in the setup already does what an entry asks, propose nothing and name the mechanism with its location. If it exists but its numbers disagree with what you measured, recompute them from its raw data: the finding is then the defect in that mechanism, not the missing mechanism.
+- **Already tried.** If the history, earlier reports, the change notes or the person's answer show that a change was tried and reverted, or proposed and rejected, do not propose it again. List it with the stated reason.
+- **Effect and rank.** Start from the entry's baseline effect, scale it by the share of the setup it touches, as measured in step 3, and deviate further only with a stated reason. State the effect on the person's goals, weighted by their answer to question 2, under their billing from question 3. Weight the evidence by the entry's trust level. If the gain is small next to the effort, or rests on a weighting no entry gives, say so in the finding and rank it low.
+- **Changes inside the time window.** If the history shows that a cause changed while the logs you count were written (a rule removed, a setting changed), count only from the change on, or say that the count spans the change.
+- **Age.** An entry that its own review date marks as due may be outdated: lower your confidence and list it under knowledge-base feedback.
+
+## Step 5: report
+Write the page and the chat summary as `report.md` in this skill's folder describes, in the agreed language and in the form of address the person uses (for example informal if they write informally).
+
+## Privacy
+Never copy secrets (keys, tokens, passwords) or personal data (names, emails, account ids) into your output. Write [redacted] instead. Evidence from logs is limited to counts, timestamps, commands, error messages and setting names, never conversation content.

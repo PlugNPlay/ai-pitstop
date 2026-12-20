@@ -1,0 +1,64 @@
+name: Feedback
+description: General feedback on the KB or the audit skill, including "does not fit my setup".
+title: "[Feedback] "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: "Describe your setup in general terms. **No secrets, names, file paths, or private content.** Rough numbers are fine."
+  - type: checkboxes
+    id: surfaces
+    attributes:
+      label: What do you use?
+      options:
+        - label: Chat (claude.ai, ChatGPT, Gemini app, ...)
+        - label: Coding agent (Claude Code, Codex, Cursor, ...)
+        - label: API code
+        - label: Scheduled or background agents
+  - type: input
+    id: billing
+    attributes:
+      label: Plan or billing
+      placeholder: "e.g. Claude Pro, Max, API pay-as-you-go, team plan"
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Main models
+      placeholder: "e.g. Opus for planning, Sonnet for coding, Haiku for checks"
+  - type: input
+    id: agents
+    attributes:
+      label: Agents and automation
+      placeholder: "e.g. 1 main agent, 3 subagents, 2 scheduled tasks"
+  - type: input
+    id: usage
+    attributes:
+      label: Rough usage
+      placeholder: "e.g. 4 h/day coding, often hit 5-hour limit"
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Could you use the KB or the audit skill on your setup?
+      options:
+        - "Yes, fully"
+        - "Partly"
+        - "No, it does not fit my setup"
+        - "Did not try, feedback on the docs only"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you run?
+      description: Which setup files you gave the audit skill, which proposals you applied. If it did not fit, what stopped you?
+  - type: textarea
+    id: result
+    attributes:
+      label: What came out?
+      description: Useful proposals, useless ones, effect you noticed. Rough impressions are fine.
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing, wrong or confusing?

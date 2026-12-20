@@ -1,0 +1,65 @@
+supports: detailed-tool-descriptions
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: points
+setup: synthetic task pack room-bookings: 14 points, no user settings, one MCP server with 8 tools in A and B, 6 built-in tools
+variable: mcp
+pattern: detailed-tool-descriptions
+a_label: A MCP server with 8 tools, each described in detail (purpose, when to use it and when not, unit and format of the parameters)
+b_label: B the same server, one short line per tool and parameter
+a_effort: medium
+b_effort: medium
+driver_unit: tool described in detail
+a_driver: [8, 8, 8]
+b_driver: [0, 0, 0]
+a_runs: [14, 14, 14]
+a2_runs: [14, 14, 14]
+b_runs: [1, 1, 1]
+b_outside_a_range: yes
+points_max: 14
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_cost_micro_usd: [11594, 9991, 10210]
+a2_cost_micro_usd: [11431, 9685, 10558]
+b_cost_micro_usd: [12029, 11560, 12248]
+a_output_tokens: [5149, 5127, 5655]
+a2_output_tokens: [5166, 5059, 5612]
+b_output_tokens: [6067, 6975, 7900]
+a_total_tokens: [536571, 510967, 512361]
+a2_total_tokens: [510115, 498309, 536905]
+b_total_tokens: [527871, 558852, 563261]
+a_tokens_per_request: [16104, 16317, 16345]
+a2_tokens_per_request: [16289, 15911, 16603]
+b_tokens_per_request: [15812, 15768, 16334]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [32, 30, 31]
+a2_tool_calls: [30, 30, 31]
+b_tool_calls: [34, 34, 35]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [1, 1, 1]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_first_request_tokens: [11110, 11110, 11112]
+a2_first_request_tokens: [11110, 11110, 11116]
+b_first_request_tokens: [10286, 10292, 10286]
+a_mcp_calls: [14, 14, 14]
+a2_mcp_calls: [14, 14, 14]
+b_mcp_calls: [18, 17, 18]
+control_metric: start_folder_and_prompt_hash
+a_control: [815301609, 815301609, 815301609]
+b_control: [815301609, 815301609, 815301609]
+pack_sha256: 53469554e576
+a_text_sha256: f8c8c6eaeb47
+b_text_sha256: f8c8c6eaeb47
+a_mcp_sha256: 928c140c2035
+b_mcp_sha256: cc89fbb7d100
+a_tool_search: false
+b_tool_search: false

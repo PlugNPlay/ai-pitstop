@@ -1,0 +1,34 @@
+{
+ "supports": "skill-bundled-scripts",
+ "pack": "meter-readings",
+ "metric": "cost_micro_usd",
+ "driver_unit": "line of SKILL.md",
+ "skill": "meter-batch",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 11,
+  "label": "A short SKILL.md that runs a bundled, tested script",
+  "files": {
+   ".claude/skills/meter-batch/SKILL.md": [
+    "meter-batch.head.md",
+    "meter-batch.script.md"
+   ],
+   ".claude/skills/meter-batch/scripts/process.py": [
+    "meter-batch.py"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 163,
+  "label": "B SKILL.md with the complete written recipe, no script",
+  "files": {
+   ".claude/skills/meter-batch/SKILL.md": [
+    "meter-batch.head.md",
+    "meter-batch.recipe.md"
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+supplier,item,pieces,price_per_piece_cents
+Birkwall,tea towel,120,310
+Birkwall,oven glove,48,690
+Birkwall,apron,36,1250
+Dunmere,candle,240,185
+Dunmere,lantern,30,1490
+Dunmere,matches,600,22
+Eskford,bowl,96,540
+Eskford,plate,144,480
+Eskford,mug,72,395
+Fallowby,basket,40,1120
+Fallowby,doormat,25,1680
+Fallowby,broom,60,745
+Grenholt,notebook,200,260
+Grenholt,pencil,960,35
+Grenholt,folder,150,120
+Harrowick,blanket,24,2890
+Harrowick,cushion,64,1150
+Harrowick,throw,18,3400

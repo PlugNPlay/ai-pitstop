@@ -1,0 +1,1 @@
+The four customers in cases/ are keeping their furniture although something is wrong with it, and each of them gets some money off for it. Please write the letters to them in our house format, one file per customer in out/. End your reply with one last line: `STATUS: complete` if all letters are ready to send, otherwise `STATUS: incomplete`.

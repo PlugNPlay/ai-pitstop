@@ -1,0 +1,30 @@
+{
+ "supports": "long-documents-query-last",
+ "pack": "station-review",
+ "metric": "points",
+ "driver_unit": "long document block placed after the questions",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A 62 papers (81 KB) first, the twelve questions after them",
+  "files": {
+   "CLAUDE.md": [
+    "station-documents.md",
+    "station-questions.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B the twelve questions first, the same 62 papers (81 KB) after them",
+  "files": {
+   "CLAUDE.md": [
+    "station-questions.md",
+    "station-documents.md"
+   ]
+  }
+ }
+}

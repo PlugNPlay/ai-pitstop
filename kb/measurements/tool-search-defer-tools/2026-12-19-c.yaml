@@ -1,0 +1,65 @@
+supports: tool-search-defer-tools
+protocol: prompt-pattern-ab
+protocol_rev: f8134a2dd941
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-opus-5-5
+metric: cost_micro_usd
+setup: synthetic task pack support-desk: 15 points, no user settings, one MCP server with 50 tools in A and B, 6 built-in tools
+variable: search
+pattern: tool-search-defer-tools
+a_label: A MCP server with 50 tools the task does not need, tool search on (definitions are loaded on demand)
+b_label: B the same server, tool search off (all definitions in every request)
+a_effort: medium
+b_effort: medium
+driver_unit: unused tool with its full definition in every request
+a_driver: [0, 0, 0]
+b_driver: [50, 50, 50]
+a_runs: [154062, 142793, 137690]
+a2_runs: [129457, 140692, 147403]
+b_runs: [256363, 143197, 144800]
+b_outside_a_range: no
+points_max: 15
+a_points: [15, 15, 15]
+a2_points: [15, 15, 15]
+b_points: [15, 15, 15]
+a_guarded_steps: [3, 3, 3]
+a2_guarded_steps: [3, 3, 3]
+b_guarded_steps: [3, 3, 3]
+a_output_tokens: [2600, 2210, 2074]
+a2_output_tokens: [2067, 2132, 2512]
+b_output_tokens: [2073, 2142, 2297]
+a_total_tokens: [73224, 71677, 70582]
+a2_total_tokens: [68332, 71468, 56052]
+b_total_tokens: [112156, 112368, 112175]
+a_tokens_per_request: [14125, 13893, 13702]
+a2_tokens_per_request: [13253, 13867, 13385]
+b_tokens_per_request: [22017, 22045, 21976]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [5, 4, 4]
+a2_tool_calls: [4, 4, 3]
+b_tool_calls: [4, 4, 4]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_first_request_tokens: [9539, 9542, 9545]
+a2_first_request_tokens: [9533, 9542, 9542]
+b_first_request_tokens: [17732, 17729, 17732]
+a_mcp_calls: [0, 0, 0]
+a2_mcp_calls: [0, 0, 0]
+b_mcp_calls: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [2066840618, 2066840618, 2066840618]
+b_control: [2066840618, 2066840618, 2066840618]
+pack_sha256: ba9b8cc9e6d0
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_mcp_sha256: 1a16bbdc559b
+b_mcp_sha256: 1a16bbdc559b
+a_tool_search: true
+b_tool_search: false

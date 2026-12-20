@@ -1,0 +1,18 @@
+{
+ "supports": "claude-code-prompt-audit",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "working rule",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 5,
+  "label": "A working rules after the prompt audit, all proposed edits applied"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 12,
+  "label": "B the same working rules before the audit, written for older models"
+ }
+}

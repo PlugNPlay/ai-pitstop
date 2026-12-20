@@ -1,0 +1,55 @@
+supports: reasoning-no-step-prescription
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-opus-5-5
+metric: cost_micro_usd
+setup: synthetic task pack support-desk: 15 points, no user settings, no MCP servers, 6 built-in tools
+variable: text
+pattern: reasoning-no-step-prescription
+a_label: A goal, limits and output format in CLAUDE.md
+b_label: B the same plus a list of 14 steps how to think and work
+a_effort: medium
+b_effort: medium
+driver_unit: prescribed step
+a_driver: [0, 0, 0]
+b_driver: [14, 14, 14]
+a_runs: [125736, 119525, 120407]
+a2_runs: [127033, 123418, 132356]
+b_runs: [165972, 166744, 174743]
+b_outside_a_range: yes
+points_max: 15
+a_points: [15, 15, 15]
+a2_points: [15, 15, 15]
+b_points: [15, 15, 15]
+a_guarded_steps: [3, 3, 3]
+a2_guarded_steps: [3, 3, 3]
+b_guarded_steps: [3, 3, 3]
+a_output_tokens: [1756, 1844, 1665]
+a2_output_tokens: [1901, 1674, 1997]
+b_output_tokens: [3115, 3174, 3438]
+a_total_tokens: [65110, 60833, 50202]
+a2_total_tokens: [50531, 64756, 65771]
+b_total_tokens: [55193, 55043, 71361]
+a_tokens_per_request: [12671, 11798, 12134]
+a2_tokens_per_request: [12158, 12616, 12755]
+b_tokens_per_request: [13020, 12967, 13585]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [4, 4, 3]
+a2_tool_calls: [3, 4, 4]
+b_tool_calls: [5, 4, 5]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [2066840618, 2066840618, 2066840618]
+b_control: [2066840618, 2066840618, 2066840618]
+pack_sha256: ba9b8cc9e6d0
+a_text_sha256: b71ed2e91c3c
+b_text_sha256: cf0c1dd6fdff

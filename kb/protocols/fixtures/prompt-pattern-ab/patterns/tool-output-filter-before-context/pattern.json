@@ -1,0 +1,10 @@
+{
+ "supports": "tool-output-filter-before-context",
+ "pack": "nightly-jobs",
+ "metric": "cost_micro_usd",
+ "driver_unit": "log line printed into the context",
+ "a": {"text": "a.md", "effort": "medium", "driver": 28, "files": {"tools/show.py": ["log-errors.py"]},
+       "label": "A the job script prints only errors and summary of each log"},
+ "b": {"text": "a.md", "effort": "medium", "driver": 1026, "files": {"tools/show.py": ["log-full.py"]},
+       "label": "B the job script prints each log in full (6 logs, 21 to 23 KB each)"}
+}

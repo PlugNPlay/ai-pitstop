@@ -1,0 +1,106 @@
+Call C-18, customer Romano, article: board game
+
+Agent: Customer service, good morning. How can I help?
+Romano: Romano speaking. It is about the board game: the dice are missing.
+Agent: Was anyone else there when it happened?
+Romano: Only my uncle, reading in the kitchen.
+Agent: Do you still have the slip with the green stripe?
+Romano: I have a slip, but the stripe is violet.
+Agent: That one is fine as well.
+Romano: My son has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Romano: Is it true that you are opening a shop in Aarhus?
+Agent: There is talk of it, but nothing before November.
+Romano: My brother says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Romano: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: I have to ask this for the form: was it dropped at any time?
+Romano: No. It went from the box straight to the attic.
+Romano: We painted the attic blue just for this.
+Agent: Then it should of course look right in there.
+Romano: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Romano: It made a noise like a radio falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Romano: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 7 cats at home, I know how that goes.
+Agent: Are there other things from that order that I should look at?
+Romano: The toaster was in the same parcel, that one is fine.
+Romano: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Romano: Only the date, and we have had that.
+Romano: We had 9 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Romano: Send me the whole game again, please.
+Agent: I can do that.
+Romano: I wrote down the day I noticed it, that was a Thursday.
+Agent: Very helpful, I will put that in the notes.
+Agent: For the statistics: how did you find our shop?
+Romano: Through my brother, who ordered a mirror from you.
+Agent: Is there a small plate with a serial number underneath?
+Romano: Let me see. It starts with 33 and then 6394.
+Romano: My son wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: Can you read me the number on the lower label?
+Romano: 8110, if that is a 9 at the end. My glasses are in the hall.
+Agent: I hear this for the 8th time this month, so you are not alone.
+Romano: Good to know that it is not me.
+Agent: Did you use an extension cord or anything of the sort?
+Romano: I do not think that matters here, but no.
+Agent: Would you mind if I put this call into the training folder?
+Romano: Not at all, as long as nobody laughs.
+Romano: The invoice says October, but I only got it 6 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Agent: Have you got the little booklet that came with it?
+Romano: Somewhere in the hall. It was in 8 languages, only the print was tiny.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Romano: That was my brother, it has been answered.
+Romano: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Leeds, he works on Thursday only.
+Agent: Did you order as a guest or with an account?
+Romano: With an account, I think. My cousin set that up for me in October.
+Agent: Did the same thing happen in another room too?
+Romano: I carried it to the bedroom and it was just the same.
+Agent: How is the weather in Porto?
+Romano: Grey, like every November. We are longing for spring.
+Agent: The parcel weighed 9 kilos according to the carrier.
+Romano: That may be, my neighbour carried it up the stairs.
+Romano: I have been buying from you for 5 years and never had to call.
+Agent: I see that here, the first order was a toaster.
+Agent: Is the address in Porto still the right one?
+Romano: Yes, the house with the yellow door, number 60.
+Romano: My son has just found the dice. Under the tray, of course.
+Agent: Everything there, then?
+Romano: All complete. You need not send a thing, we will start playing.
+Agent: I need to ask a colleague, one moment please.
+Romano: Certainly.
+Agent: Thank you for waiting, she is at lunch until noon.
+Agent: The photo you sent is a little dark, but I can see the grey part.
+Romano: The light in the living room is poor, I took it in the evening.
+Agent: Was the red tape on the box still intact?
+Romano: One side was open, but nothing was missing as far as I could tell.
+Romano: I kept the box, it is in the cellar behind the toaster.
+Agent: Excellent, many throw it away at once.
+Romano: I have to be at the dentist by ten, so let us see how far we get.
+Agent: We will manage that easily.
+Romano: The neighbour took the parcel in, that is why I got it only on Saturday.
+Agent: I see a signature from Saturday, that fits.
+Agent: Where did you put it up, if I may ask?
+Romano: In the living room, right next to the bookshelf. There is hardly space for anything else there.
+Agent: I am just opening your file, the system is slow today.
+Romano: Ours at the office is the same, every Saturday.
+Agent: When did you last use it without trouble?
+Romano: On Wednesday, I think. Or the day before.
+Agent: Could you describe the packaging for me?
+Romano: Brown cardboard, a lot of paper, and a red sticker on top.
+Agent: The line is a little noisy, could you say that once more?
+Romano: I said it was standing in the study for 9 days before I opened it.
+Romano: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after nine.
+Agent: I see a note here that you prefer calls in the morning.
+Romano: Before nine is best, after that I fetch the children.
+Romano: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of November. The first prize is a weekend in Graz.
+Agent: Is there anything else?
+Romano: No, that was all. Goodbye.

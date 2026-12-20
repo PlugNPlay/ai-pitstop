@@ -1,0 +1,14 @@
+Knowledge base: everything in kb/ except kb/tools/
+(entries, protocols, measurements, README)
+
+Licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt the material for any purpose, even commercially,
+if you give appropriate credit, link to the license and indicate changes.
+
+Short quotations from provider documentation inside entries remain the
+property of their respective sources and are included as brief excerpts
+for verification, each with its source URL.
+
+The scripts in kb/tools/ are covered by the MIT license in the repository root.

@@ -1,0 +1,31 @@
+{
+ "supports": "pass-fail-check-for-agent",
+ "pack": "price-module",
+ "metric": "points",
+ "driver_unit": "pass/fail check offered",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "files": {
+   "CLAUDE.md": [
+    "price-check.rule.md"
+   ],
+   "tools/check.py": [
+    "price-check.py"
+   ]
+  },
+  "label": "A a check that prints PASS or FAIL, CLAUDE.md says to fix until it passes"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "files": {
+   "CLAUDE.md": [
+    "price-general.rule.md"
+   ]
+  },
+  "label": "B no check, CLAUDE.md says to make sure it works correctly"
+ }
+}

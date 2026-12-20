@@ -1,0 +1,13 @@
+{
+ "shelf kit": {
+  "bracket": 4,
+  "wood-screw": 8,
+  "wall-plug": 8
+ },
+ "table kit": {
+  "bolt-m8": 8,
+  "nut-m8": 8,
+  "washer-m8": 16,
+  "felt-pad": 4
+ }
+}

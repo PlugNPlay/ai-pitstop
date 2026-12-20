@@ -1,0 +1,5 @@
+[
+  {"regex": "^ROLE:([a-z]+)-([a-z]+)", "label": "\\1-\\2", "cut": "-"},
+  {"regex": "^TASK (\\w+)", "label": "task-\\1"},
+  {"regex": "^TASK", "label": "never-reached"}
+]

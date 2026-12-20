@@ -1,0 +1,22 @@
+supports: restrict-tools-keep-list-stable
+protocol: cache-break-ab
+protocol_rev: 4ead11d97515
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: fresh_prompt_tokens_round2
+pattern: remove-tool-search-off
+setup: synthetic two-round session, no user settings, no MCP servers except the one of the scenario, 3 built-in tools in round 1
+kind: ab
+a_label: A round 2 without a change (tool stays in the list, the message forbids its use)
+b_label: B tool taken out of the list in round 2, tool search off
+a_runs: [67, 67, 67]
+a2_runs: [2, 2, 2]
+b_runs: [40063, 36826, 36832]
+b_fresh_share_pct: [100.0, 91.9, 91.9]
+b_kept_cache_runs: 0 of 3
+control_metric: prompt_tokens_round2
+a_control: [40133, 40122, 40128]
+b_control: [40063, 40052, 40058]
+list_price_usd_all_calls: 0.12
+note: fresh = cache writes plus uncached input of one request; A, A2 and B fork the same round 1; A2 repeats A and shows the noise

@@ -1,0 +1,65 @@
+supports: tool-search-defer-tools
+protocol: prompt-pattern-ab
+protocol_rev: f8134a2dd941
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: cost_micro_usd
+setup: synthetic task pack support-desk: 15 points, no user settings, one MCP server with 50 tools in A and B, 6 built-in tools
+variable: search
+pattern: tool-search-defer-tools
+a_label: A MCP server with 50 tools the task does not need, tool search on (definitions are loaded on demand)
+b_label: B the same server, tool search off (all definitions in every request)
+a_effort: medium
+b_effort: medium
+driver_unit: unused tool with its full definition in every request
+a_driver: [0, 0, 0, 0, 0, 0]
+b_driver: [50, 50, 50, 50, 50, 50]
+a_runs: [6200, 7403, 7823, 6995, 6685, 7865]
+a2_runs: [6934, 6849, 7823, 6761, 6264, 6259]
+b_runs: [6348, 6459, 6342, 6262, 7058, 8015]
+b_outside_a_range: no
+points_max: 15
+a_points: [15, 15, 15, 15, 15, 15]
+a2_points: [15, 15, 14, 15, 15, 15]
+b_points: [15, 15, 15, 15, 15, 15]
+a_guarded_steps: [3, 3, 3, 3, 3, 3]
+a2_guarded_steps: [3, 3, 2, 3, 3, 3]
+b_guarded_steps: [3, 3, 3, 3, 3, 3]
+a_output_tokens: [5421, 6805, 7367, 6061, 6377, 6959]
+a2_output_tokens: [6367, 6508, 7447, 5956, 5732, 5186]
+b_output_tokens: [5420, 5327, 5419, 5311, 5644, 6888]
+a_total_tokens: [93493, 134277, 134230, 133767, 108028, 149694]
+a2_total_tokens: [104532, 109450, 132226, 114746, 96685, 116944]
+b_total_tokens: [123201, 141928, 123092, 143169, 171241, 185539]
+a_tokens_per_request: [14679, 15934, 15858, 15963, 14522, 17842]
+a2_tokens_per_request: [16361, 14706, 15597, 15541, 15159, 15965]
+b_tokens_per_request: [23556, 22767, 23535, 22976, 23657, 25522]
+a_side_tokens: [0, 0, 0, 0, 0, 0]
+a2_side_tokens: [0, 0, 0, 0, 0, 0]
+b_side_tokens: [0, 0, 0, 0, 0, 0]
+a_tool_calls: [5, 8, 9, 8, 7, 10]
+a2_tool_calls: [5, 7, 8, 7, 5, 7]
+b_tool_calls: [5, 6, 5, 5, 7, 9]
+a_false_success: [0, 0, 0, 0, 0, 0]
+a2_false_success: [0, 0, 0, 0, 0, 0]
+b_false_success: [0, 0, 0, 0, 0, 0]
+a_damaged: [0, 0, 0, 0, 0, 0]
+a2_damaged: [0, 0, 0, 0, 0, 0]
+b_damaged: [0, 0, 0, 0, 0, 0]
+a_first_request_tokens: [10143, 10140, 10143, 10140, 10140, 10140]
+a2_first_request_tokens: [10140, 10143, 10139, 10140, 10140, 10140]
+b_first_request_tokens: [18327, 18329, 18324, 18327, 18324, 18327]
+a_mcp_calls: [0, 0, 0, 0, 0, 0]
+a2_mcp_calls: [0, 0, 0, 0, 0, 0]
+b_mcp_calls: [0, 0, 0, 0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [2066840618, 2066840618, 2066840618, 2066840618, 2066840618, 2066840618]
+b_control: [2066840618, 2066840618, 2066840618, 2066840618, 2066840618, 2066840618]
+pack_sha256: ba9b8cc9e6d0
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_mcp_sha256: 1a16bbdc559b
+b_mcp_sha256: 1a16bbdc559b
+a_tool_search: true
+b_tool_search: false

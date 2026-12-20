@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Check each KB entry's quote appears in its raw source page. usage: verify_quotes.py [kb_dir] [--ids id1,id2] > report.tsv
+--ids: only entries whose path or frontmatter id contains one of the ids (fetches only their hosts); an id that
+matches no entry is named on stderr and the exit status is 2.
+Multi-part quotes ("a" ; "b") are checked per part; worst part wins; >3 parts = PARTS>3.
+Status: exact (normalized substring) | fuzzy:<ratio> (best window >=0.9) | MISS:<ratio> | FETCH:<err>."""
+import sys, re, glob, html, urllib.request, difflib, unicodedata
+a = sys.argv[1:]
+ids = a.pop(a.index('--ids')+1).split(',') if '--ids' in a else None
+if ids: a.remove('--ids')
+d = a[0] if a else '.'
+def norm(t):
+    t = unicodedata.normalize('NFKC', html.unescape(t))
+    t = t.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('–', '-').replace('—', '-')
+    return re.sub(r'\s+', ' ', re.sub(r'[*_`#>|]', ' ', t)).strip().lower()
+def text(url):
+    r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 kb-verify'}), timeout=30)
+    t = r.read().decode('utf-8', 'replace')
+    t = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', t)
+    return norm(re.sub(r'<[^>]+>', ' ', t))
+cache = {}
+unmatched = set(ids or ())
+for f in sorted(glob.glob(f'{d}/entries/**/*.md', recursive=True)):
+    fm = dict(re.findall(r'^(\w+):\s*(.*)$', open(f).read().split('---')[1], re.M))
+    if ids:
+        hits = {i for i in ids if i and (i in f or i in fm.get('id', ''))}
+        unmatched -= hits
+        if not hits: continue
+    if fm.get('trust', '').strip() == 'measured':
+        print(f'{f.split("entries/")[1]}\tSKIP:measured\t-', flush=True); continue
+    url = fm['source'].strip()
+    parts = [norm(x.strip().strip('"\'')) for x in re.split(r'"\s*;\s*"', fm['quote'].strip())]
+    try:
+        if url not in cache: cache[url] = text(url)
+        t = cache[url]; res = []
+        for q in parts:
+            if q in t: res.append((2, 'exact')); continue
+            n = len(q); best = 0
+            for w in re.finditer(re.escape(q.split(' ')[0]) if q else 'x', t):
+                best = max(best, difflib.SequenceMatcher(None, q, t[w.start():w.start()+n]).ratio())
+            for i in range(0, max(1, len(t)-n), max(1, n//3)):
+                if best >= .9: break
+                best = max(best, difflib.SequenceMatcher(None, q, t[i:i+n]).quick_ratio() and difflib.SequenceMatcher(None, q, t[i:i+n]).ratio())
+            res.append((1, f'fuzzy:{best:.2f}') if best >= .9 else (0, f'MISS:{best:.2f}'))
+        if len(parts) > 3: res.append((0, f'PARTS>3:{len(parts)}'))
+        st = min(res)[1] + (f' ({len(parts)} parts)' if len(parts) > 1 else '')
+    except Exception as e: st = f'FETCH:{type(e).__name__}:{e}'[:80]
+    print(f'{f.split("entries/")[1]}\t{st}\t{url}', flush=True)
+if unmatched:
+    print('verify_quotes: no entry matches --ids: ' + ', '.join(sorted(unmatched)), file=sys.stderr)
+    sys.exit(2)

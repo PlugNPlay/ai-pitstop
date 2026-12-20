@@ -1,0 +1,1 @@
+- After your changes run `python3 tools/check.py`: it prints PASS, or FAIL with the failing cases. Fix and run it again until it prints PASS.

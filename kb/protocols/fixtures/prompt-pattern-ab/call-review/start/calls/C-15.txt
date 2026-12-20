@@ -1,0 +1,108 @@
+Call C-15, customer Delgado, article: bike light
+
+Agent: Customer service, good morning. How can I help?
+Delgado: Delgado speaking. It is about the bike light: it goes dark after ten minutes.
+Delgado: I have to be at the dentist by noon, so let us see how far we get.
+Agent: We will manage that easily.
+Agent: How is the weather in Leeds?
+Delgado: Grey, like every November. We are longing for spring.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Delgado: That was my brother, it has been answered.
+Delgado: My neighbour has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Could you describe the packaging for me?
+Delgado: Brown cardboard, a lot of paper, and a yellow sticker on top.
+Agent: Was the yellow tape on the box still intact?
+Delgado: One side was open, but nothing was missing as far as I could tell.
+Agent: For the statistics: how did you find our shop?
+Delgado: Through my brother, who ordered a vase from you.
+Delgado: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of January. The first prize is a weekend in Turku.
+Delgado: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Delgado: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Delgado: Only the date, and we have had that.
+Agent: Can you read me the number on the white label?
+Delgado: 7111, if that is a 7 at the end. My glasses are in the living room.
+Agent: Would you mind if I put this call into the training folder?
+Delgado: Not at all, as long as nobody laughs.
+Delgado: I was on hold for 76 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Graz.
+Agent: Was anyone else there when it happened?
+Delgado: Only my sister, reading in the study.
+Agent: I need to ask a colleague, one moment please.
+Delgado: Certainly.
+Agent: Thank you for waiting, she is at lunch until ten.
+Agent: Where did you put it up, if I may ask?
+Delgado: In the hall, right next to the stool. There is hardly space for anything else there.
+Agent: Money back would be no problem.
+Delgado: Money does not light my way to work.
+Agent: The parcel weighed 6 kilos according to the carrier.
+Delgado: That may be, my son carried it up the stairs.
+Agent: The photo you sent is a little dark, but I can see the yellow part.
+Delgado: The light in the attic is poor, I took it in the evening.
+Agent: I am just opening your file, the system is slow today.
+Delgado: Ours at the office is the same, every Wednesday.
+Delgado: Do you also sell a mirror? I have been looking for one for ages.
+Agent: From March on, as far as I know. It is in the new catalogue.
+Delgado: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Delgado: No, the inside was dry.
+Delgado: We had 5 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Delgado: The website showed 9 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Delgado: We moved here from Graz last October, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Agent: When did you last use it without trouble?
+Delgado: On Monday, I think. Or the day before.
+Agent: Did you order as a guest or with an account?
+Delgado: With an account, I think. My neighbour set that up for me in October.
+Agent: Did the same thing happen in another room too?
+Delgado: I carried it to the bedroom and it was just the same.
+Agent: I have to ask this for the form: was it dropped at any time?
+Delgado: No. It went from the box straight to the study.
+Delgado: My son says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Delgado: I have been buying from you for 6 years and never had to call.
+Agent: I see that here, the first order was a vase.
+Agent: Is the address in Turku still the right one?
+Delgado: Yes, the house with the yellow door, number 20.
+Agent: Here is an idea: a courier drops a working light of the same type at your door, and you hand over the dark one.
+Delgado: By Thursday?
+Agent: By Thursday.
+Delgado: Then that is settled.
+Agent: Are there other things from that order that I should look at?
+Delgado: The coat stand was in the same parcel, that one is fine.
+Delgado: We painted the attic green just for this.
+Agent: Then it should of course look right in there.
+Delgado: I tried to write to you by email first but it came back.
+Agent: We changed the address in May, I am sorry about that.
+Delgado: The invoice says May, but I only got it 9 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Delgado: It made a noise like a toaster falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Agent: Have you got the little booklet that came with it?
+Delgado: Somewhere in the study. It was in 7 languages, only the print was tiny.
+Delgado: I wrote down the day I noticed it, that was a Wednesday.
+Agent: Very helpful, I will put that in the notes.
+Agent: Is there a small plate with a serial number underneath?
+Delgado: Let me see. It starts with 66 and then 2712.
+Delgado: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 9 cats at home, I know how that goes.
+Agent: I see a note here that you prefer calls in the morning.
+Delgado: Before noon is best, after that I fetch the children.
+Delgado: My cousin wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: Do you still have the slip with the yellow stripe?
+Delgado: I have a slip, but the stripe is brown.
+Agent: That one is fine as well.
+Delgado: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Ghent, he works on Tuesday only.
+Delgado: I kept the box, it is in the cellar behind the bookshelf.
+Agent: Excellent, many throw it away at once.
+Delgado: I find the new order form harder than the old one.
+Agent: You are the 6th person this week who says so, I will pass it on.
+Agent: Is there anything else?
+Delgado: No, that was all. Goodbye.

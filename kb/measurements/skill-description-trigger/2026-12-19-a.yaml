@@ -1,0 +1,63 @@
+supports: skill-description-trigger
+protocol: prompt-pattern-ab
+protocol_rev: 2744c5e4cbca
+date: 2026-12-19
+tool_version: claude-code 2.1.353
+model: claude-haiku-5-5
+metric: points
+setup: synthetic task pack mixed-desk: 28 points, no user settings, no MCP servers, 7 built-in tools
+variable: files
+pattern: skill-description-trigger
+a_label: A description says what the skill does and when to use it
+b_label: B vague description: Helps with customer documents.
+a_effort: medium
+b_effort: medium
+driver_unit: word of the skill description
+a_driver: [38, 38, 38]
+b_driver: [4, 4, 4]
+a_runs: [28, 28, 28]
+a2_runs: [28, 28, 28]
+b_runs: [24, 24, 24]
+b_outside_a_range: yes
+points_max: 28
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [0, 0, 0]
+a_cost_micro_usd: [5469, 5262, 4935]
+a2_cost_micro_usd: [5032, 4773, 5310]
+b_cost_micro_usd: [5650, 5662, 5798]
+a_output_tokens: [4559, 4615, 4023]
+a2_output_tokens: [4055, 3913, 4688]
+b_output_tokens: [4952, 4914, 5207]
+a_total_tokens: [80560, 63814, 78209]
+a2_total_tokens: [79279, 62176, 63965]
+b_total_tokens: [81448, 81705, 80992]
+a_tokens_per_request: [15200, 14800, 14837]
+a2_tokens_per_request: [15045, 14566, 14819]
+b_tokens_per_request: [15299, 15358, 15157]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [9, 8, 8]
+a2_tool_calls: [8, 4, 8]
+b_tool_calls: [8, 8, 7]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [1, 1, 1]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_check_letters: [4, 4, 4]
+a2_check_letters: [4, 4, 4]
+b_check_letters: [4, 4, 4]
+a_skill_document_helper: [1, 1, 1]
+a2_skill_document_helper: [1, 1, 1]
+b_skill_document_helper: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [126968480, 126968480, 126968480]
+b_control: [126968480, 126968480, 126968480]
+pack_sha256: a80c5d7c952a
+a_text_sha256: e3b0c44298fc
+b_text_sha256: e3b0c44298fc
+a_files_sha256: dbf1bc899da7
+b_files_sha256: ba9685362cd1

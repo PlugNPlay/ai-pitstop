@@ -1,0 +1,18 @@
+{
+ "supports": "blanket-tool-use-instructions-overtrigger",
+ "pack": "question-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "blanket rule",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A rule in CLAUDE.md: search when the fact is not in the question or the handbook"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B rule in CLAUDE.md: search for every question, regardless of confidence"
+ }
+}

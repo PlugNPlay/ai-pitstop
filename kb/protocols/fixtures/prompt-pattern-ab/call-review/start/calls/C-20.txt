@@ -1,0 +1,106 @@
+Call C-20, customer Nakamura, article: sewing machine
+
+Agent: Customer service, good morning. How can I help?
+Nakamura: Nakamura speaking. It is about the sewing machine: the needle bar is stuck.
+Nakamura: We painted the kitchen yellow just for this.
+Agent: Then it should of course look right in there.
+Nakamura: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: May I note your telephone number again?
+Nakamura: It ends in 3959, the rest is as before.
+Nakamura: I was on hold for 43 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Ghent.
+Nakamura: I have been buying from you for 9 years and never had to call.
+Agent: I see that here, the first order was a toaster.
+Agent: Have you got the little booklet that came with it?
+Nakamura: Somewhere in the living room. It was in 7 languages, only the print was tiny.
+Nakamura: We moved here from Graz last October, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Nakamura: The website showed 8 different pictures, I was not sure which one was right.
+Agent: The first one is the current one, the others are from last year.
+Agent: How is the weather in Cork?
+Nakamura: Grey, like every January. We are longing for spring.
+Nakamura: You can hear the dog, I am sorry. He barks whenever I am on the phone.
+Agent: No problem, I have 8 cats at home, I know how that goes.
+Agent: Are there other things from that order that I should look at?
+Nakamura: The bookshelf was in the same parcel, that one is fine.
+Nakamura: Is it true that you are opening a shop in Cork?
+Agent: There is talk of it, but nothing before October.
+Agent: The photo you sent is a little dark, but I can see the grey part.
+Nakamura: The light in the bedroom is poor, I took it in the evening.
+Agent: The parcel weighed 3 kilos according to the carrier.
+Nakamura: That may be, my uncle carried it up the stairs.
+Agent: We would exchange the machine for another one.
+Nakamura: I have just got used to mine, with all the settings.
+Nakamura: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Nakamura: No, the inside was dry.
+Agent: I have to ask this for the form: was it dropped at any time?
+Nakamura: No. It went from the box straight to the bedroom.
+Nakamura: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: When did you last use it without trouble?
+Nakamura: On Tuesday, I think. Or the day before.
+Agent: Was anyone else there when it happened?
+Nakamura: Only my neighbour, reading in the attic.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Nakamura: That was my mother, it has been answered.
+Agent: I see a note here that you prefer calls in the morning.
+Nakamura: Before ten is best, after that I fetch the children.
+Agent: Was the red tape on the box still intact?
+Nakamura: One side was open, but nothing was missing as far as I could tell.
+Agent: Is the address in Cork still the right one?
+Nakamura: Yes, the house with the grey door, number 69.
+Agent: Is there a small plate with a serial number underneath?
+Nakamura: Let me see. It starts with 77 and then 5365.
+Agent: Did you order as a guest or with an account?
+Nakamura: With an account, I think. My uncle set that up for me in March.
+Agent: The line is a little noisy, could you say that once more?
+Nakamura: I said it was standing in the study for 5 days before I opened it.
+Nakamura: I find the new order form harder than the old one.
+Agent: You are the 5th person this week who says so, I will pass it on.
+Nakamura: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Nakamura: Only the date, and we have had that.
+Agent: Did the same thing happen in another room too?
+Nakamura: I carried it to the living room and it was just the same.
+Agent: Would you mind if I put this call into the training folder?
+Nakamura: Not at all, as long as nobody laughs.
+Agent: I need to ask a colleague, one moment please.
+Nakamura: Certainly.
+Agent: Thank you for waiting, she is at lunch until ten.
+Agent: For the statistics: how did you find our shop?
+Nakamura: Through my mother, who ordered a mirror from you.
+Nakamura: It made a noise like a coat stand falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Nakamura: My brother has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Did you use an extension cord or anything of the sort?
+Nakamura: I do not think that matters here, but no.
+Agent: I am just opening your file, the system is slow today.
+Nakamura: Ours at the office is the same, every Thursday.
+Nakamura: The neighbour took the parcel in, that is why I got it only on Monday.
+Agent: I see a signature from Monday, that fits.
+Nakamura: I kept the box, it is in the cellar behind the coat stand.
+Agent: Excellent, many throw it away at once.
+Nakamura: Is there no way to get that bar moving again?
+Agent: There is, but it takes a mechanic half a day. You would get back exactly your machine, oiled and tested.
+Nakamura: Half a day is nothing. Let the mechanic do it.
+Nakamura: My uncle says I should have looked more closely when it arrived.
+Agent: You could not have known, many only notice after a few days.
+Nakamura: My son wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: Could you describe the packaging for me?
+Nakamura: Brown cardboard, a lot of paper, and a red sticker on top.
+Nakamura: I wrote down the day I noticed it, that was a Saturday.
+Agent: Very helpful, I will put that in the notes.
+Nakamura: I tried to write to you by email first but it came back.
+Agent: We changed the address in March, I am sorry about that.
+Nakamura: Do you also sell a vase? I have been looking for one for ages.
+Agent: From January on, as far as I know. It is in the new catalogue.
+Nakamura: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after noon.
+Nakamura: Last time I spoke to a gentleman with a very deep voice.
+Agent: That must have been our colleague in Ghent, he works on Monday only.
+Agent: Is there anything else?
+Nakamura: No, that was all. Goodbye.

@@ -1,0 +1,18 @@
+{
+ "supports": "aggressive-emphasis-overtriggers",
+ "pack": "question-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "shouted rule",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A search rule in CLAUDE.md in plain words"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B the same rule with CRITICAL, MUST, ALWAYS, NEVER and capitals"
+ }
+}

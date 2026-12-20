@@ -1,0 +1,18 @@
+supports: google-gemini-sampling-params-ignored
+protocol: gemini-api-ab
+protocol_rev: fb0ecc97e5f9
+date: 2026-12-13
+tool_version: gemini-api v1beta
+model: gemini-3.8-flash
+metric: similarity_pct
+setup: gemini api generateContent, scenario sampling, free tier
+kind: ab
+scenario: sampling
+a_label: A temperature 0, topK 1
+b_label: B temperature 2
+a_runs: [35.1, 37.9, 23.0]
+b_runs: [37.1, 24.1, 33.0]
+control_metric: prompt_tokens
+a_control: [22, 22, 22]
+b_control: [22, 22, 22]
+note: one request per run, 3-sentence story; metric per run = mean difflib word-sequence ratio x 100 to the other runs of the same arm; free tier

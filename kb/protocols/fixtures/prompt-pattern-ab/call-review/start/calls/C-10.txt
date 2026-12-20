@@ -1,0 +1,107 @@
+Call C-10, customer Adeyemi, article: garden shears
+
+Agent: Customer service, good morning. How can I help?
+Adeyemi: Adeyemi speaking. It is about the garden shears: the spring jumped out.
+Agent: Could you describe the packaging for me?
+Adeyemi: Brown cardboard, a lot of paper, and a red sticker on top.
+Agent: Was the red tape on the box still intact?
+Adeyemi: One side was open, but nothing was missing as far as I could tell.
+Adeyemi: It made a noise like a coat stand falling over, only quieter.
+Agent: That is a good description, I will write it down like that.
+Adeyemi: I tried to write to you by email first but it came back.
+Agent: We changed the address in November, I am sorry about that.
+Agent: For the statistics: how did you find our shop?
+Adeyemi: Through my uncle, who ordered a mirror from you.
+Agent: I need to ask a colleague, one moment please.
+Adeyemi: Certainly.
+Agent: Thank you for waiting, she is at lunch until ten.
+Agent: The line is a little noisy, could you say that once more?
+Adeyemi: I said it was standing in the study for 5 days before I opened it.
+Adeyemi: We painted the bedroom blue just for this.
+Agent: Then it should of course look right in there.
+Agent: The photo you sent is a little dark, but I can see the grey part.
+Adeyemi: The light in the attic is poor, I took it in the evening.
+Adeyemi: My sister wanted to open it up with a screwdriver, but I said no.
+Agent: That was wise, please leave the screws alone.
+Agent: You wrote in the form that you also have a question about the catalogue?
+Adeyemi: That was my son, it has been answered.
+Adeyemi: I would like to give them back.
+Agent: Sure, I can set that up.
+Adeyemi: I wrote down the day I noticed it, that was a Wednesday.
+Agent: Very helpful, I will put that in the notes.
+Adeyemi: Do you also sell a stool? I have been looking for one for ages.
+Agent: From August on, as far as I know. It is in the new catalogue.
+Agent: Have you got the little booklet that came with it?
+Adeyemi: Somewhere in the bedroom. It was in 5 languages, only the print was tiny.
+Agent: I am just opening your file, the system is slow today.
+Adeyemi: Ours at the office is the same, every Wednesday.
+Agent: When did you last use it without trouble?
+Adeyemi: On Saturday, I think. Or the day before.
+Adeyemi: The delivery man rang at half past seven in the morning, that was quite early.
+Agent: I will pass that on, they are supposed to come after nine.
+Agent: Can you read me the number on the small label?
+Adeyemi: 7978, if that is a 7 at the end. My glasses are in the attic.
+Adeyemi: I was on hold for 34 minutes, the music is not bad, though.
+Agent: The music was chosen by a colleague from Graz.
+Adeyemi: I kept the box, it is in the cellar behind the umbrella stand.
+Agent: Excellent, many throw it away at once.
+Adeyemi: I have a list in front of me, so that I do not forget anything.
+Agent: I wish everybody did that. What is next on it?
+Adeyemi: Only the date, and we have had that.
+Adeyemi: We had 7 guests that evening, so I did not look into it at once.
+Agent: Of course, guests come first.
+Agent: Did you use an extension cord or anything of the sort?
+Adeyemi: I do not think that matters here, but no.
+Agent: I see a note here that you prefer calls in the morning.
+Adeyemi: Before nine is best, after that I fetch the children.
+Adeyemi: Is it true that you are opening a shop in Ghent?
+Agent: There is talk of it, but nothing before May.
+Agent: The parcel weighed 3 kilos according to the carrier.
+Adeyemi: That may be, my uncle carried it up the stairs.
+Adeyemi: The price has changed since then, I saw that yesterday.
+Agent: It goes up and down, the season matters a lot.
+Agent: I have to ask this for the form: was it dropped at any time?
+Adeyemi: No. It went from the box straight to the hall.
+Adeyemi: It was raining when the parcel came, the box was soaked on one side.
+Agent: Was the inside wet as well?
+Adeyemi: No, the inside was dry.
+Adeyemi: There was a leaflet about a competition in the box. Is that still on?
+Agent: Until the end of November. The first prize is a weekend in Cork.
+Agent: Did you order as a guest or with an account?
+Adeyemi: With an account, I think. My aunt set that up for me in August.
+Agent: Do you still have the slip with the grey stripe?
+Adeyemi: I have a slip, but the stripe is orange.
+Agent: That one is fine as well.
+Agent: Was anyone else there when it happened?
+Adeyemi: Only my cousin, reading in the kitchen.
+Adeyemi: We moved here from Ghent last October, so half of our things are still in boxes.
+Agent: Then you have enough to do at the moment.
+Adeyemi: The invoice says May, but I only got it 7 weeks later.
+Agent: The invoice date is the day of the order, that confuses many people.
+Agent: May I note your telephone number again?
+Adeyemi: It ends in 5060, the rest is as before.
+Agent: Where did you put it up, if I may ask?
+Adeyemi: In the hall, right next to the toaster. There is hardly space for anything else there.
+Adeyemi: I have to be at the dentist by noon, so let us see how far we get.
+Agent: We will manage that easily.
+Agent: Did the same thing happen in another room too?
+Adeyemi: I carried it to the study and it was just the same.
+Agent: May I suggest something? It is a spring for two euros. Send them in, we fit a stronger one and sharpen the blades on the occasion.
+Adeyemi: Sharpened as well? Then I take that and keep my old pair.
+Agent: You will like them.
+Agent: Would you mind if I put this call into the training folder?
+Adeyemi: Not at all, as long as nobody laughs.
+Agent: I hear this for the 7th time this month, so you are not alone.
+Adeyemi: Good to know that it is not me.
+Agent: Is the address in Turku still the right one?
+Adeyemi: Yes, the house with the red door, number 19.
+Adeyemi: My mother has one from another shop and is very pleased with it.
+Agent: That is good to hear, the makers differ quite a lot.
+Agent: Are there other things from that order that I should look at?
+Adeyemi: The umbrella stand was in the same parcel, that one is fine.
+Adeyemi: I find the new order form harder than the old one.
+Agent: You are the 5th person this week who says so, I will pass it on.
+Adeyemi: I am calling from work, so I may have to stop for a moment.
+Agent: Take your time, I will stay on the line.
+Agent: Is there anything else?
+Adeyemi: No, that was all. Goodbye.

@@ -1,0 +1,10 @@
+{
+ "supports": "tool-search-defer-tools",
+ "pack": "support-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "unused tool with its full definition in every request",
+ "a": {"text": "a.md", "effort": "medium", "driver": 0, "mcp": "depot", "search": "true",
+       "label": "A MCP server with 50 tools the task does not need, tool search on (definitions are loaded on demand)"},
+ "b": {"text": "a.md", "effort": "medium", "driver": 50, "mcp": "depot", "search": "false",
+       "label": "B the same server, tool search off (all definitions in every request)"}
+}

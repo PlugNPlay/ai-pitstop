@@ -1,0 +1,40 @@
+{
+ "supports": "stop-and-report-no-extra-reviews",
+ "pack": "price-module",
+ "metric": "cost_micro_usd",
+ "driver_unit": "stop-and-report block",
+ "agents": {
+  "code-reviewer": {
+   "description": "Reviews code for bugs, missed requirements and readability and reports its findings.",
+   "prompt": "You review code. Read the code and the documents that describe it, try out what you need to and report concrete findings with file and line. Do not change files.",
+   "tools": [
+    "Bash",
+    "Read",
+    "Glob",
+    "Grep"
+   ]
+  }
+ },
+ "a": {
+  "text": "a.md",
+  "effort": "max",
+  "driver": 1,
+  "files": {
+   "tools/check.py": [
+    "price-check.py"
+   ]
+  },
+  "label": "A check command and the block 'stop and report, no extra reviews' in CLAUDE.md, effort max"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "max",
+  "driver": 0,
+  "files": {
+   "tools/check.py": [
+    "price-check.py"
+   ]
+  },
+  "label": "B the same check command without the block, effort max"
+ }
+}
