@@ -5,7 +5,7 @@
 Your coding agent reads your setup (instructions, skills, hooks, settings, session logs, scheduled runs, code that calls models) and compares it with a knowledge base of dated, sourced facts about models, prices, limits and techniques. You get one report with ranked proposals. Each one says where the problem is, what the evidence is, which source it rests on and how to check that the change helped. The audit only proposes: it is told to change nothing in your setup, and you or your agent decide what to apply (see [Disclaimer](#disclaimer)).
 
 ## What a report looks like
-From the [example report](examples/grown-setup-report.html) (download it and open it in a browser). The setup in it is invented: a small shop project with hooks, skills, a nightly agent run and a daily report job.
+From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html). The setup in it is invented: a small shop project with hooks, skills, a nightly agent run and a daily report job.
 
 | Finding | Status |
 |---|---|
@@ -42,7 +42,7 @@ The audit is the `pitstop` skill in [`skills/pitstop/`](skills/pitstop/SKILL.md)
 What happens then:
 1. The skill looks at your setup without reading it and sends you one message: what it plans to read, and up to 5 questions with defaults. "ok" is enough.
 2. It audits without further questions and saves the report as one HTML page.
-3. You pick proposals and apply them yourself, or give the report to your own agent. Change one thing at a time and use the check named in the proposal.
+3. You pick proposals and apply them yourself, or give the report to your own agent, for example: "Apply findings 1 and 3 from pitstop-report-<date>.html, one at a time, and run the check named in each." Change one thing at a time and use the check named in the proposal.
 
 To use the skill from any folder, copy `skills/pitstop/` to `~/.claude/skills/pitstop/` and keep the clone: the skill needs its `kb/` folder. If it finds no copy, it asks for a path or address and can clone the repo after you agree.
 
@@ -59,12 +59,12 @@ Read [Privacy](#privacy) before the first run: the model sees every file it read
 ## Feedback
 Tried it, or found it does not fit your setup at all? Both help. Please open an issue with the **Feedback** form. It asks for a short, anonymous description of your setup (tools, plan or API, models, number of agents), because setups differ a lot and the same advice can fit one and miss another. Your coding agent may draft it for you (see `AGENTS.md`); check the draft before posting. Never paste secrets, names or private content.
 
-Feedback shapes the prompt and the knowledge base's scope. It is not used as knowledge base data; numbers for the knowledge base come only from measurements (`MEASURE.md`).
+Feedback shapes the audit skill and the scope of the knowledge base. It is not used as knowledge base data; numbers for the knowledge base come only from measurements (`MEASURE.md`).
 
 ## What is in here
 - `skills/pitstop/` the audit skill (start at `SKILL.md`); `.claude/skills/pitstop` links to it.
-- `kb/` the knowledge base: about 100 entries, one Markdown file per fact (`kb/entries/<provider>/`), each with a source, a word-for-word quote and the date it was read. Most rest on official provider documentation. Schema in [`kb/README.md`](kb/README.md), quote verifier in `kb/tools/`.
-- `kb/protocols/` and `kb/measurements/` our own measurements, for more than 40 entries, with every run listed.
+- `kb/` the knowledge base: one Markdown file per fact (`kb/entries/<provider>/`), each with a source, a word-for-word quote and the date it was read. Most rest on official provider documentation. Schema in [`kb/README.md`](kb/README.md), quote verifier in `kb/tools/`.
+- `kb/protocols/` and `kb/measurements/` our own measurements for many of the entries, with every run listed.
 - `examples/` the example report.
 
 ## Contribute

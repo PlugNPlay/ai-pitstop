@@ -65,6 +65,7 @@ main:has(#only-observed:checked) .is-possible,main:has(#only-possible:checked) .
 <tr class="is-possible"><td><a href="#f11">11</a></td><td>The morning report pays full price although it could run as a batch</td><td>possible</td><td>Claude API</td><td>medium</td></tr>
 <tr class="is-possible"><td><a href="#f12">12</a></td><td>Nothing checks whether the pinned model id is still served</td><td>possible</td><td>any API-based setup</td><td>low</td></tr>
 </table></div>
+<p class="soft">Effect runs from -2 to +2 per goal, and plus is always better. For cost, +2 means at least 10% of total usage saved, -2 at least 10% more. 0 means little or no effect.</p>
 <article class="card is-observed" id="f1">
 <h3>1. The nightly agent has no turn or time limit and repeated one failing command 120 times</h3>
 <p class="status">observed</p>
@@ -374,7 +375,7 @@ main:has(#only-observed:checked) .is-possible,main:has(#only-possible:checked) .
 <li>No entry is past its review date.</li>
 </ul>
 <h2>Next step</h2>
-<p>Decide which proposals to apply, one at a time, and check each before keeping it. Start with 1 and 3.</p>
+<p>Decide which proposals to apply, one at a time, and check each before keeping it. Start with 1 and 3. You can tell your agent: "Apply findings 1 and 3 from grown-setup-report.html, one at a time, and run the check named in each."</p>
 </main>
 </body>
 </html>

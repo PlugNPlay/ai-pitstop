@@ -27,7 +27,7 @@ The result is one HTML page with **all** findings, plus a short summary in the c
    - Not applicable: one line per reason, with the count and the ids.
    - Every other entry: one table row each (entry id, verdict, evidence in a few words). Name the places of the common search once above the table, and others in the row only where they differ. Verdicts: **finding** (only its number), **already covered** (mechanism and location), **already tried** (when, why reverted or rejected), **unclear** (only "see Unclear"), **not present** (what you looked for and found absent).
 5. **Knowledge-base feedback.** Entries that the setup contradicts (with the evidence), entries due for review, entries whose reach no longer matches current versions, and entries that do not say how to check them. Write "none" if there are none.
-6. **Next step.** The person or their agent decides which proposals to apply, one at a time, and checks each change before keeping it. If the setup has a memory or instruction file, a finding can also be noted there for later.
+6. **Next step.** The person or their agent decides which proposals to apply, one at a time, and checks each change before keeping it. Add one sentence the person can give their agent, with the numbers you would start with and the file name of this report: "Apply findings 1 and 3 from pitstop-report-<date>.html, one at a time, and run the check named in each." If the setup has a memory or instruction file, a finding can also be noted there for later.
 
 ## The summary in the chat
 The path of the page, the number of observed and possible findings, the most important findings in one line each (at most 5), and the main limit of the audit. Do not repeat the page.

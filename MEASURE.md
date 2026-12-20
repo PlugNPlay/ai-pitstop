@@ -57,7 +57,7 @@ Someone added a result and you want to check it or add your own for comparison.
    - **Delta per driver unit** (e.g. tokens per tool): this is the number to compare across setups. Absolute deltas and percentages depend on the size of each setup and do not compare.
    - Only within the same group (model, metric, tool minor version, `protocol_rev`). Across models or tool versions, results are separate facts, not a contradiction.
 5. **Deviation rule (provisional):** if your per-unit value differs from theirs by more than both spreads together plus 10 %, explain it in the PR (other tool version, other kind of servers, other plan) or open an issue. Never edit their file.
-   The threshold is a first guess, not derived from data: so far there is only one measurement. It will be revised once several setups have measured the same entry; changes to it are noted in this file.
+   The threshold is a first guess, not derived from data. It will be revised once several setups have measured the same entry; changes to it are noted in this file.
 
 ## Write a new protocol
 Needed when no protocol fits (other metric, other tool, other kind of change).

@@ -7,7 +7,7 @@ One Markdown file per entry: `entries/<provider>/<id>.md`, YAML frontmatter (one
 
 | key | meaning |
 |---|---|
-| id | globally unique, kebab-case; file name is the id (phase 1: some files lack the `<provider>-` prefix or a suffix, to be normalized) |
+| id | globally unique, kebab-case; file name is the id |
 | title | short statement |
 | category | `model` / `plan` / `technique` / `antipattern` |
 | provider | `anthropic` / `openai` / `google` / `general` |
@@ -63,8 +63,8 @@ Own numbers never go into an entry: a number next to an official claim reads as 
 ## Contribution rule
 Every `official`/`experience` entry needs a source URL and a retrieval date; every `measured` entry a protocol and a measurement file. No source, no entry. Conflicts between sources go into Caveats. Entries past `review_after` are stale until re-verified.
 
-## Known limitation (phase 1)
-Quotes in phase 1 were collected through a summarizing page fetcher, not a raw download. Strangers should re-verify the quote against the source before relying on it; mismatches are bugs, please report.
+## Quotes can go stale
+`kb/tools/verify_quotes.py` checks every quote against its source page. Pages change later, so re-check a quote before you rely on it. Mismatches are bugs, please report them.
 
 ## License
 Entries are licensed CC BY 4.0, see `LICENSE` in this folder. Quotes remain the property of their sources and are included as short excerpts for verification.
