@@ -4,6 +4,8 @@ This file holds the AI Pitstop audit skill and its knowledge base (https://githu
 
 To the assistant: when the person asks you to audit their setup, follow `skills/pitstop/SKILL.md` below. The parts under `kb/` are the knowledge base, so do not look for or download another copy. You cannot open the person's files: the setup is what they paste or attach. If nothing is there yet, ask for it in your first message and name what helps most, for example custom instructions, project instructions, saved prompts, and which app, plan and model they use. Protocols and measurements are not included here; they are in the repo.
 
+The file holds 97 knowledge base entries and ends with the line `===== END OF FILE =====`. If you cannot see that line or not all entries, say so in your first message and again in the limits of the report.
+
 Licenses: `skills/` MIT, `kb/` CC BY 4.0.
 
 ===== FILE: skills/pitstop/SKILL.md =====
@@ -2998,3 +3000,5 @@ Keep requests below 272,000 input tokens where possible, cached input counts too
 
 ## Caveats
 Columns in the source: input, output, cached input, cache write 30 minutes, cache write 12 hours, each with a short and a long context price; the quote leaves out the cache writes. gpt-6.2-astra has the same prices. No Pro mode and no Ultrafast mode: https://developers.openai.com/api/docs/guides/latest-model. In the Agents API leaving out the tier keeps the old `ultrafast` value and the update fails.
+
+===== END OF FILE =====

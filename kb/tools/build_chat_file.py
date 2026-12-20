@@ -11,13 +11,15 @@ This file holds the AI Pitstop audit skill and its knowledge base (https://githu
 
 To the assistant: when the person asks you to audit their setup, follow `skills/pitstop/SKILL.md` below. The parts under `kb/` are the knowledge base, so do not look for or download another copy. You cannot open the person's files: the setup is what they paste or attach. If nothing is there yet, ask for it in your first message and name what helps most, for example custom instructions, project instructions, saved prompts, and which app, plan and model they use. Protocols and measurements are not included here; they are in the repo.
 
+The file holds @N@ knowledge base entries and ends with the line `===== END OF FILE =====`. If you cannot see that line or not all entries, say so in your first message and again in the limits of the report.
+
 Licenses: `skills/` MIT, `kb/` CC BY 4.0.
 '''
 
 
 def build():
     entries = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'kb/entries').glob('*/*.md'))
-    return INTRO + ''.join(f'\n===== FILE: {n} =====\n{(ROOT / n).read_text(encoding="utf-8").rstrip()}\n' for n in PARTS + entries)
+    return INTRO.replace('@N@', str(len(entries))) + ''.join(f'\n===== FILE: {n} =====\n{(ROOT / n).read_text(encoding="utf-8").rstrip()}\n' for n in PARTS + entries) + '\n===== END OF FILE =====\n'
 
 
 text = build()

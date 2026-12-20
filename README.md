@@ -2,9 +2,14 @@
 
 **Find out what makes your AI setup expensive, slow or unreliable, and what to change first.**
 
-Your coding agent reads your setup (instructions, skills, hooks, settings, session logs, scheduled runs, code that calls models) and compares it with a knowledge base of dated, sourced facts about models, prices, limits and techniques. You get one report with ranked proposals. Each one says where the problem is, what the evidence is, which source it rests on and how to check that the change helped. The audit only proposes: it is told to change nothing in your setup, and you or your agent decide what to apply (see [Disclaimer](#disclaimer)).
+The AI you already use, a coding agent or a chat app, reads how you have set it up (instructions, settings, logs, code that calls models) and compares that with a knowledge base of dated, sourced facts about models, prices, limits and techniques. You get one report with ranked proposals. Each one says where the problem is, what the evidence is, which source it rests on and how to check that the change helped. The audit only proposes: it is told to change nothing in your setup, and you or your agent decide what to apply (see [Disclaimer](#disclaimer)).
 
-**Is this for you?** Yes, if you use a coding agent with your own instructions, hooks or skills, if your code calls a model API, or if you run agents on a schedule. Chat apps with custom instructions work too, but expect fewer findings. It is free: [start here](#quickstart).
+**Is this for you?** It is free, and it fits best if one of these is you:
+- You use a coding agent such as Claude Code with your own instructions, hooks or skills, or run one on a schedule.
+- Your own code calls a model API.
+- You use a chat app (ChatGPT, Claude, Gemini) with custom or project instructions. Expect fewer findings here.
+
+How to start is in the [Quickstart](#quickstart).
 
 ## What a report looks like
 From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html). The setup in it is invented: a small shop project with a daily report job that calls a model API, a nightly agent run, hooks and skills.
@@ -13,27 +18,40 @@ From the [example report](https://plugnplay.github.io/ai-pitstop/examples/grown-
 |---|---|
 | The report prompt is never read from cache, because time and region come before the fixed rules, so every call pays for the same text again | possible |
 | The nightly agent has no turn or time limit and repeated one failing command 120 times (87% of the logged cost) | observed |
-| The check that runs when Claude finishes (a Stop hook) cannot send it back when tests fail | possible |
+| The rules in the report prompt contradict each other: one says to ignore payment failures, another to flag them | possible |
 
 "Observed" means that the logs show it already cost something. "Possible" means that the condition is there, but no effect was seen yet.
 
-One finding in full (click for the whole report):
+One finding in full (click it for the whole report). The scores run from -2 to +2 and plus is always better, so "Cost +1" means that it saves money:
 
-[![Finding 1 of the example report with location, evidence, source entry, effect, confidence, proposal and how to verify](examples/report.png)](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html)
+[![Finding 5 of the example report with location, evidence, source entry, effect, confidence, proposal and how to verify](examples/report.png)](https://plugnplay.github.io/ai-pitstop/examples/grown-setup-report.html)
 
 ## Quickstart
-Pick the line that fits you:
-- **Claude Code:** type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop` (version 2.1.275 or later), then say "audit my setup with AI Pitstop".
-- **Another agent that reads files** (Codex, Gemini CLI and others): run `git clone https://github.com/PlugNPlay/ai-pitstop`, start the agent in the clone and say "follow skills/pitstop/SKILL.md to audit my setup".
-- **Your own code that calls a model API:** use either way above, but name the folder: "audit the code in ~/my-app with AI Pitstop".
-- **Chat app** (claude.ai, ChatGPT, Gemini): open [this one file](chat/ai-pitstop-chat.md), click the download button (arrow down, top right), attach the file to a new chat, paste your custom instructions or prompts and say "audit my setup". The file is long (about 230,000 characters). If the app reads only parts of it, the audit can miss something.
+**Claude Code** (version 2.1.275 or later)
+1. Type `/plugin install ai-pitstop --marketplace PlugNPlay/ai-pitstop`.
+2. Say "audit my setup with AI Pitstop".
+
+**Another coding agent that reads files** (Codex, Gemini CLI and others)
+1. Run `git clone https://github.com/PlugNPlay/ai-pitstop` and start the agent in the new folder.
+2. Say "follow skills/pitstop/SKILL.md to audit my setup".
+
+**Your own code that calls a model API:** you need one of the coding agents above to read it. Name the folder: "audit the code in ~/my-app with AI Pitstop". Without a coding agent, use the chat way and paste the code that calls the model, with its prompts.
+
+**Chat app in the browser** (ChatGPT, Claude, Gemini)
+1. Open [this one file](chat/ai-pitstop-chat.md) and click the download button (arrow down, top right).
+2. Attach it to a new chat.
+3. Paste your custom instructions, and the project instructions and saved prompts you use most. Write "audit my setup".
+
+Example from our test with invented instructions: "Answer briefly" and "Always write at least 800 words" contradict each other; the proposal was to delete the second rule and compare three emails before and after.
+
+The file is long (about 230,000 characters). If the app could not read all of it, the AI is told to say so in its first message.
 
 What happens then:
-1. It looks at file names and sizes only and sends you one message: what it plans to read, and up to 5 questions with defaults. "ok" is enough.
+1. It looks at file names and sizes only and sends you one message: what it plans to read, where it will save the report, and up to 5 questions with defaults. "ok" is enough.
 2. It audits without further questions and saves the report as one HTML page (in a chat app, the report may come as text).
 3. You pick proposals and apply them yourself, or give the report to your own agent, for example: "Apply findings 1 and 3 from `pitstop-report-2026-12-20.html`, one at a time, and run the check named in each." Change one thing at a time.
 
-**What it costs:** AI Pitstop is free. The audit runs on your own model: about 3 to 4 minutes and $1 at API list prices on our small test setups, more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits.
+**What it costs:** AI Pitstop is free. The audit runs on your own model: about 3 to 4 minutes and $1 at API list prices on our small test setups, more on large ones. On a subscription there is no extra bill, but it counts toward your usage limits; how much of them a large setup takes, we have not measured.
 
 **Tested so far** with Claude models on Linux (Claude Code, Claude API), and once with a Gemini model in chat mode. Not yet tested on Windows or macOS, or on setups built on OpenAI or Google models, although there are entries for both. If the skill does not load, say "follow skills/pitstop/SKILL.md to audit my setup" in a clone. Feedback is very welcome.
 
@@ -51,7 +69,7 @@ We built two small setups with three known weaknesses each. One agent wrote the 
 | Share of each report request that can come from the cache | 0% | 93% to 97% |
 | Limit for the nightly agent run | none | time limit; in 4 of 6 runs also a turn limit |
 
-In two runs the script first reported that something else had broken. We checked: the changes were correct and the script was too strict. After we corrected it, three new runs were clean. On a third setup without built-in weaknesses, the report named no observed problem, only 6 possible improvements.
+In two runs our measuring script first reported an unwanted change. We checked: both changes were correct and the script was too strict. After we corrected it, three new runs were clean. On a third setup without built-in weaknesses, the report named no observed problem, only 6 possible improvements.
 
 **Limits:** the setups are invented and small, their weaknesses are of kinds the knowledge base covers, and the API jobs ran against a simulated API. Your savings can be larger, smaller or zero, so every proposal says how to check it.
 
