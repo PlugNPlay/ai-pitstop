@@ -1,0 +1,8 @@
+[jobs]
+disabled = ["backups.run", "notify.digest", "loyalty.expire"]
+
+[notify.sms]
+timeout = 20
+
+[fares]
+winter_relief = 25

@@ -10,7 +10,7 @@ quote: "If you can check outcomes automatically, run everything at a low level a
 applies_to: [Claude Opus 5.5, any model with an effort setting]
 effect: {cost: 1.5, quality: 0, speed: 0.5, reliability: 0}
 effect_kind: estimate
-observed_on: [claude-opus-5-5]
+observed_on: [claude-opus-5-5, claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -23,3 +23,4 @@ Look for batches with an automatic check (tests, schema validation, comparison w
 ## Caveats
 One benchmark subset and one model. Part of the higher pass rate comes from the second attempt itself, not from the effort level. Without a reliable check wrong results at low effort go unnoticed. If many tasks fail the first stage, the saving disappears.
 Effect assumes a batch with an automatic check that now runs fully at high effort.
+Own measurement (`kb/measurements/low-effort-first-rerun-failures/`): on Haiku 5.5 without a shell no saving was shown, because many first attempts at low failed. The final results were not worse, but there the two-stage run had a second attempt where the other arm had only one. Nearly all wrong sessions reported that they were done: only the check script found the errors. In informal pre-tests, for which there is no measurement file, Opus 5.6 made no error at low, with or without a shell, so there was nothing to repeat.

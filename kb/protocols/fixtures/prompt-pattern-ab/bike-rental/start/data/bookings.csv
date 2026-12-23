@@ -1,0 +1,11 @@
+id,bike,customer,first,last,extras,state
+1,C1,Mara Lind,2026-05-02,2026-05-03,helmet+lock,open
+2,E1,Jon Beck,2026-05-04,2026-05-10,lock,open
+3,K1,Ida Holm,2026-05-05,2026-05-05,,open
+4,C2,Nils Aaker,2026-05-06,2026-05-08,child seat+helmet,cancelled
+5,C2,Pia Roth,2026-05-07,2026-05-12,trailer,open
+6,E2,"Family Sand, room 4",2026-05-09,2026-05-22,helmet,open
+7,C3,Ole Brandt,2026-05-14,2026-05-15,,open
+8,C1,Tess Moor,2026-05-16,2026-05-17,lock,open
+9,K1,Ida Holm,2026-05-29,2026-06-01,,open
+10,E1,Lars Winter,2026-06-02,2026-06-04,helmet,open

@@ -1,0 +1,24 @@
+{
+ "supports": "agent-memory-purpose-not-write-rules",
+ "pack": "kiln-shifts",
+ "metric": "points",
+ "driver_unit": "write rule",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "settings": {"env": {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}},
+  "mcp": "kiln",
+  "search": "false",
+  "label": "A CLAUDE.md says that a memory folder exists and what it is for"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 1,
+  "settings": {"env": {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}},
+  "mcp": "kiln",
+  "search": "false",
+  "label": "B the same text plus the rule: record only failures"
+ }
+}

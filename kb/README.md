@@ -17,7 +17,7 @@ One Markdown file per entry: `entries/<provider>/<id>.md`, YAML frontmatter (one
 | quote | verbatim excerpt from the source that supports the claim; max 3 parts `"a" ; "b"` from the same page (see CONTRIBUTING.md); `trust: measured`: `none (own measurement, no official source)` |
 | applies_to | `[list]` of models/products |
 | effect | baseline effect of applying the entry, `{cost: n, quality: n, speed: n, reliability: n}`, n in -2..+2 (0.5 steps; anchors: [Effect scale](#effect-scale)); 0 = no effect on that goal; negatives allowed (e.g. 1 h cache TTL costs more on short bursts) |
-| effect_kind | `estimate` / `measured` / `transferred`, either one word for all four goals or a mapping `{cost: measured, quality: estimate, speed: estimate, reliability: estimate}`. `measured` only for a goal that a file in `kb/measurements/<id>/` backs |
+| effect_kind | `estimate` / `measured` / `transferred`, either one word for all four goals or a mapping `{cost: measured, quality: estimate, speed: estimate, reliability: estimate}`. `measured` only for a goal that a file in `kb/measurements/<id>/` backs. Which quantity backs which goal is listed in `kb/tools/check_measurements.py` (`GOAL_METRICS`). A score (`points`) backs `quality`, not `reliability`: that needs a quantity about failures (for example `false_success`, `damaged`, `guarded_steps`), with n >= 3 per arm |
 | observed_on | optional `[model-id, ...]`: concrete models the effect is documented or measured for (from source or measurement file). Never tiers: those live in [`model-tiers.md`](model-tiers.md) |
 | review_after | YYYY-MM-DD (prices/limits ~3 months, techniques ~6-12 months) |
 

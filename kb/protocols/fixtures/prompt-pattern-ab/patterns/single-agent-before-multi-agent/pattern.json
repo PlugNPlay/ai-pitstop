@@ -1,0 +1,60 @@
+{
+ "supports": "single-agent-before-multi-agent",
+ "pack": "service-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "domain subagent",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A one agent, rules of four areas as skills",
+  "files": {
+   "CLAUDE.md": [
+    "service-single.md"
+   ],
+   ".claude/skills/technical-rules/SKILL.md": [
+    "service-technical.skill.head.md",
+    "service-technical.md"
+   ],
+   ".claude/skills/delivery-rules/SKILL.md": [
+    "service-delivery.skill.head.md",
+    "service-delivery.md"
+   ],
+   ".claude/skills/contract-rules/SKILL.md": [
+    "service-contract.skill.head.md",
+    "service-contract.md"
+   ],
+   ".claude/skills/billing-rules/SKILL.md": [
+    "service-billing.skill.head.md",
+    "service-billing.md"
+   ]
+  }
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 4,
+  "label": "B router plus four domain subagents holding the same rules",
+  "files": {
+   "CLAUDE.md": [
+    "service-router.md"
+   ],
+   ".claude/agents/technical-desk.md": [
+    "service-technical.agent.head.md",
+    "service-technical.md"
+   ],
+   ".claude/agents/delivery-desk.md": [
+    "service-delivery.agent.head.md",
+    "service-delivery.md"
+   ],
+   ".claude/agents/contract-desk.md": [
+    "service-contract.agent.head.md",
+    "service-contract.md"
+   ],
+   ".claude/agents/billing-desk.md": [
+    "service-billing.agent.head.md",
+    "service-billing.md"
+   ]
+  }
+ }
+}

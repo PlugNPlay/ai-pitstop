@@ -55,7 +55,7 @@ if mode == 'othertools' and size > 10: tools.append('Write')
 used = {'input_tokens': size, 'output_tokens': 5}
 settings = json.loads(args[args.index('--settings') + 1]); hooked = 'hooks' in settings and mode != 'nohook'
 agents = json.loads(args[args.index('--agents') + 1]) if '--agents' in args else {}
-assert ('Agent' in args[args.index('--tools') + 1]) == bool(agents) and settings['disableClaudeAiConnectors']
+assert ('Agent' in args[args.index('--tools') + 1]) == bool(agents or os.path.isdir('quay')) and settings['disableClaudeAiConnectors']
 skill = pathlib.Path('.claude/skills/daily-run/SKILL.md')
 calls = [{'type': 'tool_use', 'id': 's1', 'name': 'Skill', 'input': {'skill': 'daily-run'}}] if skill.exists() and mode != 'noskill' else []
 print(json.dumps({'type': 'seen', 'skills': 'Skill' in args[args.index('--tools') + 1],
@@ -68,8 +68,22 @@ if hooked and command:
     assert '--include-hook-events' in args
     print(json.dumps({'type': 'system', 'subtype': 'hook_response', 'hook_event': 'Stop'}))
 if hooked and (not command or mode == 'sidetokens'): total['small-1'] = {'inputTokens': 40, 'cacheReadInputTokens': 2, 'outputTokens': 30}
+if 'WebSearch' in args[args.index('--tools') + 1].split(',') and mode != 'nosearches':
+    assert 'WebSearch' in args[args.index('--allowedTools') + 1].split(','); tools.append('WebSearch')
+    wanted = settings['env']['CLAUDE_CODE_WEB_SEARCH_MODEL']
+    small = wanted != 'inherit' and mode != 'ignored' or mode == 'allsmall'
+    side = total.setdefault('small-1' if small else model, {'inputTokens': 0, 'outputTokens': 0})
+    side['inputTokens'] += 9000; side['outputTokens'] += 600; side['webSearchRequests'] = 6
+    if mode == 'mixed' and small: total[model]['webSearchRequests'] = 1
 if mode == 'nousage': total = {}
 cut = mode == 'cutall' or mode == 'cut' and settings.get('env', {}).get('CLAUDE_CODE_MAX_OUTPUT_TOKENS') == '4096'
+if os.path.isdir('quay') and mode != 'nosearcher':
+    small = 'claude-haiku-5-5' if os.path.exists('.claude/agents/Explore.md') and mode != 'samemodel' else model
+    calls = [{'type': 'tool_use', 'id': 't1', 'name': 'Agent', 'input': {'subagent_type': 'Explore'}},
+             {'type': 'tool_use', 'id': 't2', 'name': 'Agent', 'input': {}}, {'type': 'tool_use', 'id': 't3', 'name': 'Bash', 'input': {}}]
+    print(json.dumps({'type': 'assistant', 'parent_tool_use_id': 't1', 'subagent_type': 'Explore', 'message': {'id': 'm2', 'model': small,
+        'usage': used, 'content': [{'type': 'tool_use', 'id': 't4', 'name': 'Read', 'input': {}}]}}))
+    total.setdefault(small, {'inputTokens': 15, 'outputTokens': 9})
 for e in ({'type': 'system', 'subtype': 'init', 'claude_code_version': version, 'tools': tools, 'mcp_servers': servers},
           {'type': 'assistant', 'message': {'id': 'm1', 'model': model, 'usage': used, 'content': calls}},
           {'type': 'result', 'subtype': 'success', 'is_error': cut, 'result': 'exceeded the 4096 output token maximum' if cut else 'done\\nSTATUS: complete', 'total_cost_usd': 0.15 if 'small-1' in total else 0.1,
@@ -187,6 +201,21 @@ def test_run_ended_by_the_output_limit_is_a_result_only_there(run):
     assert p.returncode == 1 and not run.out.exists(), p.stderr
 
 
+def test_web_searches_run_on_the_model_of_the_arm(run):
+    p = run(supports='claude-code-web-search-model')
+    assert p.returncode == 0, p.stderr
+    text = run.out.read_text()
+    assert 'a_web_searches: [6, 6, 6]' in text and 'b_web_searches: [6, 6, 6]' in text and 'side_models: small-1' in text
+    assert 'b_side_tokens: [9000, 9000, 9000]' in text and 'a_check_sources: ' in text and 'hook_runs' not in text
+
+
+@pytest.mark.parametrize('mode, message', [('nosearches', 'no web search in modelUsage'), ('ignored', 'searches ran on fake-1'),
+                                           ('allsmall', 'searches ran on small-1'), ('mixed', 'searches ran on fake-1, small-1')])
+def test_search_model_not_applied_writes_nothing(run, mode, message):
+    p = run(mode, supports='claude-code-web-search-model')
+    assert p.returncode == 1 and message in p.stderr and not run.out.exists()
+
+
 def test_two_servers_may_differ_either_way(run):
     p = run(supports='detailed-tool-descriptions')  # A has the longer descriptions
     assert p.returncode == 0, p.stderr
@@ -198,6 +227,22 @@ def test_subagent_is_offered_in_both_arms(run):
     p = run(supports='mandatory-subagent-delegation-adds-cost')  # the fake checks --agents against --tools
     assert p.returncode == 0 and 'agents_sha256: ' in run.out.read_text(), p.stderr
     assert all('order-desk' in json.loads(l)['agents'] for l in (run.work / 'runs.jsonl').read_text().splitlines())
+
+
+def test_subagent_on_another_model_is_read_from_the_raw_data(run):
+    p = run(supports='claude-code-explore-subagent-model')
+    assert p.returncode == 0, p.stderr
+    y = dict(re.findall(r'^(\w+): (.*)$', run.out.read_text(), re.M))
+    assert (y['a_subagent_model'], y['b_subagent_model']) == ('claude-haiku-5-5', y['model']) and y['side_models'] == 'claude-haiku-5-5'
+    for arm in ('a', 'a2', 'b'):
+        assert [y[f'{arm}_{n}'] for n in ('subagent_starts', 'other_subagent_starts', 'main_tool_calls')] == ['[1, 1, 1]', '[1, 1, 1]', '[3, 3, 3]']
+    nothing_left(run)
+
+
+@pytest.mark.parametrize('mode, message', [('samemodel', 'expected ['), ('nosearcher', 'Explore: 0 starts')])
+def test_subagent_not_as_planned_writes_nothing(run, mode, message):
+    p = run(mode, supports='claude-code-explore-subagent-model')
+    assert p.returncode == 1 and 'variable not applied (subagent Explore' in p.stderr and message in p.stderr and not run.out.exists()
 
 
 @pytest.mark.parametrize('entry, file', [('claude-md-size', 'CLAUDE.md'),
@@ -404,7 +449,7 @@ def with_files(files):
 @pytest.mark.parametrize('change, message', [({'driver_unit': None}, 'driver_unit missing'), ({'metric': 'speed'}, 'unknown metric'),
                                              (with_files({'x.md': ['nope.md']}), 'no such part'),
                                              (with_files({'../x.md': ['daily-run.md']}), 'not a path inside the copy'),
-                                             ({'b': {**PLAIN, 'mcp': 'nope'}}, 'no such MCP server'),
+                                             ({'tools': ['WebFetch']}, 'tools may only name'), ({'b': {**PLAIN, 'mcp': 'nope'}}, 'no such MCP server'),
                                              ({'b': {**PLAIN, 'mcp': '../depot'}}, 'no such MCP server'),
                                              ({'b': {**PLAIN, 'mcp': 'depot', 'search': 'on'}}, 'search must be'),
                                              ({'b': {**PLAIN, 'search': 'false'}}, 'no arm has an MCP server'),

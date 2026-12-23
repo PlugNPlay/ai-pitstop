@@ -1,0 +1,25 @@
+{
+ "supports": "claude-code-explore-subagent-model",
+ "pack": "ferry-code",
+ "metric": "cost_micro_usd",
+ "driver_unit": "search subagent on the session model",
+ "subagent": "Explore",
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "files": {
+   ".claude/agents/Explore.md": [
+    "explore-haiku.md"
+   ]
+  },
+  "subagent_model": "claude-haiku-5-5",
+  "driver": 0,
+  "label": "A code searches go to an own subagent Explore with model haiku"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B code searches go to the built-in Explore, which runs on the session model"
+ }
+}

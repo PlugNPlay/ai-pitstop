@@ -1,0 +1,6 @@
+# laptop of a developer
+[notify.email]
+timeout = 60
+
+[notify.sms]
+timeout = 60

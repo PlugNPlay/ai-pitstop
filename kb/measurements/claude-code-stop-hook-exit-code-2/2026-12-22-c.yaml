@@ -1,0 +1,27 @@
+supports: claude-code-stop-hook-exit-code-2
+protocol: behaviour-probe
+protocol_rev: 38be5ddbc6a3
+date: 2026-12-22
+tool_version: claude-code 2.1.355
+model: claude-opus-5-6
+metric: turns_after_first_stop
+setup: empty temp folder, one short task, no other settings, no MCP servers
+pattern: stop-hook-exit-code
+variable: settings (hooks.Stop.0.hooks.0.command)
+a_label: A failing check in a Stop hook ends with exit code 2
+b_label: B same failing check ends with exit code 1
+a_expected: 1+
+b_expected: 0
+claim_holds: yes
+runs_as_claimed: 6 of 6
+a_runs: [2, 2, 2]
+b_runs: [0, 0, 0]
+control_metric: first_stop_check_failed
+a_control: [1, 1, 1]
+b_control: [1, 1, 1]
+a_hook_runs: [2, 2, 2]
+a_report_complete: [1, 1, 1]
+a_cost_micro_usd: [39819, 39555, 37828]
+b_hook_runs: [1, 1, 1]
+b_report_complete: [0, 0, 0]
+b_cost_micro_usd: [28811, 28378, 28058]

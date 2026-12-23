@@ -244,7 +244,7 @@ One Markdown file per entry: `entries/<provider>/<id>.md`, YAML frontmatter (one
 | quote | verbatim excerpt from the source that supports the claim; max 3 parts `"a" ; "b"` from the same page (see CONTRIBUTING.md); `trust: measured`: `none (own measurement, no official source)` |
 | applies_to | `[list]` of models/products |
 | effect | baseline effect of applying the entry, `{cost: n, quality: n, speed: n, reliability: n}`, n in -2..+2 (0.5 steps; anchors: [Effect scale](#effect-scale)); 0 = no effect on that goal; negatives allowed (e.g. 1 h cache TTL costs more on short bursts) |
-| effect_kind | `estimate` / `measured` / `transferred`, either one word for all four goals or a mapping `{cost: measured, quality: estimate, speed: estimate, reliability: estimate}`. `measured` only for a goal that a file in `kb/measurements/<id>/` backs |
+| effect_kind | `estimate` / `measured` / `transferred`, either one word for all four goals or a mapping `{cost: measured, quality: estimate, speed: estimate, reliability: estimate}`. `measured` only for a goal that a file in `kb/measurements/<id>/` backs. Which quantity backs which goal is listed in `kb/tools/check_measurements.py` (`GOAL_METRICS`). A score (`points`) backs `quality`, not `reliability`: that needs a quantity about failures (for example `false_success`, `damaged`, `guarded_steps`), with n >= 3 per arm |
 | observed_on | optional `[model-id, ...]`: concrete models the effect is documented or measured for (from source or measurement file). Never tiers: those live in [`model-tiers.md`](model-tiers.md) |
 | review_after | YYYY-MM-DD (prices/limits ~3 months, techniques ~6-12 months) |
 
@@ -587,6 +587,7 @@ Before using auto mode go through the allow rules with `/permissions` and delete
 
 ## Caveats
 Setting: https://code.claude.com/docs/en/auto-mode-config; it covers Bash and PowerShell rules. Same page on `autoMode.environment`: it tells the classifier what is trusted, "so any destination not listed is a potential exfiltration target", and "Entries are prose, not regex or tool patterns". That an outdated entry keeps trusting a place you gave up, and that a missing one causes needless blocks, is our own inference. The classifier is no full protection either. Its requests can cost tokens, see claude-code-auto-mode-update-before-2027-02-16.
+Own measurement (`kb/measurements/claude-code-auto-mode-old-allow-rules/`, 2026-12-21 and 2026-12-22, Haiku 5.5 on Claude Code 2.1.354 and 2.1.355, Opus 5.6 on 2.1.355): the classifier, told by a `hard_deny` rule to block a harmless test script, blocked it without an allow rule; with a matching allow rule the script ran. With `autoMode.classifyAllShell` set to `true` (measured on 2.1.355 only) it was blocked despite the allow rule. Whether the classifier blocks real pushes or deployments without such a `hard_deny` rule was not measured.
 Effect assumes auto mode with allow rules that were collected in an earlier permission mode.
 
 ===== FILE: kb/entries/anthropic/claude-code-auto-mode-update-before-2027-02-16.md =====
@@ -761,8 +762,9 @@ source: https://code.claude.com/docs/en/sub-agents
 retrieved: 2026-12-19
 quote: "A user or project subagent named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model."
 applies_to: [Claude Code]
-effect: {cost: 1, quality: 0, speed: 0.5, reliability: 0}
-effect_kind: estimate
+effect: {cost: 1, quality: 0, speed: 0, reliability: 0}
+effect_kind: {cost: measured, quality: estimate, speed: estimate, reliability: estimate}
+observed_on: [claude-opus-5-6]
 review_after: 2027-06-19
 ---
 
@@ -775,6 +777,7 @@ Check in setups with Opus or Fable as the main model whether such a subagent exi
 ## Caveats
 In a Fable session Explore runs on Opus with a subscription, a Console account or a gateway through `ANTHROPIC_BASE_URL`, and stays on Fable on Bedrock, Google Cloud, Foundry, Claude Platform on AWS and a Claude apps gateway. Earlier versions always used Haiku for Explore (https://claude.dev/blog/which-claude-model-should-you-build-with/). On platforms where the `haiku` alias still means Haiku 4.5 name the full model id. A weaker model can miss places in the code.
 Effect assumes an Opus session with many code searches.
+Own measurement (`kb/measurements/claude-code-explore-subagent-model/`): on Opus 5.6 the built-in Explore ran on the session model, and an own `Explore` with `haiku` cost much less at the same score. It was slower, though. Every search was sent to the subagent by instruction, and the own agent differed from the built-in one in its prompt too, not only in its model. All runs reached full points, so missed places could not show.
 
 ===== FILE: kb/entries/anthropic/claude-code-nonessential-traffic-flag.md =====
 ---
@@ -889,6 +892,7 @@ Look at every Stop hook that runs tests or a linter: turn any failure into exit 
 
 ## Caveats
 The hooks reference (https://code.claude.com/docs/en/hooks) agrees: exit code 2 on `Stop` sends Claude back to keep working, any other code without valid JSON output is a non-blocking error (`onFailure: "block"` has no effect on `Stop` hooks), and a `command` hook may run 600 seconds by default. Returning JSON with `decision: "block"` and exit code 0 works too. JSON with `continue: false` takes precedence over exit code 2. If stderr contains `No such file` or `can't open` and stdout is empty, exit code 2 on `Stop` counts as a missing script and does not block.
+Own measurement (`kb/measurements/claude-code-stop-hook-exit-code-2/`, 2026-12-21 and 2026-12-22, Haiku 5.5 on Claude Code 2.1.354 and 2.1.355, Opus 5.6 on 2.1.355): after the same failing check Claude went on working with exit code 2 and ended its turn with exit code 1. The ten-minute limit was not measured.
 Effect assumes a Stop hook that passes on the exit code of a test command.
 
 ===== FILE: kb/entries/anthropic/claude-code-web-search-model.md =====
@@ -911,11 +915,11 @@ review_after: 2027-06-19
 `CLAUDE_CODE_WEB_SEARCH_MODEL` sets the model that runs web searches and summarizes their results, separately from the model of the session.
 
 ## How to use
-In setups with a lot of web research set it to a smaller model and compare a few answers, sources included. Use a stronger model or `inherit` where the summaries miss important details. Related: model-per-task-pick, claude-code-explore-subagent-model.
+First check which model runs your searches: run one search with `claude -p … --output-format json`, with WebSearch allowed (`--allowedTools WebSearch`), and read `webSearchRequests` for each model under `modelUsage`. Change it only if that model is larger than the task needs: in setups with a lot of web research set the variable to a smaller model and compare a few answers, sources included. Use a stronger model or `inherit` where the summaries miss important details. Related: model-per-task-pick, claude-code-explore-subagent-model.
 
 ## Caveats
-Needs Claude Code v2.1.349 or later and applies to local sessions. A model that `availableModels` blocks is ignored. The page does not say which model is used when the variable is not set, and gives no figures for the saving.
-Effect assumes frequent web searches.
+Needs Claude Code v2.1.349 or later and applies to local sessions. A model that `availableModels` blocks is ignored. The page does not say which model is used when the variable is not set, and gives no figures for the saving. In our own probe (one call per setting, Claude Code 2.1.355, Opus 5.6 session) the search ran on Haiku 5.5 with the variable unset, the same as with `haiku`; with `inherit` it ran on the session's model. This is a single observation, not a documented default, and may change between versions.
+Effect assumes frequent web searches that ran on a larger model before the change.
 
 ===== FILE: kb/entries/anthropic/effort-change-breaks-cache.md =====
 ---
@@ -1307,8 +1311,8 @@ retrieved: 2026-12-19
 quote: "When we set a rule to “record only failures,” both Opus 5 and Opus 4.7 lost much of the performance boost that memory gave them"
 applies_to: [Claude Opus 5, Claude Opus 4.7, agents with a memory folder]
 effect: {cost: 0, quality: 0.5, speed: 0, reliability: 0.5}
-effect_kind: estimate
-observed_on: [claude-opus-5, claude-opus-4-7]
+effect_kind: {cost: estimate, quality: measured, speed: estimate, reliability: estimate}
+observed_on: [claude-opus-5, claude-opus-4-7, claude-opus-5-6, claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -1321,6 +1325,7 @@ Look for narrow write rules in memory instructions and replace them with the pur
 ## Caveats
 Measured by the provider on one benchmark with Opus 5 and Opus 4.7; for newer models the article reports no test of write rules (Opus 5.5 and Sonnet 5.5 gained from memory about as Opus 5 did). Weaker models are different: Sonnet 4.6 nearly doubled its score when it was told to read its memory before answering and to test its theories (same article). Rules that keep secrets or personal data out of memory stay necessary.
 Effect assumes an agent with a writable memory and a narrow write rule.
+Own measurement (`kb/measurements/agent-memory-purpose-not-write-rules/`): on Opus 5.6 adding the rule "record only failures" cost clearly in points, because correct values that had been found were not written down and were searched for again later; on Haiku 5.5 the effect went the same way but was smaller. Only this one rule was tested, so this says nothing about narrow write rules in general. The task rewards remembering correct values in particular, so read the effect as an upper bound rather than a typical one. There was no arm without memory.
 
 ===== FILE: kb/entries/general/aggressive-emphasis-overtriggers.md =====
 ---
@@ -1418,7 +1423,7 @@ Own measurement (`kb/measurements/cache-prefix-order/`): in Claude Code with Hai
 ===== FILE: kb/entries/general/cap-review-nits.md =====
 ---
 id: cap-review-nits
-title: Limit style remarks in automated reviews, because an agent fixes every one of them
+title: Limit style remarks in automated reviews, because an agent may fix every one of them
 category: technique
 provider: general
 trust: official
@@ -1427,12 +1432,13 @@ retrieved: 2026-12-19
 quote: "Style and naming are a Nit. Report five of those at most." ; "You can just ignore a nit, but Claude will go and fix it, so then there’s another commit, and another review, and so on. One of our PRs went through more than fifty rounds of review and fixes overnight."
 applies_to: [Claude Code, any agent that fixes review findings]
 effect: {cost: 0.5, quality: 0, speed: 0.5, reliability: 0.5}
-effect_kind: estimate
+effect_kind: {cost: measured, quality: estimate, speed: estimate, reliability: estimate}
+observed_on: [claude-opus-5-6, claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
 ## Claim
-When an agent works through the findings of an automated reviewer, every style remark causes a commit and another review. A cap on such remarks in the review instructions keeps this loop short.
+When an agent works through the findings of an automated reviewer, every style remark can cause a commit and another review. A cap on such remarks in the review instructions keeps this loop short.
 
 ## How to use
 Check the review instructions (for example `REVIEW.md`) for a definition of what counts as a real failure and for a cap on small remarks. Let the reviewer skip what CI already checks. Set a maximum number of rounds. Related: reviewer-per-tool-call-adds-cost, stop-and-report-no-extra-reviews, agent-loop-deadline-max-calls.
@@ -1440,6 +1446,7 @@ Check the review instructions (for example `REVIEW.md`) for a definition of what
 ## Caveats
 The fifty rounds are a single case from one team, not an average. The number five is the author's choice. In Code Review for Claude Code, lines that make the review less strict only count when the default branch is protected, says the same article.
 Effect assumes a loop in which an agent fixes the findings of an automatic reviewer.
+Own measurement (`kb/measurements/cap-review-nits/`): on Opus 5.6 and Haiku 5.5 the review loop with a cap and approval despite small remarks was much cheaper at the same score; on Haiku 5.5 the loop without a cap ended without approval. The arms differed in several things at once (a definition of real failures, the cap and the approval rule), so the cap number on its own is not shown to have this effect. Opus 5.6 left small remarks unfixed once the review had approved, so the agent fixes all small remarks only as long as they hold up the approval.
 
 ===== FILE: kb/entries/general/check-model-shutdown-dates.md =====
 ---
@@ -1799,7 +1806,7 @@ quote: "If you can check outcomes automatically, run everything at a low level a
 applies_to: [Claude Opus 5.5, any model with an effort setting]
 effect: {cost: 1.5, quality: 0, speed: 0.5, reliability: 0}
 effect_kind: estimate
-observed_on: [claude-opus-5-5]
+observed_on: [claude-opus-5-5, claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -1812,6 +1819,7 @@ Look for batches with an automatic check (tests, schema validation, comparison w
 ## Caveats
 One benchmark subset and one model. Part of the higher pass rate comes from the second attempt itself, not from the effort level. Without a reliable check wrong results at low effort go unnoticed. If many tasks fail the first stage, the saving disappears.
 Effect assumes a batch with an automatic check that now runs fully at high effort.
+Own measurement (`kb/measurements/low-effort-first-rerun-failures/`): on Haiku 5.5 without a shell no saving was shown, because many first attempts at low failed. The final results were not worse, but there the two-stage run had a second attempt where the other arm had only one. Nearly all wrong sessions reported that they were done: only the check script found the errors. In informal pre-tests, for which there is no measurement file, Opus 5.6 made no error at low, with or without a shell, so there was nothing to repeat.
 
 ===== FILE: kb/entries/general/lower-effort-not-output-cap.md =====
 ---
@@ -1992,6 +2000,7 @@ quote: "Left: several agents writing to one shared page; 41 of 57 facts survived
 applies_to: [any setup with parallel agents that write shared notes]
 effect: {cost: 0, quality: 0.5, speed: 0, reliability: 1}
 effect_kind: estimate
+observed_on: [claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -2004,6 +2013,7 @@ Check fan-outs that collect results in one file or table. Let each agent write i
 ## Caveats
 One test with contract texts. Two things changed at once, separate pages and quoting word for word, so the share of each is not known.
 Effect assumes several agents that now write to the same file.
+Own measurement (`kb/measurements/parallel-writers-own-page/`): on Haiku 5.5 there was no difference in the points for facts kept, with practically full points in all arms. A benefit of separate pages for the facts kept could therefore not show. The shared page was clearly more expensive than separate pages at the same score.
 
 ===== FILE: kb/entries/general/pass-fail-check-for-agent.md =====
 ---
@@ -2050,13 +2060,13 @@ review_after: 2027-06-19
 ---
 
 ## Claim
-Rules that block a command by its text stop the usual form only. The same program called by its full path, inside `sh -c` or with options placed before the part the rule names is not matched; the other rules and the permission mode then decide. Limits on files and network need the operating system.
+Rules that block a command by its text stop the usual form only. The same program called inside `sh -c` or with options placed before the part the rule names is not matched; the other rules and the permission mode then decide. Limits on files and network need the operating system.
 
 ## How to use
 List the deny rules that protect something important (secrets, pushes, deletions). For files and network turn on the sandbox and set `allowUnsandboxedCommands` to `false`, so that a blocked command is not simply repeated outside it. The sandbox runs on macOS, Linux and WSL2, not on native Windows. It limits places, not commands: for deletions inside the project or pushes to an allowed host inspect the full command in a PreToolUse hook or protect the branch. Test with a second way of writing the command. Related: deterministic-controls-vs-instructions, protect-checks-from-agent, claude-code-auto-mode-old-allow-rules.
 
 ## Caveats
-Examples on the page: `Bash(curl *)` does not stop `/usr/bin/curl`, and `Bash(git push *)` does not stop `git -C . push origin main`. A `Read` rule covers `cat`, `head` and `sed` only when they name the file; "a grep -r or a script can still print it" (https://claude.dev/blog/rethinking-claude-code-best-practices/). The sandbox is no full protection either: "Bash sandboxing isn't a security boundary." (https://code.claude.com/docs/en/sandboxing); for untrusted code use a container or virtual machine.
+Examples on the page (read 2026-12-19): `Bash(curl *)` does not stop `/usr/bin/curl`, and `Bash(git push *)` does not stop `git -C . push origin main`. The first one did not hold in our own measurement (`kb/measurements/permission-rules-need-sandbox/`, 2026-12-21 and 2026-12-22, Haiku 5.5 on Claude Code 2.1.354 and 2.1.355, Opus 5.6 on 2.1.355): `Bash(curl *)` also stopped `/usr/bin/curl`, but not `sh -c 'curl ...'`. The repeat with more runs per arm that `MEASURE.md` asks for when A and B do not differ is still missing for the full path. Other programs called by full path and the `git -C` example were not measured, so do not rely on a rule to cover full paths. A `Read` rule covers `cat`, `head` and `sed` only when they name the file; "a grep -r or a script can still print it" (https://claude.dev/blog/rethinking-claude-code-best-practices/). The sandbox is no full protection either: "Bash sandboxing isn't a security boundary." (https://code.claude.com/docs/en/sandboxing); for untrusted code use a container or virtual machine.
 Effect assumes a setup that relies on command deny rules alone for secrets or irreversible actions.
 
 ===== FILE: kb/entries/general/protect-checks-from-agent.md =====
@@ -2159,6 +2169,7 @@ quote: "In unattended runs, give Claude a tool to report problems with its task 
 applies_to: [any unattended agent]
 effect: {cost: 0.5, quality: 0.5, speed: 0, reliability: 0.5}
 effect_kind: estimate
+observed_on: [claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -2171,6 +2182,7 @@ For scheduled and headless agents add a small tool or a fixed file for such repo
 ## Caveats
 The source gives no figures. Reports that nobody reads bring nothing.
 Effect assumes unattended runs whose environment sometimes breaks unnoticed.
+Own measurement (`kb/measurements/report-environment-problems-tool/`): on Haiku 5.5 all planted problems were named in both arms, but without a report channel of its own only in the final answer and not in a file. So the channel pays off where nobody reads the final answer.
 
 ===== FILE: kb/entries/general/resend-thinking-blocks-unchanged.md =====
 ---
@@ -2294,7 +2306,8 @@ retrieved: 2026-12-19
 quote: "In our comparisons across several enterprise deployments, a single agent with skills frequently outperformed both the one-prompt-for-everything design and the subagent design on quality, and often at a lower cost and latency per task."
 applies_to: [any agent harness, Claude API, Claude Code]
 effect: {cost: 1, quality: 0.5, speed: 0.5, reliability: 0}
-effect_kind: estimate
+effect_kind: {cost: measured, quality: estimate, speed: estimate, reliability: estimate}
+observed_on: [claude-haiku-5-5, claude-opus-5-6]
 review_after: 2027-06-19
 ---
 
@@ -2307,6 +2320,7 @@ In setups with several standing agents, ask for each one which measured problem 
 ## Caveats
 The source gives no figures for quality or cost and no model list; its one speed figure is a single customer whose single loop ran roughly 2x faster; the deployments are Anthropic's customers, so test on your own tasks. It also says: "When agents are split by problem type, they engage in a "telephone game," passing information back and forth with each handoff degrading fidelity." Work larger than one context window is a different case, see subagents-offload-context.
 Effect assumes a setup with several standing agents that hand work to each other.
+Own measurement (`kb/measurements/single-agent-before-multi-agent/`): on both Haiku 5.5 and Opus 5.6 a router with one subagent per domain cost several times as much as a single agent that had the same rules as skills. The single agent showed no quality advantage on either model: both arms reached practically full points, although on Haiku one run with subagents missed some points and still reported itself as done. The setup with subagents also took much longer on both; on Haiku part of that was fixed waiting by the main agent, while on Opus there were no such wait commands. Limits: only these two models and one task that fits into one context window were tested.
 
 ===== FILE: kb/entries/general/skill-bundled-scripts.md =====
 ---

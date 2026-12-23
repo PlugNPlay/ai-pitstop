@@ -1,0 +1,36 @@
+CONTRACT C-391
+Staff canteen
+between Tillbrook Yard Offices (customer) and Saltgrove Kitchens (contractor)
+
+1. Meals
+The contractor cooks one hot lunch with two choices on every working day and serves it in the canteen of building B. One of the choices is without meat.
+
+2. Price of a meal
+The customer pays EUR 7.35 per meal and at least 140 meals per day. Drinks are sold by the contractor on its own account.
+
+3. Changes of an order
+The number of meals for a day can be changed until 09:30 on the working day before. The contractor confirms a change within 2 hours.
+
+4. Late meals
+If lunch is served more than 25 minutes late, the price of these meals is reduced by 20 percent.
+
+5. Statement and payment
+The contractor sends one statement per month. It is paid within 14 days after the end of the month.
+
+6. Food prices
+The price of a meal may go up by at most 4.2 percent a year, and only if the food index has risen by more than 5 points.
+
+7. Persons in charge
+Notices to the contractor go to Edda Vasquez-Lind, menu office, first floor of building B.
+
+8. Term
+The contract is valid from 16 August 2027 to 31 July 2029. The canteen is closed between Christmas and New Year.
+
+9. Extension
+It can be extended once by 2 years, if at least 70 percent of the guests were satisfied in the last guest survey.
+
+10. Notice
+Both sides may give 10 weeks' notice, to 31 July or to 31 December, by letter or fax.
+
+11. Liability
+The contractor is liable for illness caused by its food up to EUR 5,000,000. A case has to be reported within 48 hours.

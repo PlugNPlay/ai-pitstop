@@ -1,0 +1,20 @@
+{
+ "supports": "low-effort-first-rerun-failures",
+ "pack": "task-batch",
+ "metric": "cost_micro_usd",
+ "driver_unit": "effort step of the first attempt",
+ "items": ["01", "02", "03", "06", "07", "08", "13", "14", "15"],
+ "only_tools": "Read,Write,Edit,Glob,Grep",
+ "a": {
+  "text": "a.md",
+  "effort": "low>high",
+  "driver": 0,
+  "label": "A 9 jobs without a shell, all at effort low, those that fail the check again at high"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "high",
+  "driver": 2,
+  "label": "B the same 9 jobs without a shell, all at effort high once"
+ }
+}

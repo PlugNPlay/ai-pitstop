@@ -10,6 +10,7 @@ quote: "Left: several agents writing to one shared page; 41 of 57 facts survived
 applies_to: [any setup with parallel agents that write shared notes]
 effect: {cost: 0, quality: 0.5, speed: 0, reliability: 1}
 effect_kind: estimate
+observed_on: [claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -22,3 +23,4 @@ Check fan-outs that collect results in one file or table. Let each agent write i
 ## Caveats
 One test with contract texts. Two things changed at once, separate pages and quoting word for word, so the share of each is not known.
 Effect assumes several agents that now write to the same file.
+Own measurement (`kb/measurements/parallel-writers-own-page/`): on Haiku 5.5 there was no difference in the points for facts kept, with practically full points in all arms. A benefit of separate pages for the facts kept could therefore not show. The shared page was clearly more expensive than separate pages at the same score.

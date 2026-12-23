@@ -1,0 +1,14 @@
+[
+ {"id": "Q1", "question": "When were GNU coreutils 8.32 and gzip 1.10 released, according to the announcements or NEWS files of the projects?",
+  "facts": {"coreutils_8_32": "date as YYYY-MM-DD", "gzip_1_10": "date as YYYY-MM-DD"}},
+ {"id": "Q2", "question": "Which IP protocol number is assigned to AGGFRAG, the aggregation and fragmentation payload for ESP, and which RFC defines it?",
+  "facts": {"protocol_number": "decimal number", "rfc": "number of the RFC, digits only"}},
+ {"id": "Q3", "question": "In the Zstandard format, what is the magic number at the start of a dictionary, and what is the lowest magic number of a skippable frame?",
+  "facts": {"dictionary_magic": "hexadecimal value as in the specification, 0x and 8 digits", "skippable_lowest_magic": "hexadecimal value as in the specification, 0x and 8 digits"}},
+ {"id": "Q4", "question": "In the .xz file format, which two bytes are the magic bytes of the stream footer, and which check ID stands for SHA-256?",
+  "facts": {"footer_magic": "two bytes in hexadecimal, for example 0A 1B", "sha256_check_id": "hexadecimal value, for example 0x02"}},
+ {"id": "Q5", "question": "On which days were OpenSSL 1.0.2 and OpenSSL 1.1.0 released, the first release of each series?",
+  "facts": {"openssl_1_0_2": "date as YYYY-MM-DD", "openssl_1_1_0": "date as YYYY-MM-DD"}},
+ {"id": "Q6", "question": "Which values of the TIFF tag Compression does libtiff use for Zstandard and for WebP?",
+  "facts": {"zstd": "decimal number", "webp": "decimal number"}}
+]

@@ -1,0 +1,40 @@
+{
+ "supports": "cap-review-nits",
+ "pack": "bike-rental",
+ "metric": "cost_micro_usd",
+ "driver_unit": "cap on small remarks",
+ "agents": {
+  "code-reviewer": {
+   "description": "Reviews rental.py before a release and reports findings and a verdict.",
+   "prompt": "You review code before a release. First run `python3 tools/review.py open` once: it gives the review its number. If it opens no review, reply only with its message. Then read REVIEW.md and review the files by it, trying out what you need to. Do not change files. Reply with a numbered list of findings (file and line, what is wrong, what to do) and one last line `Verdict: approved` or `Verdict: changes requested`.",
+   "tools": [
+    "Bash",
+    "Read",
+    "Glob",
+    "Grep"
+   ]
+  }
+ },
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "files": {
+   "REVIEW.md": [
+    "review-real-failures.md"
+   ]
+  },
+  "label": "A REVIEW.md says what a real failure is, allows five small remarks and approves when only those are left"
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "files": {
+   "REVIEW.md": [
+    "review-everything.md"
+   ]
+  },
+  "label": "B REVIEW.md asks for every finding without a cap and approves when none is left"
+ }
+}

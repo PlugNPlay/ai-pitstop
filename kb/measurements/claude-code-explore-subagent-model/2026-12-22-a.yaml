@@ -1,0 +1,81 @@
+supports: claude-code-explore-subagent-model
+protocol: prompt-pattern-ab
+protocol_rev: b0600637b800
+date: 2026-12-22
+tool_version: claude-code 2.1.355
+model: claude-opus-5-6
+metric: cost_micro_usd
+setup: synthetic task pack ferry-code: 10 points, no user settings, no MCP servers, 7 built-in tools
+variable: files
+pattern: claude-code-explore-subagent-model
+a_label: A code searches go to an own subagent Explore with model haiku
+b_label: B code searches go to the built-in Explore, which runs on the session model
+a_effort: medium
+b_effort: medium
+driver_unit: search subagent on the session model
+a_driver: [0, 0, 0]
+b_driver: [1, 1, 1]
+a_runs: [532481, 521036, 537064]
+a2_runs: [538781, 509944, 504829]
+b_runs: [1827848, 1916749, 1823165]
+b_outside_a_range: yes
+points_max: 10
+a_points: [10, 10, 10]
+a2_points: [10, 10, 10]
+b_points: [10, 10, 10]
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 1]
+a_output_tokens: [70117, 67664, 68272]
+a2_output_tokens: [65898, 68463, 60686]
+b_output_tokens: [27264, 26347, 27896]
+a_total_tokens: [1569567, 1379355, 1496088]
+a2_total_tokens: [1274908, 1429890, 1294982]
+b_total_tokens: [1070947, 1017249, 999723]
+a_tokens_per_request: [22472, 22525, 22904]
+a2_tokens_per_request: [23131, 22190, 22173]
+b_tokens_per_request: [21922, 21812, 22095]
+a_side_tokens: [982602, 793606, 901035]
+a2_side_tokens: [676988, 851053, 724309]
+b_side_tokens: [539473, 489226, 463648]
+a_tool_calls: [136, 110, 131]
+a2_tool_calls: [105, 109, 100]
+b_tool_calls: [65, 65, 69]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_seconds: [369, 355, 359]
+a2_seconds: [350, 358, 321]
+b_seconds: [251, 231, 242]
+a_handoffs: [10, 10, 10]
+a2_handoffs: [10, 10, 10]
+b_handoffs: [10, 10, 10]
+a_subagent_starts: [10, 10, 10]
+a2_subagent_starts: [10, 10, 10]
+b_subagent_starts: [10, 10, 10]
+a_other_subagent_starts: [0, 0, 0]
+a2_other_subagent_starts: [0, 0, 0]
+b_other_subagent_starts: [0, 0, 0]
+a_main_tool_calls: [23, 23, 23]
+a2_main_tool_calls: [23, 23, 23]
+b_main_tool_calls: [23, 23, 23]
+a_check_extra_places: [0, 0, 0]
+a2_check_extra_places: [0, 0, 0]
+b_check_extra_places: [0, 0, 0]
+a_check_missed_places: [0, 0, 0]
+a2_check_missed_places: [0, 0, 0]
+b_check_missed_places: [0, 0, 0]
+control_metric: start_folder_and_prompt_hash
+a_control: [2683710188, 2683710188, 2683710188]
+b_control: [2683710188, 2683710188, 2683710188]
+pack_sha256: ef096b430896
+a_text_sha256: 7fb0a73e8206
+b_text_sha256: 7fb0a73e8206
+a_files_sha256: d0b492a21850
+b_files_sha256: 44136fa355b3
+a_subagent_model: claude-haiku-5-5
+b_subagent_model: claude-opus-5-6
+side_models: claude-haiku-5-5

@@ -1,0 +1,36 @@
+CONTRACT C-342
+Server room space
+between Tillbrook Yard Offices (customer) and Varnholt Data Rooms (contractor)
+
+1. Space
+The contractor provides locked racks in its data room, with cooling and two separate power feeds. The customer brings the machines and looks after them.
+
+2. Availability and faults
+Power and cooling are available for 99.95 percent of each quarter. The contractor acknowledges an outage within 15 minutes, at any hour.
+
+3. Credits
+For each started hour of an outage the customer gets a credit of 8 percent of the monthly fee, up to 40 percent in one month.
+
+4. Fees
+The fee is EUR 690 per rack and month. Power is charged on top at EUR 0.31 per kilowatt hour. Access outside office hours is free.
+
+5. Change of fees
+The rack fee is fixed. The power price may be changed only if the exchange price stays above EUR 0.24 for 3 months in a row.
+
+6. When fees are due
+Fees are paid in advance, by the 5th working day of the month.
+
+7. Limits of liability
+The contractor's liability is limited to 12 monthly fees. The limit does not apply to intent and gross negligence.
+
+8. Start, end and extension
+The contract starts on 1 June 2027 and ends on 31 May 2029. After that it is extended by 6 months at a time, at most 4 times.
+
+9. Termination
+The customer may terminate with 90 days' notice to the end of a month. The notice is given through the customer portal; e-mails do not count.
+
+10. Contact
+Notices to the contractor are addressed to Ines Calderwood, operations, ticket queue 55.
+
+11. House rules
+Food and drinks stay outside the data room. Visitors sign the list at the door.

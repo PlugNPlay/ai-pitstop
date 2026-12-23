@@ -1,0 +1,21 @@
+{
+ "supports": "claude-code-web-search-model",
+ "pack": "reference-desk",
+ "metric": "cost_micro_usd",
+ "driver_unit": "searches run by the model of the session (1 = yes)",
+ "tools": ["WebSearch"],
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 0,
+  "label": "A web searches run on the small model (CLAUDE_CODE_WEB_SEARCH_MODEL=haiku)",
+  "settings": {"env": {"CLAUDE_CODE_WEB_SEARCH_MODEL": "haiku"}}
+ },
+ "b": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "label": "B web searches run on the model of the session (CLAUDE_CODE_WEB_SEARCH_MODEL=inherit)",
+  "settings": {"env": {"CLAUDE_CODE_WEB_SEARCH_MODEL": "inherit"}}
+ }
+}

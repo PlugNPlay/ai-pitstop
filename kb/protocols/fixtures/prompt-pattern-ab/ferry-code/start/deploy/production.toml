@@ -1,0 +1,22 @@
+include = ["gateways.toml"]
+
+[bookings]
+page_size = 100
+
+[crews]
+max_weekly_hours = 60
+
+[fares]
+winter_relief = 20
+
+[jobs]
+disabled = ["reports.occupancy"]
+
+[notify.email]
+timeout = 10
+
+[notify.sms]
+timeout = 8
+
+[vehicles]
+max_height_m = 4.4

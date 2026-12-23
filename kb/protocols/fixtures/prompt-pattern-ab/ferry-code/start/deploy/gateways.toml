@@ -1,0 +1,7 @@
+# agreed with the gateway operators, the same for every site
+[notify.push]
+timeout = 4
+
+[notify.sms]
+timeout = 9
+sender = "QUAYLINE"

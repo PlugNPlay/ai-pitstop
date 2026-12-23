@@ -5,6 +5,7 @@ Which protocol fits an entry: `grep -l '<entry id>' kb/protocols/*.md` (from the
 
 | protocol | measures |
 |---|---|
+| [behaviour-probe](behaviour-probe.md) | yes/no: does Claude Code behave as claimed (exit code of a Stop hook, deny rule against other forms of a command, allow rule in auto mode) |
 | [cache-break-ab](cache-break-ab.md) | prompt tokens processed again in round 2 of a Claude Code session after one change (model, effort, tools, MCP server, place of a changed line) |
 | [claude-code-ctx-flag-ab](claude-code-ctx-flag-ab.md) | context tokens added/saved by one Claude Code setting |
 | [gemini-api-ab](gemini-api-ab.md) | cached tokens, distinct sampled answers or thought tokens of Gemini API requests that differ in one request field |

@@ -1,0 +1,36 @@
+CONTRACT C-405
+Storage of paper files
+between Tillbrook Yard Offices (customer) and Dunmarrow Archives (contractor)
+
+1. Storage
+The contractor stores the customer's boxes in a dry vault. Each box carries a number, and the contractor keeps the list of numbers.
+
+2. Storage fee
+The fee is EUR 2.15 per box and month for the first 1,800 boxes and EUR 1.70 for every box above that.
+
+3. Term
+The contract lasts from 1 October 2027 to 30 September 2037.
+
+4. Fetching a file
+A file is delivered within 24 hours of the order. An urgent file is delivered within 3 hours for an extra EUR 38.
+
+5. Payment
+The fee is invoiced every half-year and paid within 28 days.
+
+6. Lost boxes
+For each lost box the contractor pays EUR 500. The amount is doubled if the box carries a red label.
+
+7. Fire and water
+For damage by fire or water the contractor is liable for up to EUR 800 per box and EUR 400,000 per event.
+
+8. Review of the fee
+The fee may be raised every 3 years by at most 6 percent, for the first time on 1 October 2030.
+
+9. Termination
+The contract can be terminated with 12 months' notice to 30 September, for the first time in 2032. The notice must reach the contractor by courier.
+
+10. Return of the boxes
+When the contract ends, the contractor returns all boxes within 40 days, unless the customer orders their destruction in writing by 30 June 2037.
+
+11. Notices
+The contractor receives notices through Ruben Achterberg, vault reception, extension 730.

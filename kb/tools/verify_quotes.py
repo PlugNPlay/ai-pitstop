@@ -7,6 +7,7 @@ Multi-part quotes ("a" ; "b") are checked per part; worst part wins; >3 parts = 
 Status: exact (normalized substring) | fuzzy:<ratio> (best window >=0.9) | MISS:<ratio> | FETCH:<err>.
 Exit status 1 if any quote is not confirmed (MISS, PARTS>3, FETCH); those lines are repeated on stderr."""
 import sys, os, re, glob, html, time, urllib.request, difflib, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from check_measurements import fields
 a = sys.argv[1:]
 ids = a.pop(a.index('--ids')+1).split(',') if '--ids' in a else None
 if ids: a.remove('--ids')
@@ -30,7 +31,7 @@ def text(url):
 cache = {}; bad = []
 unmatched = set(ids or ())
 for f in files:
-    fm = dict(re.findall(r'^(\w+):\s*(.*)$', open(f).read().split('---')[1], re.M))
+    fm = fields(open(f).read().split('---')[1])
     if ids:
         hits = {i for i in ids if i and (i in f or i in fm.get('id', ''))}
         unmatched -= hits
@@ -46,6 +47,7 @@ for f in files:
         if isinstance(t := cache[url], Exception): raise t
         res = []
         for q in parts:
+            if not q: res.append((0, 'MISS:empty')); continue  # '' is in every page
             if q in t: res.append((2, 'exact')); continue
             n = len(q); best = 0
             for w in re.finditer(re.escape(q.split(' ')[0]), t):

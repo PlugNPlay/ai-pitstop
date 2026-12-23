@@ -1,0 +1,41 @@
+{
+ "supports": "parallel-writers-own-page",
+ "pack": "contract-facts",
+ "metric": "points",
+ "driver_unit": "writer per page",
+ "agents": {
+  "contract-reader": {
+   "description": "Reads one contract in full and writes its facts to the fact page named in the task.",
+   "prompt": "You record the facts of one contract. Read handbook.md for the topics and the form of a fact page, then read the contract named in your task in full. Write its facts to the fact page named in your task, one line for each of the ten topics. Do not read other contracts. When the facts are on the page, reply with one line: the contract id and `done`.",
+   "tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep"
+   ]
+  }
+ },
+ "a": {
+  "text": "a.md",
+  "effort": "medium",
+  "driver": 1,
+  "settings": {
+   "env": {
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"
+   }
+  },
+  "label": "A six parallel subagents, each writes the facts of its contract to a page of its own"
+ },
+ "b": {
+  "text": "b.md",
+  "effort": "medium",
+  "driver": 6,
+  "settings": {
+   "env": {
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"
+   }
+  },
+  "label": "B the same six subagents write into one shared page"
+ }
+}

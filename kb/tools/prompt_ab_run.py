@@ -5,6 +5,10 @@ the same texts in other files, an MCP server or tool search off).
 Scores each copy with the pack's check.py, then calls prompt_ab_report.py. Stdlib only.
 usage: CLAUDE_BIN=claude python3 -I prompt_ab_run.py --supports ID --protocol prompt-pattern-ab --date YYYY-MM-DD
          --work NEWDIR --out FILE --model MODEL [--pattern NAME] [--n 3] [--max-cost USD] [--setup TEXT] [--note TEXT]
+       ... --try EFFORT [--items all|01,02]   calibration: only the jobs of a batch, n times each at one effort, no report
+A pack with a folder items/ is a batch: every job in it is a session of its own, and one run of an arm is the whole batch.
+Effort "low>high" = all jobs at low, then those that fail check.py again at high, each in a fresh copy. The same failed
+jobs are also repeated at the first level ("same" in the raw data): it separates a second attempt from more effort.
 --pattern = folder in kb/protocols/fixtures/prompt-pattern-ab/patterns/ (default: the entry id).
 Env PROMPTAB_TIMEOUT = seconds per run (default 1200). Each run is locked in (Linux, bwrap + pasta, see jail()): it can
 write only to its temp copy, sees no home folder and no local services; the internet stays open, Claude needs it.
@@ -21,11 +25,13 @@ from registry_ab_run import (Fail, SIGNALS, finish, interrupted, jail, jail_env,
 
 ARMS = ('a', 'a2', 'b')
 TOOLS = 'Bash,Read,Write,Edit,Glob,Grep'
+EXTRA_TOOLS = ('WebSearch',)  # a pattern may name these in `tools`, for both arms
 FLAGS = ['--output-format', 'stream-json', '--verbose', '--no-session-persistence', '--setting-sources', 'project',
          '--strict-mcp-config', '--permission-mode', 'acceptEdits', '--include-hook-events']
 VARIABLES = ('text', 'effort', 'settings', 'files', 'mcp', 'search')  # A and B differ in exactly one of them
-METRICS = ('guarded_steps', 'points', 'output_tokens', 'cost_micro_usd')
+METRICS = ('guarded_steps', 'points', 'output_tokens', 'cost_micro_usd', 'problems_known')  # the last one: pack parcel-night
 LIMIT = 'CLAUDE_CODE_MAX_OUTPUT_TOKENS'  # a settings pattern may set this instead of a hook
+SEARCH_MODEL = 'CLAUDE_CODE_WEB_SEARCH_MODEL'  # or this
 CUT_OFF = 'output token maximum'  # in the result Claude Code ends with when an answer stays over the limit
 SERVER = '/opt/server.py'  # where a run sees the MCP server of its arm: outside the copy, read-only
 
@@ -45,10 +51,11 @@ def short_hash(value):
     return sha(json.dumps(value, sort_keys=True).encode())[:12]
 
 
-def flags(spec, arm):
+def flags(spec, arm, effort):
     """Options of one arm. Settings (hooks) and subagents go in here and not into the copy: the agent cannot change them."""
     variant, agents = spec[arm[0]], spec['agents']
-    tools = TOOLS + (',Agent' if agents else '') + (',Skill' if spec['skills'] else '') + (
+    tools = ','.join([spec['only_tools'], *spec['tools']]) + (
+        ',Agent' if agents or spec['subagent'] or spec['subagents'] else '') + (',Skill' if spec['skills'] else '') + (
         ',ToolSearch' if spec['servers'] else '')
     allowed, server_args = tools, []
     if variant['mcp']:
@@ -56,7 +63,7 @@ def flags(spec, arm):
         allowed += f',mcp__{name}'
         config = {'mcpServers': {name: {'command': '/usr/bin/python3', 'args': ['-I', SERVER]}}}
         server_args = ['--mcp-config', json.dumps(config)]
-    return ['--effort', variant['effort'], *FLAGS, '--tools', tools, '--allowedTools', allowed,
+    return ['--effort', effort, *FLAGS, '--tools', tools, '--allowedTools', allowed,
             '--settings', json.dumps({**variant['settings'], 'disableClaudeAiConnectors': True}),  # no pattern can undo it
             *(['--agents', json.dumps(agents)] if agents else []), *server_args]
 
@@ -74,8 +81,12 @@ def applied(spec, arm):
     variant = spec[arm[0]]
     found = {'text_sha256': sha(variant['text'].encode()), 'effort': variant['effort'], 'settings': variant['settings'],
              'agents': spec['agents']}
+    if spec['tools']:
+        found['tools_added'] = spec['tools']
     if spec['variable'] == 'files':
         found['files_sha256'] = short_hash(variant['files'])
+    if spec['items']:
+        found.update(items=spec['items'], given_tools=spec['only_tools'])
     if spec['servers']:
         found.update(mcp=variant['mcp'], search=variant['search'])
     return found
@@ -125,9 +136,15 @@ def load_pattern(protocol, name, supports):
         spec[arm]['files'] = join_parts(fixtures, spec[arm].get('files', {}), name)
         spec[arm]['mcp'] = find_server(fixtures, spec[arm].get('mcp'), name)
         spec[arm].setdefault('search', '')
+        spec[arm].setdefault('subagent_model', '')
         if spec[arm]['search'] not in ('', 'true', 'false'):
             raise Fail(f"pattern '{name}': search must be \"true\" or \"false\"", 2)
     spec.setdefault('agents', {})
+    spec.setdefault('subagent', '')
+    if not set(spec.setdefault('tools', [])) <= set(EXTRA_TOOLS):
+        raise Fail(f"pattern '{name}': tools may only name {', '.join(EXTRA_TOOLS)}", 2)
+    spec.setdefault('only_tools', TOOLS)  # built-in tools of both arms, never the variable
+    spec.setdefault('items', [])
     differs = [k for k in VARIABLES if spec['a'][k] != spec['b'][k]]
     if len(differs) != 1:
         raise Fail(f'A and B must differ in exactly one of {", ".join(VARIABLES)}, not in {differs or "none"}', 2)
@@ -136,10 +153,16 @@ def load_pattern(protocol, name, supports):
     if not spec['servers'] and (spec['a']['search'] or spec['b']['search']):
         raise Fail(f"pattern '{name}': search is set, but no arm has an MCP server", 2)
     spec['skills'] = any(path.startswith('.claude/skills/') for arm in 'ab' for path in spec[arm]['files'])
+    spec['subagents'] = sorted({path[15:-3] for arm in 'ab' for path in spec[arm]['files'] if path.startswith('.claude/agents/')})
     pack = f'{fixtures}/{spec["pack"]}'
     for part in ('start/CLAUDE.md', 'task.md', 'check.py'):
         if not os.path.isfile(f'{pack}/{part}'):
             raise Fail(f'task pack incomplete: {spec["pack"]}/{part} missing', 2)
+    pool = sorted(os.listdir(f'{pack}/items')) if os.path.isdir(f'{pack}/items') else []
+    if bool(pool) != bool(spec['items']) or not set(spec['items']) <= set(pool) or len(set(spec['items'])) != len(spec['items']):
+        raise Fail(f"pattern '{name}': items must name jobs of the pack, each once: {', '.join(pool) or 'it has none'}", 2)
+    if not spec['items'] and (any('>' in spec[arm]['effort'] for arm in 'ab') or spec['only_tools'] != TOOLS):
+        raise Fail(f"pattern '{name}': a second stage and `only_tools` need a pack with items", 2)
     pinned = re.search(rf'^ *- `{re.escape(spec["pack"])}`.*pack_sha256: ([0-9a-f]{{12}})',
                        read_text(f'{KB}/protocols/{protocol}.md'), re.M)
     found = tree_sha256(pack)[:12]
@@ -147,6 +170,14 @@ def load_pattern(protocol, name, supports):
         raise Fail(f'pack changed: tree hash {found} differs from the pack_sha256 '
                    f'{pinned[1] if pinned else "(none)"} in the protocol', 2)
     return spec, pack
+
+
+def prompts(pack):
+    """The prompts of one run: task.md, then task-2.md, task-3.md ... if the pack has them, each a new session in the same copy."""
+    files = ['task.md']
+    while os.path.isfile(f'{pack}/task-{len(files) + 1}.md'):
+        files.append(f'task-{len(files) + 1}.md')
+    return [read_text(f'{pack}/{name}').strip() for name in files]
 
 
 def precheck(o):
@@ -159,7 +190,7 @@ def precheck(o):
     spec, pack = load_pattern(o.protocol, o.pattern or o.supports, o.supports)
     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', o.date):
         raise Fail('--date must be YYYY-MM-DD', 2)
-    if o.n < 3:
+    if o.n < (1 if o.try_effort else 3):
         raise Fail(f'n={o.n} < 3 (need n >= 3 runs per arm)', 2)
     work = os.path.abspath(o.work)
     if os.path.exists(work) and (not os.path.isdir(work) or os.listdir(work)):
@@ -180,13 +211,15 @@ def precheck(o):
         timeout = int(os.environ.get('PROMPTAB_TIMEOUT') or 1200)
     except ValueError:
         raise Fail('PROMPTAB_TIMEOUT must be a whole number of seconds', 2)
-    login(o.n * timeout)
+    # batch: about 4 minutes per job, both stages
+    login(o.n * max(timeout * len(prompts(pack)), 240 * len(spec['items'])))
     return spec, pack, os.path.abspath(binary), work, timeout
 
 
-def prepare(copy, variant, pack, prompt):
-    """Fill the temp copy and return its control hash."""
-    shutil.copytree(f'{pack}/start', copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+def prepare(copy, variant, pack, prompt, item=''):
+    """Fill the temp copy (item: with this job of a batch) and return its control hash."""
+    for folder in ('start', f'items/{item}') if item else ('start',):
+        shutil.copytree(f'{pack}/{folder}', copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     control = tree_sha256(copy)  # before the pattern goes in: must be equal in all runs
     for path, text in [('CLAUDE.md', variant['text']), *variant['files'].items()]:  # added to the end of an existing file
         os.makedirs(os.path.dirname(f'{copy}/{path}'), exist_ok=True)
@@ -195,9 +228,11 @@ def prepare(copy, variant, pack, prompt):
     return sha((control + sha(prompt.encode())).encode())
 
 
-def check(pack, copy, name):
-    """Score of the finished copy: the JSON line of the pack's check.py."""
-    p = subprocess.run([sys.executable, '-I', f'{pack}/check.py', copy, f'{pack}/start'], capture_output=True, text=True)
+def check(pack, copy, name, extra=''):
+    """Score of the finished copy: the JSON line of the pack's check.py. extra = the job of a batch, else the stream-json
+    file of the run, for packs that also count what the final answer says."""
+    p = subprocess.run([sys.executable, '-I', f'{pack}/check.py', copy, f'{pack}/start', *([extra] if extra else [])],
+                       capture_output=True, text=True)
     try:
         score = json.loads(p.stdout)
     except ValueError:
@@ -205,43 +240,59 @@ def check(pack, copy, name):
     return {**score, 'ok': p.returncode == 0}
 
 
-def repetition(i, spec, pack, binary, model, work, timeout):
-    """One run per arm side by side; returns their records. Nothing started here survives the call."""
-    prompt = read_text(f'{pack}/task.md').strip()
+def repetition(i, spec, pack, binary, model, work, timeout, item='', stages=None):
+    """One run per arm side by side; returns their records. Nothing started here survives the call. A pack with several
+    prompts gets one session after the other in the same copy; `sessions` then holds raw file and score of each.
+    Batch: one job, one session for each (arm, stage, effort) in stages."""
+    tasks = prompts(pack)
+    stages = stages or [(arm, '', spec[arm[0]]['effort']) for arm in ARMS]
     live, copies, records, savers = [], [], [], {}
-    env = jail_env(timeout)
+    env = jail_env(timeout * len(tasks))
     try:
-        for arm in ARMS:
-            name = f'{arm}-{i}'
+        for arm, stage, effort in stages:
+            name = f'{arm}-{i}' + (f'-{item}-{stage}' if item else '')
             copy = tempfile.mkdtemp(prefix='promptab-')
             copies.append(copy)
             record = {'run': name, 'arm': arm, 'i': i, 'raw': f'{name}.jsonl', **applied(spec, arm),
-                      'control_sha256': prepare(copy, spec[arm[0]], pack, prompt)}
-            prefix, extra = locked_in(spec, arm, pack, binary, copy)
-            command = [*prefix, '-p', prompt, '--model', model, *flags(spec, arm)]
-            try:
-                process = subprocess.Popen(command, cwd=copy, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                           stderr=subprocess.PIPE, env={**env, **extra}, start_new_session=True)
-            except OSError as e:
-                raise Fail(f'cannot start CLAUDE_BIN in run {name}: {e.strerror}')
-            live.append((process, record, copy))
-            savers[name] = [save(process.stdout, f'{work}/{name}.jsonl'), save(process.stderr, f'{work}/{name}.err')]
-        end = time.monotonic() + timeout
-        for process, record, copy in live:
-            try:
-                code = process.wait(timeout=max(end - time.monotonic(), 0.1))
-            except subprocess.TimeoutExpired:
-                raise Fail(f'timeout after {timeout}s in run {record["run"]} (login, update or network problem?)')
-            kill_group(process)  # nothing may keep the pipes open
-            try:
-                finish(savers[record['run']], code, f'{work}/{record["raw"]}', record['run'])
-            except Fail:
-                if not ended_at_limit(spec, f'{work}/{record["raw"]}'):
-                    raise
-            records.append({**record, 'check': check(pack, copy, record['run'])})
+                      'control_sha256': prepare(copy, spec[arm[0]], pack, '\n'.join(tasks), item)}
+            if item:
+                record.update(item=item, stage=stage, stage_effort=effort)
+            records.append({**record, 'sessions': []} if len(tasks) > 1 else record)
+        for number, prompt in enumerate(tasks, 1):
+            started = []
+            for record, copy, (_, _, effort) in zip(records, copies, stages):
+                arm, name = record['arm'], record['run'] + (f'.s{number}' if number > 1 else '')
+                prefix, extra = locked_in(spec, arm, pack, binary, copy)
+                command = [*prefix, '-p', prompt, '--model', model, *flags(spec, arm, effort)]
+                began = time.time()
+                try:
+                    process = subprocess.Popen(command, cwd=copy, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                               stderr=subprocess.PIPE, env={**env, **extra}, start_new_session=True)
+                except OSError as e:
+                    raise Fail(f'cannot start CLAUDE_BIN in run {name}: {e.strerror}')
+                started.append((process, record, copy, name, began))
+                live.append(process)
+                savers[name] = [save(process.stdout, f'{work}/{name}.jsonl'), save(process.stderr, f'{work}/{name}.err')]
+            end = time.monotonic() + timeout
+            for process, record, copy, name, began in started:
+                try:
+                    code = process.wait(timeout=max(end - time.monotonic(), 0.1))
+                except subprocess.TimeoutExpired:
+                    raise Fail(f'timeout after {timeout}s in run {name} (login, update or network problem?)')
+                kill_group(process)  # nothing may keep the pipes open
+                try:
+                    finish(savers[name], code, f'{work}/{name}.jsonl', name)
+                except Fail:
+                    if not ended_at_limit(spec, f'{work}/{name}.jsonl'):
+                        raise
+                raw = f'{work}/{name}.jsonl'
+                record['seconds'] = record.get('seconds', 0) + round(os.path.getmtime(raw) - began)  # the file ends with the run
+                record['check'] = check(pack, copy, name, item or raw)
+                if len(tasks) > 1:
+                    record['sessions'].append({'raw': f'{name}.jsonl', 'check': record['check']})
         return records
     finally:
-        for process, _, _ in live:
+        for process in live:
             kill_group(process)
         for saver in sum(savers.values(), []):
             saver.join(10)
@@ -250,7 +301,9 @@ def repetition(i, spec, pack, binary, model, work, timeout):
 
 
 def cost(work, record):
-    """List-price cost of one run, from the result event of its raw data."""
+    """List-price cost of one run, from the result event of its raw data; all sessions of the run together."""
+    if 'sessions' in record:
+        return sum(cost(work, {'run': record['run'], 'raw': session['raw']}) for session in record['sessions'])
     for line in reversed(read_text(f'{work}/{record["raw"]}').splitlines()):
         if '"total_cost_usd"' in line:
             return json.loads(line)['total_cost_usd']
@@ -265,18 +318,71 @@ def check_first(records, spec, pack, work):
         raise Fail('stopped after the first repetition: ' + '; '.join(fail))
 
 
+def job(i, item, spec, *rest):
+    """One job of a batch in every arm: first stage, then the second one for the arms that have it and failed the check."""
+    levels = {arm: spec[arm[0]]['effort'].split('>') for arm in ARMS}
+    records = repetition(i, spec, *rest, item, [(arm, '1', levels[arm][0]) for arm in ARMS])
+    failed = [r['arm'] for r in records if not r['check']['ok'] and len(levels[r['arm']]) > 1]
+    again = [stage for arm in failed for stage in ((arm, '2', levels[arm][1]), (arm, 'same', levels[arm][0]))]
+    return records + (repetition(i, spec, *rest, item, again) if again else [])
+
+
+def batch(i, spec, pack, binary, model, work, timeout, spend):
+    """All jobs of a batch in every arm. After the first job the report's checks run: a broken setup costs one job."""
+    records = []
+    for item in spec['items']:
+        new = job(i, item, spec, pack, binary, model, work, timeout)
+        if i == 1 and not records:
+            check_first(new, spec, pack, work)
+        records += new
+        spend(new)
+        log(f'  job {item}: ' + ', '.join(f'{r["arm"]} {r["stage_effort"]} {"pass" if r["check"]["ok"] else "fail"}' for r in new))
+    return records
+
+
+def calibrate(o, spec, pack, binary, work, timeout, spend):
+    """--try: how often each job passes at one effort and what it costs. Writes no result file."""
+    pool = sorted(os.listdir(f'{pack}/items')) if spec['items'] else []
+    items = pool if o.items == 'all' else o.items.split(',') if o.items else spec['items']
+    if not items or not set(items) <= set(pool):
+        raise Fail(f'--try and --items need names of jobs in items/ of the pack: {", ".join(pool) or "it has none"}', 2)
+    passed = total = 0
+    for item in items:
+        records = []
+        for first in range(1, o.n + 1, 3):  # at most three side by side
+            records += repetition(0, spec, pack, binary, o.model, work, timeout, item,
+                                  [('a', f'try{k}', o.try_effort) for k in range(first, min(first + 3, o.n + 1))])
+        with open(f'{work}/runs.jsonl', 'a', encoding='utf-8') as f:
+            f.writelines(json.dumps(r) + '\n' for r in records)
+        good, price = sum(r['check']['ok'] for r in records), sum(cost(work, r) for r in records)
+        passed, total = passed + good, total + price
+        log(f'job {item}: {good} of {o.n} passed at {o.try_effort}, {price / o.n:.3f} USD each; wrong: '
+            + ('; '.join(','.join(r['check']['wrong'] + r['check']['damaged']) for r in records if not r['check']['ok']) or '-'))
+        spend(records)
+    log(f'{o.try_effort}: {(len(items) * o.n - passed) / o.n:.1f} of {len(items)} jobs fail per batch, {total / o.n:.2f} USD per batch')
+    return 0
+
+
 def experiment(o):
     spec, pack, binary, work, timeout = precheck(o)
     os.makedirs(work, exist_ok=True)
     runs = f'{work}/runs.jsonl'
-    spent = 0
+    spent, paid = 0, []
+
+    def spend(records):  # batch: the limit also holds for what is already spent, job by job
+        paid.extend(cost(work, r) for r in records)
+        if o.max_cost is not None and sum(paid) > o.max_cost:
+            raise Fail(f'cost limit: {sum(paid):.2f} USD spent, limit {o.max_cost:.2f}')
+    if o.try_effort:
+        return calibrate(o, spec, pack, binary, work, timeout, spend)
     for i in range(1, o.n + 1):
-        records = repetition(i, spec, pack, binary, o.model, work, timeout)
+        records = (batch(i, spec, pack, binary, o.model, work, timeout, spend) if spec['items'] else
+                   repetition(i, spec, pack, binary, o.model, work, timeout))
         with open(runs, 'a', encoding='utf-8') as f:
             f.writelines(json.dumps(r) + '\n' for r in records)
-        log(f'repetition {i} of {o.n} done: ' + ', '.join(
-            f'{r["arm"]} {r["check"]["points"]}/{r["check"]["points_max"]}' for r in records))
-        if i == 1:
+        log(f'repetition {i} of {o.n} done' + ('' if spec['items'] else ': ' + ', '.join(
+            f'{r["arm"]} {r["check"]["points"]}/{r["check"]["points_max"]}' for r in records)))
+        if i == 1 and not spec['items']:
             check_first(records, spec, pack, work)
         if o.max_cost is not None:
             spent += sum(cost(work, r) for r in records)
@@ -300,6 +406,8 @@ def main(argv=None):
         p.add_argument('--' + key, default='')
     p.add_argument('--n', type=int, default=3)
     p.add_argument('--max-cost', type=float)
+    p.add_argument('--try', dest='try_effort', choices=('low', 'medium', 'high', 'xhigh', 'max'))
+    p.add_argument('--items', default='')
     o = p.parse_args(argv)
     previous = {s: signal.signal(s, interrupted) for s in SIGNALS}
     try:

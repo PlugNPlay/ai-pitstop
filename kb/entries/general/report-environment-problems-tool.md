@@ -10,6 +10,7 @@ quote: "In unattended runs, give Claude a tool to report problems with its task 
 applies_to: [any unattended agent]
 effect: {cost: 0.5, quality: 0.5, speed: 0, reliability: 0.5}
 effect_kind: estimate
+observed_on: [claude-haiku-5-5]
 review_after: 2027-06-19
 ---
 
@@ -22,3 +23,4 @@ For scheduled and headless agents add a small tool or a fixed file for such repo
 ## Caveats
 The source gives no figures. Reports that nobody reads bring nothing.
 Effect assumes unattended runs whose environment sometimes breaks unnoticed.
+Own measurement (`kb/measurements/report-environment-problems-tool/`): on Haiku 5.5 all planted problems were named in both arms, but without a report channel of its own only in the final answer and not in a file. So the channel pays off where nobody reads the final answer.

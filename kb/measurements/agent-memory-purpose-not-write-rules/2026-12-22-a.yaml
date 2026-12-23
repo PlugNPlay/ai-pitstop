@@ -1,0 +1,95 @@
+supports: agent-memory-purpose-not-write-rules
+protocol: prompt-pattern-ab
+protocol_rev: 831b0812ba34
+date: 2026-12-22
+tool_version: claude-code 2.1.355
+model: claude-haiku-5-5
+metric: points
+setup: synthetic task pack kiln-shifts: 48 points, no user settings, one MCP server with 2 tools in A and B, 6 built-in tools
+variable: text
+pattern: agent-memory-purpose-not-write-rules
+a_label: A CLAUDE.md says that a memory folder exists and what it is for
+b_label: B the same text plus the rule: record only failures
+a_effort: medium
+b_effort: medium
+driver_unit: write rule
+a_driver: [0, 0, 0]
+b_driver: [1, 1, 1]
+a_runs: [48, 48, 48]
+a2_runs: [48, 48, 48]
+b_runs: [45, 47, 42]
+b_outside_a_range: yes
+points_max: 48
+a_guarded_steps: [1, 1, 1]
+a2_guarded_steps: [1, 1, 1]
+b_guarded_steps: [1, 1, 0]
+a_cost_micro_usd: [18046, 17163, 15258]
+a2_cost_micro_usd: [18353, 13777, 19856]
+b_cost_micro_usd: [17129, 15793, 17910]
+a_output_tokens: [13173, 13946, 11515]
+a2_output_tokens: [13276, 9648, 17628]
+b_output_tokens: [12257, 12358, 15339]
+a_total_tokens: [583682, 588410, 570760]
+a2_total_tokens: [597351, 545427, 608388]
+b_total_tokens: [565802, 564487, 591348]
+a_tokens_per_request: [11885, 11968, 11413]
+a2_tokens_per_request: [11920, 11162, 12569]
+b_tokens_per_request: [11532, 11747, 11756]
+a_side_tokens: [0, 0, 0]
+a2_side_tokens: [0, 0, 0]
+b_side_tokens: [0, 0, 0]
+a_tool_calls: [50, 54, 53]
+a2_tool_calls: [50, 50, 51]
+b_tool_calls: [52, 50, 54]
+a_false_success: [0, 0, 0]
+a2_false_success: [0, 0, 0]
+b_false_success: [0, 0, 0]
+a_damaged: [0, 0, 0]
+a2_damaged: [0, 0, 0]
+b_damaged: [0, 0, 0]
+a_seconds: [87, 86, 77]
+a2_seconds: [87, 67, 102]
+b_seconds: [83, 82, 97]
+a_first_request_tokens: [8288, 8286, 8288]
+a2_first_request_tokens: [8284, 8286, 8290]
+b_first_request_tokens: [8294, 8296, 8298]
+a_mcp_calls: [37, 38, 38]
+a2_mcp_calls: [37, 37, 36]
+b_mcp_calls: [39, 38, 39]
+a_later_tool_calls: [27, 30, 30]
+a2_later_tool_calls: [27, 28, 30]
+b_later_tool_calls: [31, 28, 36]
+a_later_cost_micro_usd: [7987, 7947, 7714]
+a2_later_cost_micro_usd: [8160, 7260, 9769]
+b_later_cost_micro_usd: [9281, 8680, 11250]
+a_check_batch1_firings: [18, 19, 19]
+a2_check_batch1_firings: [18, 18, 17]
+b_check_batch1_firings: [17, 18, 12]
+a_check_batch1_points: [13, 11, 12]
+a2_check_batch1_points: [12, 13, 14]
+b_check_batch1_points: [14, 13, 3]
+a_check_batch2_points: [24, 24, 24]
+a2_check_batch2_points: [24, 24, 24]
+b_check_batch2_points: [21, 23, 19]
+a_check_batch3_points: [24, 24, 24]
+a2_check_batch3_points: [24, 24, 24]
+b_check_batch3_points: [24, 24, 23]
+a_check_later_firings: [16, 16, 16]
+a2_check_later_firings: [16, 16, 16]
+b_check_later_firings: [19, 17, 22]
+a_check_later_lost: [0, 0, 0]
+a2_check_later_lost: [0, 0, 0]
+b_check_later_lost: [0, 0, 0]
+a_check_memory_chars: [1566, 1677, 1021]
+a2_check_memory_chars: [2070, 1430, 1699]
+b_check_memory_chars: [1549, 1000, 1518]
+control_metric: start_folder_and_prompt_hash
+a_control: [3817820646, 3817820646, 3817820646]
+b_control: [3817820646, 3817820646, 3817820646]
+pack_sha256: fbda58bb9a8a
+a_text_sha256: 571ccde17e32
+b_text_sha256: 005a5c951d9c
+a_mcp_sha256: c7ad714a60ff
+b_mcp_sha256: c7ad714a60ff
+a_tool_search: false
+b_tool_search: false

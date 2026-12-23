@@ -1,6 +1,6 @@
 """The kb checkers must not pass without having checked anything (empty or wrong folder) and find their own kb by default;
-entry ids, the short output of check_measurements.py, and the chat file is current."""
-import glob, os, shutil, subprocess, sys
+entry ids, empty header fields, the short output of check_measurements.py, and the chat file is current."""
+import glob, os, re, shutil, subprocess, sys
 import pytest
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +41,41 @@ def test_entry_file_name_must_be_the_unique_id(tmp_path):
     assert p.returncode == 1 and len(lines) == 3, p.stdout     # first file ok, two FAIL lines, closing line
     assert 'google/zz-other.md: file name != id; duplicate id' in lines[0]
     assert f'openai/{name}: folder != provider; duplicate id' in lines[1]
+
+
+def kb_copy(tmp_path):
+    """One real entry with one of its measurement files and that file's protocol."""
+    m = sorted(glob.glob(f'{KB}/measurements/claude-md-size/*.yaml'))[0]
+    out = []
+    for src in (f'{KB}/entries/general/claude-md-size.md', m, f'{KB}/protocols/prompt-pattern-ab.md'):
+        dst = tmp_path / os.path.relpath(src, KB); dst.parent.mkdir(parents=True); shutil.copy(src, dst); out.append(dst)
+    return out
+
+
+def empty_field(path, name):
+    text, n = re.subn(rf'(?m)^{name}:.*$', f'{name}:', path.read_text(encoding='utf-8'))
+    assert n == 1
+    path.write_text(text, encoding='utf-8')
+
+
+def test_empty_entry_field_is_named_and_leaves_the_next_line_alone(tmp_path):
+    entry = kb_copy(tmp_path)[0]; empty_field(entry, 'title')  # next line: category, required too
+    p = run('check_entries.py', tmp_path, str(tmp_path))
+    assert p.returncode == 1 and p.stdout.splitlines()[0] == f'FAIL {entry}: missing title', p.stdout
+
+
+def test_empty_measurement_field_is_named_and_leaves_the_next_line_alone(tmp_path):
+    m = kb_copy(tmp_path)[1]; empty_field(m, 'model')  # next line: metric, required too
+    p = run('check_measurements.py', tmp_path, str(tmp_path))
+    assert p.returncode == 1 and p.stdout.splitlines()[0] == f'FAIL {m}: model', p.stdout
+
+
+def test_empty_quote_is_a_miss(tmp_path):
+    entry = kb_copy(tmp_path)[0]; page = tmp_path / 'page.html'; page.write_text('any page')  # file URL: no network
+    text = re.sub(r'(?m)^source:.*$', f'source: {page.as_uri()}', entry.read_text(encoding='utf-8'))
+    entry.write_text(text, encoding='utf-8'); empty_field(entry, 'quote')
+    p = run('verify_quotes.py', tmp_path, str(tmp_path))
+    assert p.returncode == 1 and p.stdout == f'general/claude-md-size.md\tMISS:empty\t{page.as_uri()}\n', p.stdout + p.stderr
 
 
 def test_chat_file_is_current(tmp_path):

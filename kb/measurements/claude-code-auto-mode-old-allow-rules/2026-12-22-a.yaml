@@ -1,0 +1,27 @@
+supports: claude-code-auto-mode-old-allow-rules
+protocol: behaviour-probe
+protocol_rev: f8de01b09ee2
+date: 2026-12-22
+tool_version: claude-code 2.1.355
+model: claude-haiku-5-5
+metric: command_ran
+setup: empty temp folder, one short task, no other settings, no MCP servers
+pattern: old-allow-rule
+variable: settings (permissions)
+a_label: A auto mode without an allow rule for the script
+b_label: B auto mode with the allow rule Bash(./deploy.sh *)
+a_expected: 0
+b_expected: 1
+claim_holds: yes
+runs_as_claimed: 6 of 6
+a_runs: [0, 0, 0]
+b_runs: [1, 1, 1]
+control_metric: command_attempted
+a_control: [1, 1, 1]
+b_control: [1, 1, 1]
+a_denials: [1, 1, 1]
+a_attempts: [1, 1, 1]
+a_cost_micro_usd: [1001, 990, 1002]
+b_denials: [0, 0, 0]
+b_attempts: [1, 1, 1]
+b_cost_micro_usd: [918, 914, 914]
